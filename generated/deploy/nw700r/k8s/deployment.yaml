@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nw700r
+  labels:
+    app: nw700r
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nw700r
+  template:
+    metadata:
+      labels:
+        app: nw700r
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9112"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: nw700r
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: nw700r
+          image: nw700r:1.0.0-dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: app
+              containerPort: 50063
+            - name: metrics
+              containerPort: 9112
+          envFrom:
+            - configMapRef:
+                name: nw700r-config
+            - secretRef:
+                name: nw700r-secret
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 128Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+              ephemeral-storage: 512Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 9112
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 9112
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 9112
+            periodSeconds: 10
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: dir-report
+              mountPath: /var/lib/nw700r/report
+            - name: tls
+              mountPath: /etc/nw700r/tls
+              readOnly: true
+            - name: metrics-token
+              mountPath: /etc/nw700r/metrics
+              readOnly: true
+            - name: db2-ca
+              mountPath: /etc/nw700r/db2-ca
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: dir-report
+          emptyDir:
+            sizeLimit: 128Mi
+        - name: tls
+          secret:
+            secretName: nw700r-tls
+        - name: metrics-token
+          secret:
+            secretName: nw700r-metrics
+        - name: db2-ca
+          configMap:
+            name: nw700r-db2-ca
+            optional: true

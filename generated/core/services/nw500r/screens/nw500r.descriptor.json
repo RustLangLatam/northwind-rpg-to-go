@@ -1,0 +1,358 @@
+{
+  "program": "NW500R",
+  "displayFile": "NW500D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF03",
+      "indicator": "03",
+      "text": "Exit"
+    },
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "SFLREC",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "S1OPT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 3,
+          "values": [
+            " ",
+            "2",
+            "4"
+          ]
+        },
+        {
+          "name": "S1CODE",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 8,
+          "col": 6
+        },
+        {
+          "name": "S1DESC",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 8,
+          "col": 18
+        },
+        {
+          "name": "S1ALT",
+          "usage": "O",
+          "type": "A",
+          "length": 20,
+          "row": 8,
+          "col": 60
+        }
+      ]
+    },
+    {
+      "name": "SFLCTL",
+      "role": "SFLCTL",
+      "subfile": "SFLREC",
+      "sflPage": 13,
+      "sflSize": 200,
+      "commandKeys": [
+        {
+          "key": "CF06",
+          "indicator": "06",
+          "text": "Add"
+        }
+      ],
+      "fields": [
+        {
+          "name": "C1TITL",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 1,
+          "col": 26,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        },
+        {
+          "name": "C1TYPE",
+          "usage": "O",
+          "type": "A",
+          "length": 3,
+          "row": 3,
+          "col": 8,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        },
+        {
+          "name": "C1ALTH",
+          "usage": "O",
+          "type": "A",
+          "length": 20,
+          "row": 7,
+          "col": 60,
+          "dspatr": "HI UL",
+          "attributes": [
+            {
+              "value": "HI UL"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW500D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "text": "Table",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "Options: 2=Change  4=Delete",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Opt",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Code",
+          "row": 7,
+          "col": 6
+        },
+        {
+          "text": "Description",
+          "row": 7,
+          "col": 18
+        }
+      ]
+    },
+    {
+      "name": "FMT01",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "MSGLIN",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "F3=Exit   F6=Add   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "DTLREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D1TITL",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 1,
+          "col": 26,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        },
+        {
+          "name": "D1MODE",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 3,
+          "col": 2,
+          "dspatr": "RI",
+          "attributes": [
+            {
+              "value": "RI"
+            }
+          ]
+        },
+        {
+          "name": "D1CODE",
+          "usage": "B",
+          "type": "A",
+          "length": 10,
+          "row": 5,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "40"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Code already exists",
+              "indicator": "55",
+              "indicators": "55"
+            },
+            {
+              "text": "Code is required",
+              "indicator": "56",
+              "indicators": "56"
+            }
+          ]
+        },
+        {
+          "name": "D1DESC",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 6,
+          "col": 20,
+          "checks": [
+            "LC"
+          ],
+          "errorMessages": [
+            {
+              "text": "Description required",
+              "indicator": "51",
+              "indicators": "51"
+            }
+          ]
+        },
+        {
+          "name": "D1L1",
+          "usage": "O",
+          "type": "A",
+          "length": 16,
+          "row": 7,
+          "col": 2,
+          "dspatr": "ND",
+          "attributes": [
+            {
+              "value": "ND",
+              "indicators": "61"
+            }
+          ]
+        },
+        {
+          "name": "D1ALT1",
+          "usage": "B",
+          "type": "A",
+          "length": 30,
+          "row": 7,
+          "col": 20,
+          "dspatr": "ND PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "ND PR",
+              "indicators": "61"
+            }
+          ]
+        },
+        {
+          "name": "D1L2",
+          "usage": "O",
+          "type": "A",
+          "length": 16,
+          "row": 8,
+          "col": 2,
+          "dspatr": "ND",
+          "attributes": [
+            {
+              "value": "ND",
+              "indicators": "62"
+            }
+          ]
+        },
+        {
+          "name": "D1ALT2",
+          "usage": "B",
+          "type": "A",
+          "length": 10,
+          "row": 8,
+          "col": 20,
+          "dspatr": "ND PR",
+          "attributes": [
+            {
+              "value": "ND PR",
+              "indicators": "62"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Region code not found",
+              "indicator": "58",
+              "indicators": "58"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW500D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Code . . . . . .",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Description  . .",
+          "row": 6,
+          "col": 2
+        },
+        {
+          "text": "F3=Exit   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}

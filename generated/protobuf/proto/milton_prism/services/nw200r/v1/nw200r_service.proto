@@ -1,0 +1,1239 @@
+// Interface-derived contract of the NW200R migration (Employee Master Maintenance).
+// RPG is route-less: this contract is interface-derived, not route-derived.
+
+syntax = "proto3";
+
+package milton_prism.services.nw200r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/services/nw200r/v1;nw200rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw200rRequest {
+  // no caller-visible parameters (the program has no LINKAGE/COMMAREA interface)
+}
+
+message Nw200rResponse {
+  string status = 1;  // execution status
+}
+
+// ---- Service (derived from RPG program interfaces (program name / *ENTRY PLIST)) ----
+
+// RPG INDICATOR 03 of NW200R: role KEY; test qrpglesrc/nw200r.rpgle:61 COND, qrpglesrc/nw200r.rpgle:156 COND, qrpglesrc/nw200r.rpgle:182 COND, qrpglesrc/nw200r.rpgle:251 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw200d.dspf:6)
+// RPG INDICATOR 06 of NW200R: role KEY; test qrpglesrc/nw200r.rpgle:73 COND, qrpglesrc/nw200r.rpgle:74 COND, qrpglesrc/nw200r.rpgle:75 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw200d.dspf:20)
+// RPG INDICATOR 12 of NW200R: role KEY; test qrpglesrc/nw200r.rpgle:62 COND, qrpglesrc/nw200r.rpgle:155 COND, qrpglesrc/nw200r.rpgle:181 COND, qrpglesrc/nw200r.rpgle:212 COND, qrpglesrc/nw200r.rpgle:250 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw200d.dspf:7)
+// RPG INDICATOR 25 of NW200R: role KEY; test qrpglesrc/nw200r.rpgle:64 OPERAND; dspf COMMAND_KEY ROLLUP SFLCTL if 25 (qddssrc/nw200d.dspf:19)
+// RPG INDICATOR 31 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:100 SETOF off, qrpglesrc/nw200r.rpgle:118 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw200d.dspf:22)
+// RPG INDICATOR 32 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:116 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw200d.dspf:23)
+// RPG INDICATOR 33 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:98 SETON on, qrpglesrc/nw200r.rpgle:100 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw200d.dspf:24)
+// RPG INDICATOR 34 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:100 SETOF off, qrpglesrc/nw200r.rpgle:115 SETON on; test qrpglesrc/nw200r.rpgle:65 OPERAND; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw200d.dspf:25)
+// RPG INDICATOR 40 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:149 SETON on, qrpglesrc/nw200r.rpgle:169 SETOF off, qrpglesrc/nw200r.rpgle:226 SETON on; dspf KEYWORD DSPATR(PR) DTLREC if 40 (qddssrc/nw200d.dspf:69)
+// RPG INDICATOR 41 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:150 SETOF off, qrpglesrc/nw200r.rpgle:169 SETOF off, qrpglesrc/nw200r.rpgle:226 SETON on; dspf KEYWORD DSPATR(PR) DTLREC if 41 (qddssrc/nw200d.dspf:70 and following)
+// RPG INDICATOR 50 of NW200R: role OTHER; set qrpglesrc/nw200r.rpgle:186 SETON on, qrpglesrc/nw200r.rpgle:281 SETOF off, qrpglesrc/nw200r.rpgle:286 SETON on, qrpglesrc/nw200r.rpgle:291 SETON on, qrpglesrc/nw200r.rpgle:298 SETON on, qrpglesrc/nw200r.rpgle:305 SETON on, qrpglesrc/nw200r.rpgle:313 SETON on; test qrpglesrc/nw200r.rpgle:158 OPERAND, qrpglesrc/nw200r.rpgle:191 OPERAND
+// RPG INDICATOR 51 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:186 SETON on, qrpglesrc/nw200r.rpgle:281 SETOF off; dspf KEYWORD DSPATR(RI PC) DTLREC if 51 (qddssrc/nw200d.dspf:71)
+// RPG INDICATOR 52 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:281 SETOF off, qrpglesrc/nw200r.rpgle:286 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 52 (qddssrc/nw200d.dspf:76)
+// RPG INDICATOR 53 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:282 SETOF off, qrpglesrc/nw200r.rpgle:291 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 53 (qddssrc/nw200d.dspf:81)
+// RPG INDICATOR 56 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:282 SETOF off, qrpglesrc/nw200r.rpgle:298 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 56 (qddssrc/nw200d.dspf:94)
+// RPG INDICATOR 57 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:282 SETOF off, qrpglesrc/nw200r.rpgle:305 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 57 (qddssrc/nw200d.dspf:101)
+// RPG INDICATOR 58 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:283 SETOF off, qrpglesrc/nw200r.rpgle:313 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 58 (qddssrc/nw200d.dspf:133)
+// RPG INDICATOR 59 of NW200R: role OTHER; set qrpglesrc/nw200r.rpgle:327 SETOF off, qrpglesrc/nw200r.rpgle:342 SETON on; test qrpglesrc/nw200r.rpgle:297 OPERAND, qrpglesrc/nw200r.rpgle:304 OPERAND
+// RPG INDICATOR 90 of NW200R: role FILE_STATUS; set qrpglesrc/nw200r.rpgle:103 RESULT_EQ, qrpglesrc/nw200r.rpgle:172 RESULT_EQ, qrpglesrc/nw200r.rpgle:241 RESULT_EQ, qrpglesrc/nw200r.rpgle:247 RESULT_EQ, qrpglesrc/nw200r.rpgle:254 RESULT_EQ, qrpglesrc/nw200r.rpgle:257 RESULT_EQ; test qrpglesrc/nw200r.rpgle:104 OPERAND, qrpglesrc/nw200r.rpgle:115 COND, qrpglesrc/nw200r.rpgle:173 OPERAND, qrpglesrc/nw200r.rpgle:242 OPERAND, qrpglesrc/nw200r.rpgle:255 OPERAND
+// RPG INDICATOR 91 of NW200R: role FILE_STATUS; set qrpglesrc/nw200r.rpgle:127 RESULT_EQ, qrpglesrc/nw200r.rpgle:136 RESULT_EQ; test qrpglesrc/nw200r.rpgle:128 OPERAND
+// RPG INDICATOR 92 of NW200R: role FILE_STATUS; set qrpglesrc/nw200r.rpgle:143 RESULT_HI, qrpglesrc/nw200r.rpgle:184 RESULT_HI, qrpglesrc/nw200r.rpgle:203 RESULT_HI, qrpglesrc/nw200r.rpgle:223 RESULT_HI; test qrpglesrc/nw200r.rpgle:144 OPERAND, qrpglesrc/nw200r.rpgle:185 OPERAND, qrpglesrc/nw200r.rpgle:204 OPERAND, qrpglesrc/nw200r.rpgle:224 OPERAND
+// RPG INDICATOR 93 of NW200R: role FILE_STATUS; set qrpglesrc/nw200r.rpgle:235 RESULT_HI, qrpglesrc/nw200r.rpgle:311 RESULT_HI; test qrpglesrc/nw200r.rpgle:312 OPERAND
+// RPG INDICATOR LR of NW200R: role LAST_RECORD; set qrpglesrc/nw200r.rpgle:85 SETON on
+service Nw200rService {
+  rpc Nw200r(Nw200rRequest) returns (Nw200rResponse) {
+    option (google.api.http) = {post: "/v1/nw200rs:nw200r" body: "*"};
+  }  // interactive:NW200R
+}
+
+// ---- Screen descriptor (derived by the platform from the DDS; DescribeScreen serves it unchanged) ----
+
+message ScreenDescriptor {
+  string program = 1;
+  string display_file = 2;
+  string dsp_size = 3;
+  repeated ScreenCommandKey command_keys = 4;
+  repeated ScreenFormat formats = 5;
+}
+
+message ScreenFormat {
+  string name = 1;
+  string role = 2;  // SFL, SFLCTL or RECORD
+  string subfile = 3;  // the SFL format an SFLCTL controls
+  uint32 sfl_page = 4;
+  uint32 sfl_size = 5;
+  ScreenWindow window = 6;
+  repeated ScreenCommandKey command_keys = 7;
+  repeated ScreenField fields = 8;
+  repeated ScreenConstant constants = 9;
+}
+
+message ScreenWindow {
+  uint32 start_row = 1;
+  uint32 start_col = 2;
+  uint32 rows = 3;
+  uint32 cols = 4;
+}
+
+message ScreenCommandKey {
+  string key = 1;
+  string indicator = 2;
+  string text = 3;
+  string indicators = 4;
+}
+
+message ScreenField {
+  string name = 1;
+  string usage = 2;  // I, O, B, H, M or P
+  string type = 3;
+  uint32 length = 4;
+  uint32 decimals = 5;
+  uint32 row = 6;
+  uint32 col = 7;
+  bool row_relative = 8;
+  bool col_relative = 9;
+  string indicators = 10;
+  string edit = 11;  // EDTCDE(x) or EDTWRD('...') as written; empty when the field is not edited
+  string dspatr = 12;  // DSPATR operands of the field, any indicator, e.g. ND PR; ND: a non-display field, its value never in logs or reports
+  repeated string checks = 13;  // CHECK codes as written; without LC the display station upper-cases what is typed
+  repeated string values = 14;  // VALUES: the only values the display station accepts; another never reaches the program
+  repeated ScreenAttribute attributes = 15;  // DSPATR keywords, each with the indicators that turn it on
+  repeated ScreenErrorMessage error_messages = 16;  // ERRMSG keywords: the message line text an indicator shows
+}
+
+message ScreenAttribute {
+  string value = 1;  // the DSPATR operand: HI, RI, PR, ND, UL, PC (cursor), several separated by blanks
+  string indicators = 2;  // the option indicators that condition it, as written; empty when always on
+}
+
+message ScreenErrorMessage {
+  string text = 1;
+  string indicator = 2;  // the response indicator the display station turns off on the next input; empty when none
+  string indicators = 3;  // the option indicators that show it, as written
+}
+
+message ScreenConstant {
+  string text = 1;
+  uint32 row = 2;
+  uint32 col = 3;
+  bool row_relative = 4;
+  bool col_relative = 5;
+  string indicators = 6;
+}
+
+// ---- Screen API of Nw200rScreen (ADR-0072 amendment 2) ----
+
+enum Nw200rKey {
+  NW200R_KEY_ENTER = 0;  // Enter
+  NW200R_KEY_CF03 = 1;  // Exit
+  NW200R_KEY_CF12 = 2;  // Cancel
+  NW200R_KEY_ROLLUP = 3;  // Page down
+  NW200R_KEY_CF06 = 4;  // Add
+}
+
+message Nw200rDescribeScreenRequest {
+  // no parameters: the descriptor is fixed by the DDS
+}
+
+message Nw200rFmt01Request {
+  Nw200rKey key = 1;  // the key that submitted the screen
+  string screen_state = 2;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw200rFmt01Response {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string msglin = 4;  // dds=MSGLIN dir=O len=78 row=23 col=2 type=A
+  string screen_state = 5;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw200rShown shown = 6;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw200rCall call = 7;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw200rSflctlRequest {
+  Nw200rKey key = 1;  // the key that submitted the screen
+  string c1pos = 2;  // dds=C1POS dir=B len=20 row=3 col=24 type=A
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw200rSflctlResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string c1pos = 4;  // dds=C1POS dir=B len=20 row=3 col=24 type=A
+  string page_token = 5;  // opaque token of the first page of SFLREC as this screen loaded it (positioning included); send it to the subfile rpc
+  bool ind_31 = 6;  // indicator 31 conditions SFLDSP
+  bool ind_32 = 7;  // indicator 32 conditions SFLDSPCTL
+  bool ind_33 = 8;  // indicator 33 conditions SFLCLR
+  bool ind_34 = 9;  // indicator 34 conditions SFLEND
+  string screen_state = 10;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw200rShown shown = 11;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw200rCall call = 12;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw200rSflrecRow {
+  string s1opt = 1;  // dds=S1OPT dir=B len=1 row=8 col=3 type=A
+  int64 s1emp = 2;  // dds=S1EMP dir=O len=5 row=8 col=6 type=Y
+  string s1lnam = 3;  // dds=S1LNAM dir=O len=20 row=8 col=12 type=A
+  string s1fnam = 4;  // dds=S1FNAM dir=O len=10 row=8 col=33 type=A
+  string s1titl = 5;  // dds=S1TITL dir=O len=30 row=8 col=44 type=A
+}
+
+message Nw200rSflrecRequest {
+  repeated Nw200rSflrecRow rows = 1;  // subfile rows the user changed (input-capable and hidden fields)
+  string page_token = 2;  // opaque: the page to show (from the control response or next_page_token), or the page the changed rows belong to
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+  Nw200rKey key = 4;  // the key pressed with the rows: unset is Enter; a CF key sends the rows as Enter does (VALUES applies, the next READC gets them), a CA key sends none
+}
+
+message Nw200rSflrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  repeated Nw200rSflrecRow rows = 3;  // one page of subfile rows
+  uint32 page_size = 4;  // SFLPAG 12 rows per page (SFLCTL)
+  string next_page_token = 5;  // empty on the last page
+  bool end_of_list = 6;  // no more rows (SFLEND)
+  string next = 7;  // the format shown next: after a page request, the control format SFLCTL (its page is shown inside it); return when the program ends
+  string screen_state = 8;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw200rShown shown = 9;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw200rCall call = 10;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw200rDtlrecRequest {
+  Nw200rKey key = 1;  // the key that submitted the screen
+  int64 d1emp = 2;  // dds=D1EMP dir=B len=5 row=5 col=20 type=Y
+  string d1lnam = 3;  // dds=D1LNAM dir=B len=20 row=6 col=20 type=A
+  string d1fnam = 4;  // dds=D1FNAM dir=B len=10 row=7 col=20 type=A
+  string d1titl = 5;  // dds=D1TITL dir=B len=30 row=8 col=20 type=A
+  string d1crts = 6;  // dds=D1CRTS dir=B len=25 row=9 col=20 type=A
+  int64 d1bdat = 7;  // dds=D1BDAT dir=B len=8 row=10 col=20 type=Y
+  int64 d1hdat = 8;  // dds=D1HDAT dir=B len=8 row=11 col=20 type=Y
+  string d1addr = 9;  // dds=D1ADDR dir=B len=60 row=12 col=20 type=A
+  string d1city = 10;  // dds=D1CITY dir=B len=15 row=13 col=20 type=A
+  string d1regn = 11;  // dds=D1REGN dir=B len=15 row=14 col=20 type=A
+  string d1post = 12;  // dds=D1POST dir=B len=10 row=15 col=20 type=A
+  string d1cnty = 13;  // dds=D1CNTY dir=B len=15 row=16 col=20 type=A
+  string d1hphn = 14;  // dds=D1HPHN dir=B len=24 row=17 col=20 type=A
+  string d1ext = 15;  // dds=D1EXT dir=B len=4 row=18 col=20 type=A
+  int64 d1rpto = 16;  // dds=D1RPTO dir=B len=5 row=19 col=20 type=Y
+  string screen_state = 17;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw200rDtlrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string d1mode = 4;  // dds=D1MODE dir=O len=10 row=3 col=2 type=A
+  int64 d1emp = 5;  // dds=D1EMP dir=B len=5 row=5 col=20 type=Y
+  string d1lnam = 6;  // dds=D1LNAM dir=B len=20 row=6 col=20 type=A
+  string d1fnam = 7;  // dds=D1FNAM dir=B len=10 row=7 col=20 type=A
+  string d1titl = 8;  // dds=D1TITL dir=B len=30 row=8 col=20 type=A
+  string d1crts = 9;  // dds=D1CRTS dir=B len=25 row=9 col=20 type=A
+  int64 d1bdat = 10;  // dds=D1BDAT dir=B len=8 row=10 col=20 type=Y
+  int64 d1hdat = 11;  // dds=D1HDAT dir=B len=8 row=11 col=20 type=Y
+  string d1addr = 12;  // dds=D1ADDR dir=B len=60 row=12 col=20 type=A
+  string d1city = 13;  // dds=D1CITY dir=B len=15 row=13 col=20 type=A
+  string d1regn = 14;  // dds=D1REGN dir=B len=15 row=14 col=20 type=A
+  string d1post = 15;  // dds=D1POST dir=B len=10 row=15 col=20 type=A
+  string d1cnty = 16;  // dds=D1CNTY dir=B len=15 row=16 col=20 type=A
+  string d1hphn = 17;  // dds=D1HPHN dir=B len=24 row=17 col=20 type=A
+  string d1ext = 18;  // dds=D1EXT dir=B len=4 row=18 col=20 type=A
+  int64 d1rpto = 19;  // dds=D1RPTO dir=B len=5 row=19 col=20 type=Y
+  string d1rpnm = 20;  // dds=D1RPNM dir=O len=30 row=19 col=27 type=A
+  string d1msg = 21;  // dds=D1MSG dir=O len=78 row=23 col=2 type=A
+  bool ind_40 = 22;  // indicator 40 conditions D1EMP DSPATR(PR)
+  bool ind_41 = 23;  // indicator 41 conditions D1EMP DSPATR(PR), D1LNAM DSPATR(PR), D1FNAM DSPATR(PR), D1TITL D
+  bool ind_51 = 24;  // indicator 51 conditions D1EMP DSPATR(RI
+  bool ind_52 = 25;  // indicator 52 conditions D1LNAM DSPATR(RI
+  bool ind_53 = 26;  // indicator 53 conditions D1FNAM DSPATR(RI
+  bool ind_56 = 27;  // indicator 56 conditions D1BDAT DSPATR(RI
+  bool ind_57 = 28;  // indicator 57 conditions D1HDAT DSPATR(RI
+  bool ind_58 = 29;  // indicator 58 conditions D1RPTO DSPATR(RI
+  string screen_state = 30;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw200rShown shown = 31;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw200rCall call = 32;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw200rDltrecRequest {
+  Nw200rKey key = 1;  // the key that submitted the screen
+  string d2conf = 2;  // dds=D2CONF dir=B len=1 row=10 col=32 type=A
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw200rDltrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  int64 d2emp = 4;  // dds=D2EMP dir=O len=5 row=6 col=27 type=Y
+  string d2name = 5;  // dds=D2NAME dir=O len=30 row=7 col=27 type=A
+  string d2conf = 6;  // dds=D2CONF dir=B len=1 row=10 col=32 type=A
+  string screen_state = 7;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw200rShown shown = 8;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw200rCall call = 9;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw200rNotrecRequest {
+  Nw200rKey key = 1;  // the key that submitted the screen
+  string n01 = 2;  // dds=N01 dir=B len=60 row=6 col=10 type=A
+  string n02 = 3;  // dds=N02 dir=B len=60 row=7 col=10 type=A
+  string n03 = 4;  // dds=N03 dir=B len=60 row=8 col=10 type=A
+  string n04 = 5;  // dds=N04 dir=B len=60 row=9 col=10 type=A
+  string n05 = 6;  // dds=N05 dir=B len=60 row=10 col=10 type=A
+  string n06 = 7;  // dds=N06 dir=B len=60 row=11 col=10 type=A
+  string n07 = 8;  // dds=N07 dir=B len=60 row=12 col=10 type=A
+  string n08 = 9;  // dds=N08 dir=B len=60 row=13 col=10 type=A
+  string n09 = 10;  // dds=N09 dir=B len=60 row=14 col=10 type=A
+  string n10 = 11;  // dds=N10 dir=B len=60 row=15 col=10 type=A
+  string screen_state = 12;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw200rNotrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  int64 n0emp = 4;  // dds=N0EMP dir=O len=5 row=3 col=12 type=Y
+  string n0name = 5;  // dds=N0NAME dir=O len=30 row=3 col=19 type=A
+  string n01 = 6;  // dds=N01 dir=B len=60 row=6 col=10 type=A
+  string n02 = 7;  // dds=N02 dir=B len=60 row=7 col=10 type=A
+  string n03 = 8;  // dds=N03 dir=B len=60 row=8 col=10 type=A
+  string n04 = 9;  // dds=N04 dir=B len=60 row=9 col=10 type=A
+  string n05 = 10;  // dds=N05 dir=B len=60 row=10 col=10 type=A
+  string n06 = 11;  // dds=N06 dir=B len=60 row=11 col=10 type=A
+  string n07 = 12;  // dds=N07 dir=B len=60 row=12 col=10 type=A
+  string n08 = 13;  // dds=N08 dir=B len=60 row=13 col=10 type=A
+  string n09 = 14;  // dds=N09 dir=B len=60 row=14 col=10 type=A
+  string n10 = 15;  // dds=N10 dir=B len=60 row=15 col=10 type=A
+  string screen_state = 16;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw200rShown shown = 17;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw200rCall call = 18;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw200rResumeRequest {
+  string screen_state = 1;  // opaque: the screen_state of the response whose call opened the other program, sent back unchanged
+  Nw200rCall returned = 2;  // the called program's USING parameters as it handed them back: its return_<param> values under the same field names as in call, in the field of that program (one field set)
+}
+
+message Nw200rResumeResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next after the program goes on from its CALL; return when the program ends
+  string screen_state = 4;  // opaque state the program keeps between screens; send it back on the next screen call
+  Nw200rShown shown = 5;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw200rCall call = 6;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw200rShown {
+  Nw200rFmt01Response fmt01 = 1;
+  Nw200rSflctlResponse sflctl = 2;
+  Nw200rDtlrecResponse dtlrec = 3;
+  Nw200rDltrecResponse dltrec = 4;
+  Nw200rNotrecResponse notrec = 5;
+}
+
+message Nw200rCallNw510r {
+  sint32 pemp = 1;  // rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20 USING PEMP of NW510R: in call the value passed, in returned the value handed back (the called program's return_pemp)
+}
+
+message Nw200rCall {
+  Nw200rCallNw510r nw510r = 1;  // call=NW510R service=Nw510rScreen site=qrpglesrc/nw200r.rpgle:274
+}
+
+service Nw200rScreen {
+  rpc DescribeScreen(Nw200rDescribeScreenRequest) returns (ScreenDescriptor) { option (google.api.http) = {get: "/screens/nw200r"}; }  // screen=NW200D program=NW200R
+  rpc Fmt01(Nw200rFmt01Request) returns (Nw200rFmt01Response) { option (google.api.http) = {post: "/screens/nw200r/fmt01" body: "*"}; }  // screen=NW200D/FMT01 program=NW200R
+  rpc Sflctl(Nw200rSflctlRequest) returns (Nw200rSflctlResponse) { option (google.api.http) = {post: "/screens/nw200r/sflctl" body: "*"}; }  // screen=NW200D/SFLCTL program=NW200R
+  rpc Sflrec(Nw200rSflrecRequest) returns (Nw200rSflrecResponse) { option (google.api.http) = {post: "/screens/nw200r/sflrec" body: "*"}; }  // screen=NW200D/SFLREC program=NW200R
+  rpc Dtlrec(Nw200rDtlrecRequest) returns (Nw200rDtlrecResponse) { option (google.api.http) = {post: "/screens/nw200r/dtlrec" body: "*"}; }  // screen=NW200D/DTLREC program=NW200R
+  rpc Dltrec(Nw200rDltrecRequest) returns (Nw200rDltrecResponse) { option (google.api.http) = {post: "/screens/nw200r/dltrec" body: "*"}; }  // screen=NW200D/DLTREC program=NW200R
+  rpc Notrec(Nw200rNotrecRequest) returns (Nw200rNotrecResponse) { option (google.api.http) = {post: "/screens/nw200r/notrec" body: "*"}; }  // screen=NW200D/NOTREC program=NW200R
+  rpc Resume(Nw200rResumeRequest) returns (Nw200rResumeResponse) { option (google.api.http) = {post: "/screens/nw200r/_resume" body: "*"}; }  // screen=NW200D/_RESUME program=NW200R
+}
+
+// screen-descriptor program=NW200R begin
+// {
+//   "program": "NW200R",
+//   "displayFile": "NW200D",
+//   "dspSize": "24 80 *DS3",
+//   "commandKeys": [
+//     {
+//       "key": "CF03",
+//       "indicator": "03",
+//       "text": "Exit"
+//     },
+//     {
+//       "key": "CF12",
+//       "indicator": "12",
+//       "text": "Cancel"
+//     }
+//   ],
+//   "formats": [
+//     {
+//       "name": "SFLREC",
+//       "role": "SFL",
+//       "fields": [
+//         {
+//           "name": "S1OPT",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 1,
+//           "row": 8,
+//           "col": 3,
+//           "values": [
+//             " ",
+//             "2",
+//             "4",
+//             "5",
+//             "7",
+//             "9"
+//           ]
+//         },
+//         {
+//           "name": "S1EMP",
+//           "usage": "O",
+//           "type": "Y",
+//           "length": 5,
+//           "row": 8,
+//           "col": 6,
+//           "edit": "EDTCDE(Z)"
+//         },
+//         {
+//           "name": "S1LNAM",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 20,
+//           "row": 8,
+//           "col": 12
+//         },
+//         {
+//           "name": "S1FNAM",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 10,
+//           "row": 8,
+//           "col": 33
+//         },
+//         {
+//           "name": "S1TITL",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 30,
+//           "row": 8,
+//           "col": 44
+//         }
+//       ]
+//     },
+//     {
+//       "name": "SFLCTL",
+//       "role": "SFLCTL",
+//       "subfile": "SFLREC",
+//       "sflPage": 12,
+//       "sflSize": 12,
+//       "commandKeys": [
+//         {
+//           "key": "ROLLUP",
+//           "indicator": "25",
+//           "text": "Page down"
+//         },
+//         {
+//           "key": "CF06",
+//           "indicator": "06",
+//           "text": "Add"
+//         }
+//       ],
+//       "fields": [
+//         {
+//           "name": "C1POS",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 20,
+//           "row": 3,
+//           "col": 24
+//         }
+//       ],
+//       "constants": [
+//         {
+//           "text": "NW200D",
+//           "row": 1,
+//           "col": 2
+//         },
+//         {
+//           "text": "Employee Master Maintenance",
+//           "row": 1,
+//           "col": 26
+//         },
+//         {
+//           "row": 1,
+//           "col": 72
+//         },
+//         {
+//           "row": 2,
+//           "col": 2
+//         },
+//         {
+//           "row": 2,
+//           "col": 72
+//         },
+//         {
+//           "text": "Position to last name",
+//           "row": 3,
+//           "col": 2
+//         },
+//         {
+//           "text": "2=Change 4=Delete 5=Display",
+//           "row": 5,
+//           "col": 2
+//         },
+//         {
+//           "text": "7=Notes 9=Territories",
+//           "row": 5,
+//           "col": 30
+//         },
+//         {
+//           "text": "Opt",
+//           "row": 7,
+//           "col": 2
+//         },
+//         {
+//           "text": "Emp#",
+//           "row": 7,
+//           "col": 6
+//         },
+//         {
+//           "text": "Last name",
+//           "row": 7,
+//           "col": 12
+//         },
+//         {
+//           "text": "First name",
+//           "row": 7,
+//           "col": 33
+//         },
+//         {
+//           "text": "Title",
+//           "row": 7,
+//           "col": 44
+//         }
+//       ]
+//     },
+//     {
+//       "name": "FMT01",
+//       "role": "RECORD",
+//       "fields": [
+//         {
+//           "name": "MSGLIN",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 78,
+//           "row": 23,
+//           "col": 2,
+//           "dspatr": "HI",
+//           "attributes": [
+//             {
+//               "value": "HI"
+//             }
+//           ]
+//         }
+//       ],
+//       "constants": [
+//         {
+//           "text": "F3=Exit   F6=Add   F12=Cancel",
+//           "row": 22,
+//           "col": 2
+//         },
+//         {
+//           "text": "Roll up=Next page",
+//           "row": 22,
+//           "col": 34
+//         }
+//       ]
+//     },
+//     {
+//       "name": "DTLREC",
+//       "role": "RECORD",
+//       "fields": [
+//         {
+//           "name": "D1MODE",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 10,
+//           "row": 3,
+//           "col": 2,
+//           "dspatr": "RI",
+//           "attributes": [
+//             {
+//               "value": "RI"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1EMP",
+//           "usage": "B",
+//           "type": "Y",
+//           "length": 5,
+//           "row": 5,
+//           "col": 20,
+//           "edit": "EDTCDE(Z)",
+//           "dspatr": "PR RI PC",
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "40"
+//             },
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             },
+//             {
+//               "value": "RI PC",
+//               "indicators": "51"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1LNAM",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 20,
+//           "row": 6,
+//           "col": 20,
+//           "dspatr": "PR RI PC",
+//           "checks": [
+//             "LC"
+//           ],
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             },
+//             {
+//               "value": "RI PC",
+//               "indicators": "52"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1FNAM",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 10,
+//           "row": 7,
+//           "col": 20,
+//           "dspatr": "PR RI PC",
+//           "checks": [
+//             "LC"
+//           ],
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             },
+//             {
+//               "value": "RI PC",
+//               "indicators": "53"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1TITL",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 30,
+//           "row": 8,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "checks": [
+//             "LC"
+//           ],
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1CRTS",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 25,
+//           "row": 9,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "checks": [
+//             "LC"
+//           ],
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1BDAT",
+//           "usage": "B",
+//           "type": "Y",
+//           "length": 8,
+//           "row": 10,
+//           "col": 20,
+//           "edit": "EDTWRD('  /  /    ')",
+//           "dspatr": "PR RI PC",
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             },
+//             {
+//               "value": "RI PC",
+//               "indicators": "56"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1HDAT",
+//           "usage": "B",
+//           "type": "Y",
+//           "length": 8,
+//           "row": 11,
+//           "col": 20,
+//           "edit": "EDTWRD('  /  /    ')",
+//           "dspatr": "PR RI PC",
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             },
+//             {
+//               "value": "RI PC",
+//               "indicators": "57"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1ADDR",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 12,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "checks": [
+//             "LC"
+//           ],
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1CITY",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 15,
+//           "row": 13,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "checks": [
+//             "LC"
+//           ],
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1REGN",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 15,
+//           "row": 14,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "checks": [
+//             "LC"
+//           ],
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1POST",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 10,
+//           "row": 15,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1CNTY",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 15,
+//           "row": 16,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "checks": [
+//             "LC"
+//           ],
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1HPHN",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 24,
+//           "row": 17,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1EXT",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 4,
+//           "row": 18,
+//           "col": 20,
+//           "dspatr": "PR",
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1RPTO",
+//           "usage": "B",
+//           "type": "Y",
+//           "length": 5,
+//           "row": 19,
+//           "col": 20,
+//           "edit": "EDTCDE(Z)",
+//           "dspatr": "PR RI PC",
+//           "attributes": [
+//             {
+//               "value": "PR",
+//               "indicators": "41"
+//             },
+//             {
+//               "value": "RI PC",
+//               "indicators": "58"
+//             }
+//           ]
+//         },
+//         {
+//           "name": "D1RPNM",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 30,
+//           "row": 19,
+//           "col": 27
+//         },
+//         {
+//           "name": "D1MSG",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 78,
+//           "row": 23,
+//           "col": 2,
+//           "dspatr": "HI",
+//           "attributes": [
+//             {
+//               "value": "HI"
+//             }
+//           ]
+//         }
+//       ],
+//       "constants": [
+//         {
+//           "text": "NW200D",
+//           "row": 1,
+//           "col": 2
+//         },
+//         {
+//           "text": "Employee Master Maintenance",
+//           "row": 1,
+//           "col": 26
+//         },
+//         {
+//           "row": 1,
+//           "col": 72
+//         },
+//         {
+//           "row": 2,
+//           "col": 2
+//         },
+//         {
+//           "row": 2,
+//           "col": 72
+//         },
+//         {
+//           "text": "Employee no. . .",
+//           "row": 5,
+//           "col": 2
+//         },
+//         {
+//           "text": "Last name . . .",
+//           "row": 6,
+//           "col": 2
+//         },
+//         {
+//           "text": "First name . . .",
+//           "row": 7,
+//           "col": 2
+//         },
+//         {
+//           "text": "Title . . . . .",
+//           "row": 8,
+//           "col": 2
+//         },
+//         {
+//           "text": "Courtesy . . . .",
+//           "row": 9,
+//           "col": 2
+//         },
+//         {
+//           "text": "Birth date . . .",
+//           "row": 10,
+//           "col": 2
+//         },
+//         {
+//           "text": "MMDDYYYY",
+//           "row": 10,
+//           "col": 32
+//         },
+//         {
+//           "text": "Hire date . . .",
+//           "row": 11,
+//           "col": 2
+//         },
+//         {
+//           "text": "MMDDYYYY",
+//           "row": 11,
+//           "col": 32
+//         },
+//         {
+//           "text": "Address . . . .",
+//           "row": 12,
+//           "col": 2
+//         },
+//         {
+//           "text": "City . . . . . .",
+//           "row": 13,
+//           "col": 2
+//         },
+//         {
+//           "text": "Region . . . . .",
+//           "row": 14,
+//           "col": 2
+//         },
+//         {
+//           "text": "Postal code . .",
+//           "row": 15,
+//           "col": 2
+//         },
+//         {
+//           "text": "Country . . . .",
+//           "row": 16,
+//           "col": 2
+//         },
+//         {
+//           "text": "Home phone . . .",
+//           "row": 17,
+//           "col": 2
+//         },
+//         {
+//           "text": "Extension . . .",
+//           "row": 18,
+//           "col": 2
+//         },
+//         {
+//           "text": "Reports to . . .",
+//           "row": 19,
+//           "col": 2
+//         },
+//         {
+//           "text": "F3=Exit   F12=Cancel",
+//           "row": 22,
+//           "col": 2
+//         }
+//       ]
+//     },
+//     {
+//       "name": "NOTREC",
+//       "role": "RECORD",
+//       "fields": [
+//         {
+//           "name": "N0EMP",
+//           "usage": "O",
+//           "type": "Y",
+//           "length": 5,
+//           "row": 3,
+//           "col": 12,
+//           "edit": "EDTCDE(Z)"
+//         },
+//         {
+//           "name": "N0NAME",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 30,
+//           "row": 3,
+//           "col": 19
+//         },
+//         {
+//           "name": "N01",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 6,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N02",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 7,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N03",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 8,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N04",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 9,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N05",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 10,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N06",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 11,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N07",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 12,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N08",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 13,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N09",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 14,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         },
+//         {
+//           "name": "N10",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 60,
+//           "row": 15,
+//           "col": 10,
+//           "checks": [
+//             "LC"
+//           ]
+//         }
+//       ],
+//       "constants": [
+//         {
+//           "text": "NW200D",
+//           "row": 1,
+//           "col": 2
+//         },
+//         {
+//           "text": "Employee Notes",
+//           "row": 1,
+//           "col": 33
+//         },
+//         {
+//           "row": 1,
+//           "col": 72
+//         },
+//         {
+//           "row": 2,
+//           "col": 2
+//         },
+//         {
+//           "row": 2,
+//           "col": 72
+//         },
+//         {
+//           "text": "Employee",
+//           "row": 3,
+//           "col": 2
+//         },
+//         {
+//           "text": "Only 10 lines are kept.",
+//           "row": 17,
+//           "col": 10
+//         },
+//         {
+//           "text": "Enter=Save   F12=Cancel",
+//           "row": 22,
+//           "col": 2
+//         }
+//       ]
+//     },
+//     {
+//       "name": "DLTREC",
+//       "role": "RECORD",
+//       "fields": [
+//         {
+//           "name": "D2EMP",
+//           "usage": "O",
+//           "type": "Y",
+//           "length": 5,
+//           "row": 6,
+//           "col": 27,
+//           "edit": "EDTCDE(Z)"
+//         },
+//         {
+//           "name": "D2NAME",
+//           "usage": "O",
+//           "type": "A",
+//           "length": 30,
+//           "row": 7,
+//           "col": 27
+//         },
+//         {
+//           "name": "D2CONF",
+//           "usage": "B",
+//           "type": "A",
+//           "length": 1,
+//           "row": 10,
+//           "col": 32,
+//           "values": [
+//             "Y",
+//             "N"
+//           ]
+//         }
+//       ],
+//       "constants": [
+//         {
+//           "text": "NW200D",
+//           "row": 1,
+//           "col": 2
+//         },
+//         {
+//           "text": "Employee Master Maintenance",
+//           "row": 1,
+//           "col": 26
+//         },
+//         {
+//           "row": 1,
+//           "col": 72
+//         },
+//         {
+//           "row": 2,
+//           "col": 2
+//         },
+//         {
+//           "row": 2,
+//           "col": 72
+//         },
+//         {
+//           "text": "Delete employee",
+//           "row": 6,
+//           "col": 10
+//         },
+//         {
+//           "text": "Are you sure (Y/N) ?",
+//           "row": 10,
+//           "col": 10
+//         },
+//         {
+//           "text": "F12=Cancel",
+//           "row": 22,
+//           "col": 2
+//         }
+//       ]
+//     }
+//   ]
+// }
+// screen-descriptor program=NW200R end

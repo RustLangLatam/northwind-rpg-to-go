@@ -1,0 +1,272 @@
+syntax = "proto3";
+
+package milton_prism.services.nw300r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/services/nw300r/v1;nw300rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw300rRequest {
+  // no caller-visible parameters (the program has no LINKAGE/COMMAREA interface)
+}
+
+message Nw300rResponse {
+  string status = 1;  // execution status
+}
+
+// ---- Service (derived from RPG program interfaces (program name / *ENTRY PLIST)) ----
+
+// RPG INDICATOR 03 of NW300R: role KEY; test qrpglesrc/nw300r.rpgle:28 COND, qrpglesrc/nw300r.rpgle:104 COND, qrpglesrc/nw300r.rpgle:130 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw300d.dspf:7)
+// RPG INDICATOR 06 of NW300R: role KEY; test qrpglesrc/nw300r.rpgle:30 COND, qrpglesrc/nw300r.rpgle:31 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw300d.dspf:20)
+// RPG INDICATOR 12 of NW300R: role KEY; test qrpglesrc/nw300r.rpgle:29 COND, qrpglesrc/nw300r.rpgle:103 COND, qrpglesrc/nw300r.rpgle:129 COND, qrpglesrc/nw300r.rpgle:151 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw300d.dspf:8)
+// RPG INDICATOR 31 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD SFLDSP SFLCTL if 31
+// RPG INDICATOR 32 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD SFLDSPCTL SFLCTL if 32
+// RPG INDICATOR 33 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD SFLCLR SFLCTL if 33
+// RPG INDICATOR 34 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD SFLEND SFLCTL if 34
+// RPG INDICATOR 40 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD DSPATR(PR) DTLREC if 40
+// RPG INDICATOR 41 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD DSPATR(PR) DTLREC if 41
+// RPG INDICATOR 50 of NW300R: role OTHER
+// RPG INDICATOR 51 of NW300R: role ERROR; dspf KEYWORD ERRMSG(Company name required 51) DTLREC if 51
+// RPG INDICATOR 53 of NW300R: role ERROR; dspf KEYWORD ERRMSG(Country is required 53) DTLREC if 53
+// RPG INDICATOR 54 of NW300R: role ERROR; dspf KEYWORD ERRMSG(Phone has bad chars 54) DTLREC if 54
+// RPG INDICATOR 57 of NW300R: role ERROR; dspf KEYWORD ERRMSG(Fax has bad chars 57) DTLREC if 57
+// RPG INDICATOR 90 of NW300R: role FILE_STATUS
+// RPG INDICATOR 91 of NW300R: role FILE_STATUS
+// RPG INDICATOR 92 of NW300R: role FILE_STATUS
+// RPG INDICATOR LR of NW300R: role LAST_RECORD
+service Nw300rService {
+  rpc Nw300r(Nw300rRequest) returns (Nw300rResponse) {
+    option (google.api.http) = {
+      post: "/v1/nw300rs:nw300r"
+      body: "*"
+    };
+  }  // interactive:NW300R
+}
+
+// ---- Screen descriptor (derived by the platform from the DDS; DescribeScreen serves it unchanged) ----
+
+message ScreenDescriptor {
+  string program = 1;
+  string display_file = 2;
+  string dsp_size = 3;
+  repeated ScreenCommandKey command_keys = 4;
+  repeated ScreenFormat formats = 5;
+}
+
+message ScreenFormat {
+  string name = 1;
+  string role = 2;  // SFL, SFLCTL or RECORD
+  string subfile = 3;  // the SFL format an SFLCTL controls
+  uint32 sfl_page = 4;
+  uint32 sfl_size = 5;
+  ScreenWindow window = 6;
+  repeated ScreenCommandKey command_keys = 7;
+  repeated ScreenField fields = 8;
+  repeated ScreenConstant constants = 9;
+}
+
+message ScreenWindow {
+  uint32 start_row = 1;
+  uint32 start_col = 2;
+  uint32 rows = 3;
+  uint32 cols = 4;
+}
+
+message ScreenCommandKey {
+  string key = 1;
+  string indicator = 2;
+  string text = 3;
+  string indicators = 4;
+}
+
+message ScreenField {
+  string name = 1;
+  string usage = 2;  // I, O, B, H, M or P
+  string type = 3;
+  uint32 length = 4;
+  uint32 decimals = 5;
+  uint32 row = 6;
+  uint32 col = 7;
+  bool row_relative = 8;
+  bool col_relative = 9;
+  string indicators = 10;
+  string edit = 11;  // EDTCDE(x) or EDTWRD('...') as written; empty when the field is not edited
+  string dspatr = 12;  // DSPATR operands of the field, any indicator, e.g. ND PR; ND: a non-display field, its value never in logs or reports
+  repeated string checks = 13;  // CHECK codes as written; without LC the display station upper-cases what is typed
+  repeated string values = 14;  // VALUES: the only values the display station accepts; another never reaches the program
+  repeated ScreenAttribute attributes = 15;  // DSPATR keywords, each with the indicators that turn it on
+  repeated ScreenErrorMessage error_messages = 16;  // ERRMSG keywords: the message line text an indicator shows
+}
+
+message ScreenAttribute {
+  string value = 1;  // the DSPATR operand: HI, RI, PR, ND, UL, PC (cursor), several separated by blanks
+  string indicators = 2;  // the option indicators that condition it, as written; empty when always on
+}
+
+message ScreenErrorMessage {
+  string text = 1;
+  string indicator = 2;  // the response indicator the display station turns off on the next input; empty when none
+  string indicators = 3;  // the option indicators that show it, as written
+}
+
+message ScreenConstant {
+  string text = 1;
+  uint32 row = 2;
+  uint32 col = 3;
+  bool row_relative = 4;
+  bool col_relative = 5;
+  string indicators = 6;
+}
+
+// ---- Screen API of Nw300rScreen (ADR-0072 amendment 2) ----
+
+enum Nw300rKey {
+  NW300R_KEY_ENTER = 0;  // Enter
+  NW300R_KEY_CF03 = 1;  // Exit
+  NW300R_KEY_CF12 = 2;  // Cancel
+  NW300R_KEY_CF06 = 3;  // Add
+}
+
+message Nw300rDescribeScreenRequest {
+  // no parameters: the descriptor is fixed by the DDS
+}
+
+message Nw300rFmt01Request {
+  Nw300rKey key = 1;  // the key that submitted the screen
+  string screen_state = 2;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw300rFmt01Response {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string msglin = 4;  // dds=MSGLIN dir=O len=78 row=23 col=2 type=A
+  string screen_state = 5;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw300rShown shown = 6;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw300rSflctlRequest {
+  Nw300rKey key = 1;  // the key that submitted the screen
+  string c1pos = 2;  // dds=C1POS dir=B len=20 row=3 col=23 type=A
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw300rSflctlResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string c1pos = 4;  // dds=C1POS dir=B len=20 row=3 col=23 type=A
+  string page_token = 5;  // opaque token of the first page of SFLREC as this screen loaded it (positioning included); send it to the subfile rpc
+  bool ind_31 = 6;  // indicator 31 conditions SFLDSP
+  bool ind_32 = 7;  // indicator 32 conditions SFLDSPCTL
+  bool ind_33 = 8;  // indicator 33 conditions SFLCLR
+  bool ind_34 = 9;  // indicator 34 conditions SFLEND
+  string screen_state = 10;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw300rShown shown = 11;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw300rSflrecRow {
+  string s1opt = 1;  // dds=S1OPT dir=B len=1 row=8 col=3 type=A
+  int64 s1sup = 2;  // dds=S1SUP dir=O len=5 row=8 col=6 type=Y
+  string s1name = 3;  // dds=S1NAME dir=O len=30 row=8 col=13 type=A
+  string s1city = 4;  // dds=S1CITY dir=O len=15 row=8 col=45 type=A
+  string s1cnty = 5;  // dds=S1CNTY dir=O len=15 row=8 col=62 type=A
+}
+
+message Nw300rSflrecRequest {
+  repeated Nw300rSflrecRow rows = 1;  // subfile rows the user changed (input-capable and hidden fields)
+  string page_token = 2;  // opaque: the page to show (from the control response or next_page_token), or the page the changed rows belong to
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+  Nw300rKey key = 4;  // the key pressed with the rows: unset is Enter; a CF key sends the rows as Enter does (VALUES applies, the next READC gets them), a CA key sends none
+}
+
+message Nw300rSflrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  repeated Nw300rSflrecRow rows = 3;  // one page of subfile rows
+  uint32 page_size = 4;  // SFLPAG 13 rows per page (SFLCTL)
+  string next_page_token = 5;  // empty on the last page
+  bool end_of_list = 6;  // no more rows (SFLEND)
+  string next = 7;  // the format shown next: after a page request, the control format SFLCTL (its page is shown inside it); return when the program ends
+  string screen_state = 8;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw300rShown shown = 9;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw300rDtlrecRequest {
+  Nw300rKey key = 1;  // the key that submitted the screen
+  int64 smsup = 2;  // dds=SMSUP# dir=B len=5 row=5 col=20 type=P
+  string smname = 3;  // dds=SMNAME dir=B len=40 row=6 col=20 type=A
+  string smcont = 4;  // dds=SMCONT dir=B len=30 row=7 col=20 type=A
+  string smtitl = 5;  // dds=SMTITL dir=B len=30 row=8 col=20 type=A
+  string smaddr = 6;  // dds=SMADDR dir=B len=60 row=9 col=20 type=A
+  string smcity = 7;  // dds=SMCITY dir=B len=15 row=10 col=20 type=A
+  string smregn = 8;  // dds=SMREGN dir=B len=15 row=11 col=20 type=A
+  string smpost = 9;  // dds=SMPOST dir=B len=10 row=12 col=20 type=A
+  string smcnty = 10;  // dds=SMCNTY dir=B len=15 row=13 col=20 type=A
+  string smphon = 11;  // dds=SMPHON dir=B len=24 row=14 col=20 type=A
+  string smfax = 12;  // dds=SMFAX dir=B len=24 row=15 col=20 type=A
+  string smhome = 13;  // dds=SMHOME dir=B len=80 row=17 col=2 type=A
+  string screen_state = 14;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw300rDtlrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string d1mode = 4;  // dds=D1MODE dir=O len=10 row=3 col=2 type=A
+  int64 smsup = 5;  // dds=SMSUP# dir=B len=5 row=5 col=20 type=P
+  string smname = 6;  // dds=SMNAME dir=B len=40 row=6 col=20 type=A
+  string smcont = 7;  // dds=SMCONT dir=B len=30 row=7 col=20 type=A
+  string smtitl = 8;  // dds=SMTITL dir=B len=30 row=8 col=20 type=A
+  string smaddr = 9;  // dds=SMADDR dir=B len=60 row=9 col=20 type=A
+  string smcity = 10;  // dds=SMCITY dir=B len=15 row=10 col=20 type=A
+  string smregn = 11;  // dds=SMREGN dir=B len=15 row=11 col=20 type=A
+  string smpost = 12;  // dds=SMPOST dir=B len=10 row=12 col=20 type=A
+  string smcnty = 13;  // dds=SMCNTY dir=B len=15 row=13 col=20 type=A
+  string smphon = 14;  // dds=SMPHON dir=B len=24 row=14 col=20 type=A
+  string smfax = 15;  // dds=SMFAX dir=B len=24 row=15 col=20 type=A
+  string smhome = 16;  // dds=SMHOME dir=B len=80 row=17 col=2 type=A
+  bool ind_40 = 17;  // indicator 40 conditions SMSUP_ DSPATR(PR)
+  bool ind_41 = 18;  // indicator 41 conditions SMSUP_ DSPATR(PR), SMNAME DSPATR(PR), SMCONT DSPATR(PR), SMTITL
+  bool ind_51 = 19;  // indicator 51 conditions SMNAME ERRMSG(_Company
+  bool ind_53 = 20;  // indicator 53 conditions SMCNTY ERRMSG(_Country
+  bool ind_54 = 21;  // indicator 54 conditions SMPHON ERRMSG(_Phone
+  bool ind_57 = 22;  // indicator 57 conditions SMFAX ERRMSG(_Fax
+  string screen_state = 23;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw300rShown shown = 24;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw300rDltrecRequest {
+  Nw300rKey key = 1;  // the key that submitted the screen
+  string d2conf = 2;  // dds=D2CONF dir=B len=1 row=10 col=32 type=A
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw300rDltrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  int64 d2sup = 4;  // dds=D2SUP dir=O len=5 row=6 col=26 type=Y
+  string d2name = 5;  // dds=D2NAME dir=O len=40 row=7 col=26 type=A
+  string d2conf = 6;  // dds=D2CONF dir=B len=1 row=10 col=32 type=A
+  string screen_state = 7;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw300rShown shown = 8;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw300rShown {
+  Nw300rFmt01Response fmt01 = 1;
+  Nw300rSflctlResponse sflctl = 2;
+  Nw300rDtlrecResponse dtlrec = 3;
+  Nw300rDltrecResponse dltrec = 4;
+}
+
+service Nw300rScreen {
+  rpc DescribeScreen(Nw300rDescribeScreenRequest) returns (ScreenDescriptor) { option (google.api.http) = {get: "/screens/nw300r"}; }  // screen=NW300D program=NW300R
+  rpc Fmt01(Nw300rFmt01Request) returns (Nw300rFmt01Response) { option (google.api.http) = {post: "/screens/nw300r/fmt01" body: "*"}; }  // screen=NW300D/FMT01 program=NW300R
+  rpc Sflctl(Nw300rSflctlRequest) returns (Nw300rSflctlResponse) { option (google.api.http) = {post: "/screens/nw300r/sflctl" body: "*"}; }  // screen=NW300D/SFLCTL program=NW300R
+  rpc Sflrec(Nw300rSflrecRequest) returns (Nw300rSflrecResponse) { option (google.api.http) = {post: "/screens/nw300r/sflrec" body: "*"}; }  // screen=NW300D/SFLREC program=NW300R
+  rpc Dtlrec(Nw300rDtlrecRequest) returns (Nw300rDtlrecResponse) { option (google.api.http) = {post: "/screens/nw300r/dtlrec" body: "*"}; }  // screen=NW300D/DTLREC program=NW300R
+  rpc Dltrec(Nw300rDltrecRequest) returns (Nw300rDltrecResponse) { option (google.api.http) = {post: "/screens/nw300r/dltrec" body: "*"}; }  // screen=NW300D/DLTREC program=NW300R
+}

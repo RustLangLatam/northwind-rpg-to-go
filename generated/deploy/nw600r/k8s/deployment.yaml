@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nw600r
+  labels:
+    app: nw600r
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nw600r
+  template:
+    metadata:
+      labels:
+        app: nw600r
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9109"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: nw600r
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: nw600r
+          image: nw600r:1.0.0-dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: app
+              containerPort: 50060
+            - name: metrics
+              containerPort: 9109
+          envFrom:
+            - configMapRef:
+                name: nw600r-config
+            - secretRef:
+                name: nw600r-secret
+          env:
+            - name: SCREEN_STATE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: nw600r-secret
+                  key: SCREEN_STATE_KEY
+                  optional: false
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 128Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+              ephemeral-storage: 512Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 9109
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 9109
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 9109
+            periodSeconds: 10
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: dir-print-output
+              mountPath: /var/lib/nw600r/print-output
+            - name: tls
+              mountPath: /etc/nw600r/tls
+              readOnly: true
+            - name: metrics-token
+              mountPath: /etc/nw600r/metrics
+              readOnly: true
+            - name: db2-ca
+              mountPath: /etc/nw600r/db2-ca
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: dir-print-output
+          emptyDir:
+            sizeLimit: 128Mi
+        - name: tls
+          secret:
+            secretName: nw600r-tls
+        - name: metrics-token
+          secret:
+            secretName: nw600r-metrics
+        - name: db2-ca
+          configMap:
+            name: nw600r-db2-ca
+            optional: true

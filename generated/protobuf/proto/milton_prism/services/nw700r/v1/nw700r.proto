@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package milton_prism.services.nw700r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/services/nw700r/v1;nw700rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw700rRequest {
+  // no caller-visible parameters (the program has no LINKAGE/COMMAREA interface)
+}
+
+message Nw700rResponse {
+  string status = 1;  // execution status
+}
+
+// ---- Service (derived from RPG program interfaces (program name / *ENTRY PLIST)) ----
+
+// RPG CYCLE of NW700R: primary file CUSMSTL2 (qrpgsrc/nw700r.rpg:11); the program reads no record itself: the cycle is an explicit loop (read next primary record, compare control fields of each level with the previous record, a break at a higher level sets the lower ones, total-time output before detail-time, LR at end of file)
+// control level L1 on field CMCNTY (qrpgsrc/nw700r.rpg:14) rpg=CMCNTY type=A len=15
+// overflow indicator OF of QSYSPRT (qrpgsrc/nw700r.rpg:12)
+// RPG INDICATOR 01 of NW700R: role OTHER; set qrpgsrc/nw700r.rpg:13 ISPEC_RECORD; test qrpgsrc/nw700r.rpg:15 COND, qrpgsrc/nw700r.rpg:16 COND, qrpgsrc/nw700r.rpg:31 OSPEC
+// RPG INDICATOR 1P of NW700R: role OTHER; test qrpgsrc/nw700r.rpg:17 OSPEC, qrpgsrc/nw700r.rpg:24 OSPEC
+// RPG INDICATOR L1 of NW700R: role LEVEL_BREAK; set qrpgsrc/nw700r.rpg:14 ISPEC_LEVEL; test qrpgsrc/nw700r.rpg:37 OSPEC
+// RPG INDICATOR LR of NW700R: role LAST_RECORD; test qrpgsrc/nw700r.rpg:40 OSPEC
+// RPG INDICATOR OF of NW700R: role OVERFLOW; test qrpgsrc/nw700r.rpg:18 OSPEC, qrpgsrc/nw700r.rpg:25 OSPEC
+service Nw700rService {
+  rpc Nw700r(Nw700rRequest) returns (Nw700rResponse) {
+    option (google.api.http) = {
+      post: "/v1/nw700rs:nw700r"
+      body: "*"
+    };
+  }  // batch:NW700R
+}

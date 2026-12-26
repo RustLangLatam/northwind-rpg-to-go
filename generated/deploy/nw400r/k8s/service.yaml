@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nw400r
+  labels:
+    app: nw400r
+spec:
+  type: ClusterIP
+  selector:
+    app: nw400r
+  ports:
+    - name: app
+      port: 50055
+      targetPort: 50055

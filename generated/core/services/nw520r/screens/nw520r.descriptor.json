@@ -1,0 +1,227 @@
+{
+  "program": "NW520R",
+  "displayFile": "NW520D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF03",
+      "indicator": "03",
+      "text": "Exit"
+    },
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "SFLREC",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "S1OPT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 3,
+          "values": [
+            " ",
+            "4"
+          ]
+        },
+        {
+          "name": "S1CODE",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 8,
+          "col": 6
+        },
+        {
+          "name": "S1DESC",
+          "usage": "O",
+          "type": "A",
+          "length": 50,
+          "row": 8,
+          "col": 18
+        }
+      ]
+    },
+    {
+      "name": "SFLCTL",
+      "role": "SFLCTL",
+      "subfile": "SFLREC",
+      "sflPage": 12,
+      "sflSize": 100,
+      "commandKeys": [
+        {
+          "key": "CF06",
+          "indicator": "06",
+          "text": "Add"
+        }
+      ],
+      "fields": [
+        {
+          "name": "H1KEY",
+          "usage": "O",
+          "type": "A",
+          "length": 5,
+          "row": 3,
+          "col": 14,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        },
+        {
+          "name": "H1NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 3,
+          "col": 21
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW520D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Customer Demographic Types",
+          "row": 1,
+          "col": 27
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Customer",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "Options: 4=Remove",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Opt",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Code",
+          "row": 7,
+          "col": 6
+        },
+        {
+          "text": "Description",
+          "row": 7,
+          "col": 18
+        }
+      ]
+    },
+    {
+      "name": "FMT01",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "MSGLIN",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "F3=Exit   F6=Add   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "ADDREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "A1CODE",
+          "usage": "B",
+          "type": "A",
+          "length": 10,
+          "row": 6,
+          "col": 34,
+          "errorMessages": [
+            {
+              "text": "Code not found",
+              "indicator": "51",
+              "indicators": "51"
+            },
+            {
+              "text": "Already assigned",
+              "indicator": "52",
+              "indicators": "52"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW520D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Customer Demographic Types",
+          "row": 1,
+          "col": 27
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Customer type code . .",
+          "row": 6,
+          "col": 10
+        },
+        {
+          "text": "Enter=Add   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}

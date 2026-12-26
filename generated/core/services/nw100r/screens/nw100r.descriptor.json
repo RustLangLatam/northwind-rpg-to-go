@@ -1,0 +1,636 @@
+{
+  "program": "NW100R",
+  "displayFile": "NW100D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF03",
+      "indicator": "03",
+      "text": "Exit"
+    },
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "SFLREC",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "S1OPT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 3,
+          "values": [
+            " ",
+            "2",
+            "4",
+            "5",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "name": "S1CUST",
+          "usage": "O",
+          "type": "A",
+          "length": 5,
+          "row": 8,
+          "col": 7
+        },
+        {
+          "name": "S1NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 8,
+          "col": 14
+        },
+        {
+          "name": "S1CITY",
+          "usage": "O",
+          "type": "A",
+          "length": 15,
+          "row": 8,
+          "col": 46
+        },
+        {
+          "name": "S1CNTY",
+          "usage": "O",
+          "type": "A",
+          "length": 15,
+          "row": 8,
+          "col": 63
+        }
+      ]
+    },
+    {
+      "name": "SFLCTL",
+      "role": "SFLCTL",
+      "subfile": "SFLREC",
+      "sflPage": 13,
+      "sflSize": 500,
+      "commandKeys": [
+        {
+          "key": "CF06",
+          "indicator": "06",
+          "text": "Add"
+        }
+      ],
+      "fields": [
+        {
+          "name": "C1POS",
+          "usage": "B",
+          "type": "A",
+          "length": 20,
+          "row": 3,
+          "col": 23
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW100D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Customer Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Position to name . .",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "2=Change 4=Delete 5=Display",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "8=Orders 9=Types",
+          "row": 5,
+          "col": 30
+        },
+        {
+          "text": "Opt",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Cust",
+          "row": 7,
+          "col": 7
+        },
+        {
+          "text": "Company name",
+          "row": 7,
+          "col": 14
+        },
+        {
+          "text": "City",
+          "row": 7,
+          "col": 46
+        },
+        {
+          "text": "Country",
+          "row": 7,
+          "col": 63
+        }
+      ]
+    },
+    {
+      "name": "FMT01",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "MSGLIN",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "F3=Exit   F6=Add   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "DTLREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D1MODE",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 3,
+          "col": 2,
+          "dspatr": "RI",
+          "attributes": [
+            {
+              "value": "RI"
+            }
+          ]
+        },
+        {
+          "name": "D1CUST",
+          "usage": "B",
+          "type": "A",
+          "length": 5,
+          "row": 5,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "PR",
+              "indicators": "40"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Customer already exists",
+              "indicator": "55",
+              "indicators": "55"
+            },
+            {
+              "text": "Customer no. required",
+              "indicator": "56",
+              "indicators": "56"
+            }
+          ]
+        },
+        {
+          "name": "D1NAME",
+          "usage": "B",
+          "type": "A",
+          "length": 40,
+          "row": 6,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Company name required",
+              "indicator": "51",
+              "indicators": "51"
+            }
+          ]
+        },
+        {
+          "name": "D1CONT",
+          "usage": "B",
+          "type": "A",
+          "length": 30,
+          "row": 7,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1TITL",
+          "usage": "B",
+          "type": "A",
+          "length": 30,
+          "row": 8,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1ADDR",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 9,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1CITY",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 10,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1REGN",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 11,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1POST",
+          "usage": "B",
+          "type": "A",
+          "length": 10,
+          "row": 12,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1CNTY",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 13,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Country is required",
+              "indicator": "53",
+              "indicators": "53"
+            }
+          ]
+        },
+        {
+          "name": "D1PHON",
+          "usage": "B",
+          "type": "A",
+          "length": 24,
+          "row": 14,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Phone has bad chars",
+              "indicator": "54",
+              "indicators": "54"
+            }
+          ]
+        },
+        {
+          "name": "D1FAX",
+          "usage": "B",
+          "type": "A",
+          "length": 24,
+          "row": 15,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Fax has bad chars",
+              "indicator": "57",
+              "indicators": "57"
+            }
+          ]
+        },
+        {
+          "name": "D1CRDT",
+          "usage": "O",
+          "type": "Y",
+          "length": 6,
+          "row": 17,
+          "col": 20,
+          "edit": "EDTWRD('  /  /  ')"
+        },
+        {
+          "name": "D1CHDT",
+          "usage": "O",
+          "type": "Y",
+          "length": 6,
+          "row": 17,
+          "col": 40,
+          "edit": "EDTWRD('  /  /  ')"
+        },
+        {
+          "name": "D1CHUS",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 17,
+          "col": 53
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW100D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Customer Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Customer no. . .",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Company name . .",
+          "row": 6,
+          "col": 2
+        },
+        {
+          "text": "Contact  . . . .",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Contact title  .",
+          "row": 8,
+          "col": 2
+        },
+        {
+          "text": "Address  . . . .",
+          "row": 9,
+          "col": 2
+        },
+        {
+          "text": "City . . . . . .",
+          "row": 10,
+          "col": 2
+        },
+        {
+          "text": "Region . . . . .",
+          "row": 11,
+          "col": 2
+        },
+        {
+          "text": "Postal code  . .",
+          "row": 12,
+          "col": 2
+        },
+        {
+          "text": "Country  . . . .",
+          "row": 13,
+          "col": 2
+        },
+        {
+          "text": "Phone  . . . . .",
+          "row": 14,
+          "col": 2
+        },
+        {
+          "text": "Fax  . . . . . .",
+          "row": 15,
+          "col": 2
+        },
+        {
+          "text": "Created  . . . .",
+          "row": 17,
+          "col": 2
+        },
+        {
+          "text": "Changed",
+          "row": 17,
+          "col": 32
+        },
+        {
+          "text": "by",
+          "row": 17,
+          "col": 50
+        },
+        {
+          "text": "F3=Exit   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "DLTREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D2CUST",
+          "usage": "O",
+          "type": "A",
+          "length": 5,
+          "row": 6,
+          "col": 26
+        },
+        {
+          "name": "D2NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 7,
+          "col": 26
+        },
+        {
+          "name": "D2CONF",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 10,
+          "col": 32,
+          "values": [
+            "Y",
+            "N"
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW100D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Customer Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Delete customer",
+          "row": 6,
+          "col": 10
+        },
+        {
+          "text": "Are you sure (Y/N) ?",
+          "row": 10,
+          "col": 10
+        },
+        {
+          "text": "F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}

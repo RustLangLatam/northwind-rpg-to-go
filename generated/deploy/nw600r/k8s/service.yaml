@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nw600r
+  labels:
+    app: nw600r
+spec:
+  type: ClusterIP
+  selector:
+    app: nw600r
+  ports:
+    - name: app
+      port: 50060
+      targetPort: 50060

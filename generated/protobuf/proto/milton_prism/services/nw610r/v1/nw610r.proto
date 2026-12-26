@@ -1,0 +1,303 @@
+syntax = "proto3";
+
+package milton_prism.services.nw610r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/services/nw610r/v1;nw610rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw610rRequest {
+  // no caller-visible parameters (the program has no LINKAGE/COMMAREA interface)
+}
+
+message Nw610rResponse {
+  string status = 1;  // execution status
+}
+
+// ---- Service (derived from RPG program interfaces (program name / *ENTRY PLIST)) ----
+
+// RPG INDICATOR 03 of NW610R: role KEY; test qrpglesrc/nw610r.rpgle:46 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw610d.dspf:6)
+// RPG INDICATOR 05 of NW610R: role KEY; test qrpglesrc/nw610r.rpgle:48 COND, qrpglesrc/nw610r.rpgle:49 COND; dspf COMMAND_KEY CF05 SFLCTL if 05 (qddssrc/nw610d.dspf:23)
+// RPG INDICATOR 12 of NW610R: role KEY; test qrpglesrc/nw610r.rpgle:47 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw610d.dspf:7)
+// RPG INDICATOR 31 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:64 SETOF off, qrpglesrc/nw610r.rpgle:87 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw610d.dspf:25)
+// RPG INDICATOR 32 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:64 SETOF off, qrpglesrc/nw610r.rpgle:85 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw610d.dspf:26)
+// RPG INDICATOR 33 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:62 SETON on, qrpglesrc/nw610r.rpgle:64 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw610d.dspf:27)
+// RPG INDICATOR 34 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:85 SETON on; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw610d.dspf:28)
+// RPG INDICATOR 35 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:179 SETOF off, qrpglesrc/nw610r.rpgle:207 SETON on; dspf KEYWORD SFLDSP LINCTL if 35 (qddssrc/nw610d.dspf:83)
+// RPG INDICATOR 36 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:179 SETOF off, qrpglesrc/nw610r.rpgle:205 SETON on; dspf KEYWORD SFLDSPCTL LINCTL if 36 (qddssrc/nw610d.dspf:84)
+// RPG INDICATOR 37 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:177 SETON on, qrpglesrc/nw610r.rpgle:179 SETOF off; dspf KEYWORD SFLCLR LINCTL if 37 (qddssrc/nw610d.dspf:85)
+// RPG INDICATOR 38 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:205 SETON on; dspf KEYWORD SFLEND LINCTL if 38 (qddssrc/nw610d.dspf:86)
+// RPG INDICATOR 90 of NW610R: role FILE_STATUS; set qrpglesrc/nw610r.rpgle:69 RESULT_EQ, qrpglesrc/nw610r.rpgle:73 RESULT_EQ, qrpglesrc/nw610r.rpgle:77 RESULT_EQ, qrpglesrc/nw610r.rpgle:81 RESULT_EQ, qrpglesrc/nw610r.rpgle:183 RESULT_EQ, qrpglesrc/nw610r.rpgle:203 RESULT_EQ; test qrpglesrc/nw610r.rpgle:70 OPERAND, qrpglesrc/nw610r.rpgle:78 OPERAND, qrpglesrc/nw610r.rpgle:184 OPERAND
+// RPG INDICATOR 91 of NW610R: role FILE_STATUS; set qrpglesrc/nw610r.rpgle:114 RESULT_EQ, qrpglesrc/nw610r.rpgle:123 RESULT_EQ; test qrpglesrc/nw610r.rpgle:115 OPERAND
+// RPG INDICATOR 92 of NW610R: role FILE_STATUS; set qrpglesrc/nw610r.rpgle:130 RESULT_HI, qrpglesrc/nw610r.rpgle:150 RESULT_HI; test qrpglesrc/nw610r.rpgle:131 OPERAND, qrpglesrc/nw610r.rpgle:151 OPERAND
+// RPG INDICATOR 93 of NW610R: role FILE_STATUS; set qrpglesrc/nw610r.rpgle:99 RESULT_HI, qrpglesrc/nw610r.rpgle:188 RESULT_HI; test qrpglesrc/nw610r.rpgle:100 OPERAND, qrpglesrc/nw610r.rpgle:189 OPERAND
+// RPG INDICATOR LR of NW610R: role LAST_RECORD; set qrpglesrc/nw610r.rpgle:57 SETON on
+service Nw610rService {
+  rpc Nw610r(Nw610rRequest) returns (Nw610rResponse) {
+    option (google.api.http) = {post: "/v1/nw610rs:nw610r" body: "*"};
+  }  // interactive:NW610R
+}
+
+// ---- Screen descriptor (derived by the platform from the DDS; DescribeScreen serves it unchanged) ----
+
+message ScreenDescriptor {
+  string program = 1;
+  string display_file = 2;
+  string dsp_size = 3;
+  repeated ScreenCommandKey command_keys = 4;
+  repeated ScreenFormat formats = 5;
+}
+
+message ScreenFormat {
+  string name = 1;
+  string role = 2;  // SFL, SFLCTL or RECORD
+  string subfile = 3;  // the SFL format an SFLCTL controls
+  uint32 sfl_page = 4;
+  uint32 sfl_size = 5;
+  ScreenWindow window = 6;
+  repeated ScreenCommandKey command_keys = 7;
+  repeated ScreenField fields = 8;
+  repeated ScreenConstant constants = 9;
+}
+
+message ScreenWindow {
+  uint32 start_row = 1;
+  uint32 start_col = 2;
+  uint32 rows = 3;
+  uint32 cols = 4;
+}
+
+message ScreenCommandKey {
+  string key = 1;
+  string indicator = 2;
+  string text = 3;
+  string indicators = 4;
+}
+
+message ScreenField {
+  string name = 1;
+  string usage = 2;  // I, O, B, H, M or P
+  string type = 3;
+  uint32 length = 4;
+  uint32 decimals = 5;
+  uint32 row = 6;
+  uint32 col = 7;
+  bool row_relative = 8;
+  bool col_relative = 9;
+  string indicators = 10;
+  string edit = 11;  // EDTCDE(x) or EDTWRD('...') as written; empty when the field is not edited
+  string dspatr = 12;  // DSPATR operands of the field, any indicator, e.g. ND PR; ND: a non-display field, its value never in logs or reports
+  repeated string checks = 13;  // CHECK codes as written; without LC the display station upper-cases what is typed
+  repeated string values = 14;  // VALUES: the only values the display station accepts; another never reaches the program
+  repeated ScreenAttribute attributes = 15;  // DSPATR keywords, each with the indicators that turn it on
+  repeated ScreenErrorMessage error_messages = 16;  // ERRMSG keywords: the message line text an indicator shows
+}
+
+message ScreenAttribute {
+  string value = 1;  // the DSPATR operand: HI, RI, PR, ND, UL, PC (cursor), several separated by blanks
+  string indicators = 2;  // the option indicators that condition it, as written; empty when always on
+}
+
+message ScreenErrorMessage {
+  string text = 1;
+  string indicator = 2;  // the response indicator the display station turns off on the next input; empty when none
+  string indicators = 3;  // the option indicators that show it, as written
+}
+
+message ScreenConstant {
+  string text = 1;
+  uint32 row = 2;
+  uint32 col = 3;
+  bool row_relative = 4;
+  bool col_relative = 5;
+  string indicators = 6;
+}
+
+// ---- Screen API of Nw610rScreen (ADR-0072 amendment 2) ----
+
+enum Nw610rKey {
+  NW610R_KEY_ENTER = 0;  // Enter
+  NW610R_KEY_CF03 = 1;  // Exit
+  NW610R_KEY_CF12 = 2;  // Cancel
+  NW610R_KEY_CF05 = 3;  // Refresh
+}
+
+message Nw610rDescribeScreenRequest {
+  // no parameters: the descriptor is fixed by the DDS
+}
+
+message Nw610rFmt01Request {
+  Nw610rKey key = 1;  // the key that submitted the screen
+  string lda = 2;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw610rFmt01Response {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string msglin = 4;  // dds=MSGLIN dir=O len=78 row=23 col=2 type=A
+  string screen_state = 5;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw610rShown shown = 6;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  repeated SpooledFile spooled = 7;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key): site=qrpglesrc/nw610r.rpgle:215 cl=NW620C (qclsrc/nw620c.clp:13) batch=NW620R printer_file=QSYSPRT ovrprtf: splfname=NWINVOICE formtype=INVOICE hold=*YES pagesize=66 132
+}
+
+message Nw610rSflctlRequest {
+  Nw610rKey key = 1;  // the key that submitted the screen
+  string c1cust = 2;  // dds=C1CUST dir=B len=5 row=3 col=30 type=A
+  string lda = 3;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw610rSflctlResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string c1cust = 4;  // dds=C1CUST dir=B len=5 row=3 col=30 type=A
+  string page_token = 5;  // opaque token of the first page of SFLREC as this screen loaded it (positioning included); send it to the subfile rpc
+  bool ind_31 = 6;  // indicator 31 conditions SFLDSP
+  bool ind_32 = 7;  // indicator 32 conditions SFLDSPCTL
+  bool ind_33 = 8;  // indicator 33 conditions SFLCLR
+  bool ind_34 = 9;  // indicator 34 conditions SFLEND
+  string screen_state = 10;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw610rShown shown = 11;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  repeated SpooledFile spooled = 12;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key): site=qrpglesrc/nw610r.rpgle:215 cl=NW620C (qclsrc/nw620c.clp:13) batch=NW620R printer_file=QSYSPRT ovrprtf: splfname=NWINVOICE formtype=INVOICE hold=*YES pagesize=66 132
+}
+
+message Nw610rSflrecRow {
+  string s1opt = 1;  // dds=S1OPT dir=B len=1 row=8 col=3 type=A
+  int64 s1ord = 2;  // dds=S1ORD dir=O len=7 row=8 col=6 type=Y
+  string s1cust = 3;  // dds=S1CUST dir=O len=5 row=8 col=14 type=A
+  string s1cnam = 4;  // dds=S1CNAM dir=O len=20 row=8 col=20 type=A
+  int64 s1odat = 5;  // dds=S1ODAT dir=O len=6 row=8 col=41 type=Y
+  string s1stat = 6;  // dds=S1STAT dir=O len=1 row=8 col=51 type=A
+  string s1totl = 7;  // dds=S1TOTL dir=O len=11 dec=2 row=8 col=54 type=Y
+}
+
+message Nw610rSflrecRequest {
+  repeated Nw610rSflrecRow rows = 1;  // subfile rows the user changed (input-capable and hidden fields)
+  string page_token = 2;  // opaque: the page to show (from the control response or next_page_token), or the page the changed rows belong to
+  string lda = 3;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+  Nw610rKey key = 5;  // the key pressed with the rows: unset is Enter; a CF key sends the rows as Enter does (VALUES applies, the next READC gets them), a CA key sends none
+}
+
+message Nw610rSflrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  repeated Nw610rSflrecRow rows = 3;  // one page of subfile rows
+  uint32 page_size = 4;  // SFLPAG 12 rows per page (SFLCTL)
+  string next_page_token = 5;  // empty on the last page
+  bool end_of_list = 6;  // no more rows (SFLEND)
+  string next = 7;  // the format shown next: after a page request, the control format SFLCTL (its page is shown inside it); return when the program ends
+  string screen_state = 8;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw610rShown shown = 9;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  repeated SpooledFile spooled = 10;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key): site=qrpglesrc/nw610r.rpgle:215 cl=NW620C (qclsrc/nw620c.clp:13) batch=NW620R printer_file=QSYSPRT ovrprtf: splfname=NWINVOICE formtype=INVOICE hold=*YES pagesize=66 132
+}
+
+message Nw610rLinctlRequest {
+  Nw610rKey key = 1;  // the key that submitted the screen
+  string lda = 2;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw610rLinctlResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  int64 d1ord = 4;  // dds=D1ORD dir=O len=7 row=3 col=9 type=Y
+  string d1cust = 5;  // dds=D1CUST dir=O len=5 row=3 col=28 type=A
+  string d1cnam = 6;  // dds=D1CNAM dir=O len=40 row=3 col=34 type=A
+  int64 d1odat = 7;  // dds=D1ODAT dir=O len=6 row=4 col=11 type=Y
+  int64 d1rdat = 8;  // dds=D1RDAT dir=O len=6 row=4 col=31 type=Y
+  int64 d1sdat = 9;  // dds=D1SDAT dir=O len=6 row=4 col=50 type=Y
+  string d1stat = 10;  // dds=D1STAT dir=O len=1 row=4 col=68 type=A
+  string d1snam = 11;  // dds=D1SNAM dir=O len=40 row=5 col=11 type=A
+  string d1sadr = 12;  // dds=D1SADR dir=O len=60 row=6 col=11 type=A
+  string d1scty = 13;  // dds=D1SCTY dir=O len=15 row=7 col=11 type=A
+  string d1scnt = 14;  // dds=D1SCNT dir=O len=15 row=7 col=27 type=A
+  string d1shpv = 15;  // dds=D1SHPV dir=O len=1 row=7 col=54 type=A
+  string page_token = 16;  // opaque token of the first page of LINSFL as this screen loaded it (positioning included); send it to the subfile rpc
+  bool ind_35 = 17;  // indicator 35 conditions SFLDSP
+  bool ind_36 = 18;  // indicator 36 conditions SFLDSPCTL
+  bool ind_37 = 19;  // indicator 37 conditions SFLCLR
+  bool ind_38 = 20;  // indicator 38 conditions SFLEND
+  string screen_state = 21;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw610rShown shown = 22;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  repeated SpooledFile spooled = 23;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key): site=qrpglesrc/nw610r.rpgle:215 cl=NW620C (qclsrc/nw620c.clp:13) batch=NW620R printer_file=QSYSPRT ovrprtf: splfname=NWINVOICE formtype=INVOICE hold=*YES pagesize=66 132
+}
+
+message Nw610rLinsflRow {
+  int64 l1lin = 1;  // dds=L1LIN dir=O len=3 row=11 col=2 type=Y
+  int64 l1prd = 2;  // dds=L1PRD dir=O len=5 row=11 col=6 type=Y
+  string l1name = 3;  // dds=L1NAME dir=O len=25 row=11 col=12 type=A
+  int64 l1qty = 4;  // dds=L1QTY dir=O len=5 row=11 col=38 type=Y
+  string l1pric = 5;  // dds=L1PRIC dir=O len=9 dec=2 row=11 col=44 type=Y
+  string l1disc = 6;  // dds=L1DISC dir=O len=3 dec=2 row=11 col=57 type=Y
+  string l1ext = 7;  // dds=L1EXT dir=O len=11 dec=2 row=11 col=62 type=Y
+}
+
+message Nw610rLinsflRequest {
+  repeated Nw610rLinsflRow rows = 1;  // subfile rows the user changed (input-capable and hidden fields)
+  string page_token = 2;  // opaque: the page to show (from the control response or next_page_token), or the page the changed rows belong to
+  string lda = 3;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+  Nw610rKey key = 5;  // the key pressed with the rows: unset is Enter; a CF key sends the rows as Enter does (VALUES applies, the next READC gets them), a CA key sends none
+}
+
+message Nw610rLinsflResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  repeated Nw610rLinsflRow rows = 3;  // one page of subfile rows
+  uint32 page_size = 4;  // SFLPAG 9 rows per page (LINCTL)
+  string next_page_token = 5;  // empty on the last page
+  bool end_of_list = 6;  // no more rows (SFLEND)
+  string next = 7;  // the format shown next: after a page request, the control format LINCTL (its page is shown inside it); return when the program ends
+  string screen_state = 8;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw610rShown shown = 9;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  repeated SpooledFile spooled = 10;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key): site=qrpglesrc/nw610r.rpgle:215 cl=NW620C (qclsrc/nw620c.clp:13) batch=NW620R printer_file=QSYSPRT ovrprtf: splfname=NWINVOICE formtype=INVOICE hold=*YES pagesize=66 132
+}
+
+message Nw610rDspftrRequest {
+  Nw610rKey key = 1;  // the key that submitted the screen
+  string lda = 2;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw610rDspftrResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string d1tot = 4;  // dds=D1TOT dir=O len=11 dec=2 row=21 col=8 type=Y
+  string d1frt = 5;  // dds=D1FRT dir=O len=7 dec=2 row=21 col=32 type=Y
+  string d1tots = 6;  // dds=D1TOTS dir=O len=11 dec=2 row=21 col=56 type=Y
+  string screen_state = 7;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw610rShown shown = 8;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  repeated SpooledFile spooled = 9;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key): site=qrpglesrc/nw610r.rpgle:215 cl=NW620C (qclsrc/nw620c.clp:13) batch=NW620R printer_file=QSYSPRT ovrprtf: splfname=NWINVOICE formtype=INVOICE hold=*YES pagesize=66 132
+}
+
+message Nw610rShown {
+  Nw610rFmt01Response fmt01 = 1;
+  Nw610rSflctlResponse sflctl = 2;
+  Nw610rLinctlResponse linctl = 3;
+  Nw610rDspftrResponse dspftr = 4;
+}
+
+message SpooledFile {
+  string program = 1;  // the batch program that wrote the printer file
+  string splfname = 2;  // spooled file name: SPLFNAME of the OVRPRTF, else the printer file name
+  int32 records = 3;  // records the printer produced for this file
+}
+
+// CALL NW620C at qrpglesrc/nw610r.rpgle:215 = print by batch program NW620R (qclsrc/nw620c.clp:13) printer_file=QSYSPRT splfname=NWINVOICE: port the print in this service (the batch program is migrated too; its code is not in this workspace) and fill spooled
+service Nw610rScreen {
+  rpc DescribeScreen(Nw610rDescribeScreenRequest) returns (ScreenDescriptor) { option (google.api.http) = {get: "/screens/nw610r"}; }  // screen=NW610D program=NW610R
+  rpc Fmt01(Nw610rFmt01Request) returns (Nw610rFmt01Response) { option (google.api.http) = {post: "/screens/nw610r/fmt01" body: "*"}; }  // screen=NW610D/FMT01 program=NW610R
+  rpc Sflctl(Nw610rSflctlRequest) returns (Nw610rSflctlResponse) { option (google.api.http) = {post: "/screens/nw610r/sflctl" body: "*"}; }  // screen=NW610D/SFLCTL program=NW610R
+  rpc Sflrec(Nw610rSflrecRequest) returns (Nw610rSflrecResponse) { option (google.api.http) = {post: "/screens/nw610r/sflrec" body: "*"}; }  // screen=NW610D/SFLREC program=NW610R
+  rpc Linctl(Nw610rLinctlRequest) returns (Nw610rLinctlResponse) { option (google.api.http) = {post: "/screens/nw610r/linctl" body: "*"}; }  // screen=NW610D/LINCTL program=NW610R
+  rpc Linsfl(Nw610rLinsflRequest) returns (Nw610rLinsflResponse) { option (google.api.http) = {post: "/screens/nw610r/linsfl" body: "*"}; }  // screen=NW610D/LINSFL program=NW610R
+  rpc Dspftr(Nw610rDspftrRequest) returns (Nw610rDspftrResponse) { option (google.api.http) = {post: "/screens/nw610r/dspftr" body: "*"}; }  // screen=NW610D/DSPFTR program=NW610R
+}

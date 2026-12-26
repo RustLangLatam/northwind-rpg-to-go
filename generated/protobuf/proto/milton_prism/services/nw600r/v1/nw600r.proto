@@ -1,0 +1,355 @@
+syntax = "proto3";
+
+package milton_prism.services.nw600r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/services/nw600r/v1;nw600rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw600rRequest {
+  // no caller-visible parameters (the program has no LINKAGE/COMMAREA interface)
+}
+
+message Nw600rResponse {
+  string status = 1;  // execution status
+}
+
+// ---- Service (derived from RPG program interfaces (program name / *ENTRY PLIST)) ----
+
+// RPG INDICATOR 03 of NW600R: role KEY; test qrpglesrc/nw600r.rpgle:124 COND, qrpglesrc/nw600r.rpgle:141 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw600d.dspf:7)
+// RPG INDICATOR 04 of NW600R: role KEY; test qrpglesrc/nw600r.rpgle:126 OPERAND, qrpglesrc/nw600r.rpgle:143 OPERAND
+// RPG INDICATOR 10 of NW600R: role KEY; test qrpglesrc/nw600r.rpgle:150 COND not
+// RPG INDICATOR 12 of NW600R: role KEY; test qrpglesrc/nw600r.rpgle:125 COND, qrpglesrc/nw600r.rpgle:142 COND
+// RPG INDICATOR 50 of NW600R: role OTHER; edit error found
+// RPG INDICATOR 51 to 55 of NW600R: role DISPLAY_CONDITION; DSPATR(RI PC) of H1CUST, H1EMP, H1ODAT, H1RDAT, H1SHPV
+// RPG INDICATOR 59 of NW600R: role OTHER; date check failed (DATCHK)
+// RPG INDICATOR 61 to 70 of NW600R: role DISPLAY_CONDITION; DSPATR(RI PC) of LPRD01 to LPRD10
+// RPG INDICATOR 81 of NW600R: role OTHER; LOOKUP found an empty product line
+// RPG INDICATOR 92 of NW600R: role FILE_STATUS; CHAIN not found of CUSMST, EMPMST, CODTBL
+// RPG INDICATOR 93 of NW600R: role FILE_STATUS; CHAIN not found of PRDMST
+// RPG INDICATOR LR of NW600R: role LAST_RECORD
+service Nw600rService {
+  rpc Nw600r(Nw600rRequest) returns (Nw600rResponse) {
+    option (google.api.http) = {post: "/v1/nw600rs:nw600r" body: "*"};
+  }  // interactive:NW600R
+}
+
+// ---- Screen descriptor (derived by the platform from the DDS; DescribeScreen serves it unchanged) ----
+
+message ScreenDescriptor {
+  string program = 1;
+  string display_file = 2;
+  string dsp_size = 3;
+  repeated ScreenCommandKey command_keys = 4;
+  repeated ScreenFormat formats = 5;
+}
+
+message ScreenFormat {
+  string name = 1;
+  string role = 2;  // SFL, SFLCTL or RECORD
+  string subfile = 3;  // the SFL format an SFLCTL controls
+  uint32 sfl_page = 4;
+  uint32 sfl_size = 5;
+  ScreenWindow window = 6;
+  repeated ScreenCommandKey command_keys = 7;
+  repeated ScreenField fields = 8;
+  repeated ScreenConstant constants = 9;
+}
+
+message ScreenWindow {
+  uint32 start_row = 1;
+  uint32 start_col = 2;
+  uint32 rows = 3;
+  uint32 cols = 4;
+}
+
+message ScreenCommandKey {
+  string key = 1;
+  string indicator = 2;
+  string text = 3;
+  string indicators = 4;
+}
+
+message ScreenField {
+  string name = 1;
+  string usage = 2;  // I, O, B, H, M or P
+  string type = 3;
+  uint32 length = 4;
+  uint32 decimals = 5;
+  uint32 row = 6;
+  uint32 col = 7;
+  bool row_relative = 8;
+  bool col_relative = 9;
+  string indicators = 10;
+  string edit = 11;  // EDTCDE(x) or EDTWRD('...') as written; empty when the field is not edited
+  string dspatr = 12;  // DSPATR operands of the field, any indicator, e.g. ND PR; ND: a non-display field, its value never in logs or reports
+  repeated string checks = 13;  // CHECK codes as written; without LC the display station upper-cases what is typed
+  repeated string values = 14;  // VALUES: the only values the display station accepts; another never reaches the program
+  repeated ScreenAttribute attributes = 15;  // DSPATR keywords, each with the indicators that turn it on
+  repeated ScreenErrorMessage error_messages = 16;  // ERRMSG keywords: the message line text an indicator shows
+}
+
+message ScreenAttribute {
+  string value = 1;  // the DSPATR operand: HI, RI, PR, ND, UL, PC (cursor), several separated by blanks
+  string indicators = 2;  // the option indicators that condition it, as written; empty when always on
+}
+
+message ScreenErrorMessage {
+  string text = 1;
+  string indicator = 2;  // the response indicator the display station turns off on the next input; empty when none
+  string indicators = 3;  // the option indicators that show it, as written
+}
+
+message ScreenConstant {
+  string text = 1;
+  uint32 row = 2;
+  uint32 col = 3;
+  bool row_relative = 4;
+  bool col_relative = 5;
+  string indicators = 6;
+}
+
+// ---- Screen API of Nw600rScreen (ADR-0072 amendment 2) ----
+
+enum Nw600rKey {
+  NW600R_KEY_ENTER = 0;  // Enter
+  NW600R_KEY_CF03 = 1;  // Exit
+  NW600R_KEY_CF12 = 2;  // Cancel
+  NW600R_KEY_CF04 = 3;  // Prompt
+  NW600R_KEY_CF10 = 4;  // Accept
+}
+
+message Nw600rDescribeScreenRequest {
+  // no parameters: the descriptor is fixed by the DDS
+}
+
+message Nw600rHdrrecRequest {
+  Nw600rKey key = 1;  // the key that submitted the screen
+  string h1cust = 2;  // dds=H1CUST dir=B len=5 row=5 col=20 type=A
+  int64 h1emp = 3;  // dds=H1EMP dir=B len=5 row=6 col=20 type=Y
+  int64 h1odat = 4;  // dds=H1ODAT dir=B len=6 row=7 col=20 type=Y
+  int64 h1rdat = 5;  // dds=H1RDAT dir=B len=6 row=8 col=20 type=Y
+  string h1shpv = 6;  // dds=H1SHPV dir=B len=1 row=9 col=20 type=A
+  string h1frt = 7;  // dds=H1FRT dir=B len=7 dec=2 row=10 col=20 type=Y
+  string h1snam = 8;  // dds=H1SNAM dir=B len=40 row=13 col=20 type=A
+  string h1sadr = 9;  // dds=H1SADR dir=B len=60 row=14 col=20 type=A
+  string h1scty = 10;  // dds=H1SCTY dir=B len=15 row=15 col=20 type=A
+  string h1sreg = 11;  // dds=H1SREG dir=B len=15 row=16 col=20 type=A
+  string h1spst = 12;  // dds=H1SPST dir=B len=10 row=17 col=20 type=A
+  string h1scnt = 13;  // dds=H1SCNT dir=B len=15 row=18 col=20 type=A
+  string screen_state = 14;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw600rHdrrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  int64 h1ord = 4;  // dds=H1ORD dir=O len=7 row=3 col=20 type=Y
+  string h1cust = 5;  // dds=H1CUST dir=B len=5 row=5 col=20 type=A
+  int64 h1emp = 6;  // dds=H1EMP dir=B len=5 row=6 col=20 type=Y
+  int64 h1odat = 7;  // dds=H1ODAT dir=B len=6 row=7 col=20 type=Y
+  int64 h1rdat = 8;  // dds=H1RDAT dir=B len=6 row=8 col=20 type=Y
+  string h1shpv = 9;  // dds=H1SHPV dir=B len=1 row=9 col=20 type=A
+  string h1frt = 10;  // dds=H1FRT dir=B len=7 dec=2 row=10 col=20 type=Y
+  string h1cnam = 11;  // dds=H1CNAM dir=O len=40 row=5 col=30 type=A
+  string h1enam = 12;  // dds=H1ENAM dir=O len=30 row=6 col=30 type=A
+  string h1shpn = 13;  // dds=H1SHPN dir=O len=30 row=9 col=30 type=A
+  string h1snam = 14;  // dds=H1SNAM dir=B len=40 row=13 col=20 type=A
+  string h1sadr = 15;  // dds=H1SADR dir=B len=60 row=14 col=20 type=A
+  string h1scty = 16;  // dds=H1SCTY dir=B len=15 row=15 col=20 type=A
+  string h1sreg = 17;  // dds=H1SREG dir=B len=15 row=16 col=20 type=A
+  string h1spst = 18;  // dds=H1SPST dir=B len=10 row=17 col=20 type=A
+  string h1scnt = 19;  // dds=H1SCNT dir=B len=15 row=18 col=20 type=A
+  string h1msg = 20;  // dds=H1MSG dir=O len=78 row=23 col=2 type=A
+  bool ind_51 = 21;  // indicator 51 conditions H1CUST DSPATR(RI
+  bool ind_52 = 22;  // indicator 52 conditions H1EMP DSPATR(RI
+  bool ind_53 = 23;  // indicator 53 conditions H1ODAT DSPATR(RI
+  bool ind_54 = 24;  // indicator 54 conditions H1RDAT DSPATR(RI
+  bool ind_55 = 25;  // indicator 55 conditions H1SHPV DSPATR(RI
+  string screen_state = 26;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw600rShown shown = 27;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw600rCall call = 28;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+  repeated SpooledFile spooled = 29;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key): site=qrpglesrc/nw600r.rpgle:367 cl=NW620C (qclsrc/nw620c.clp:13) batch=NW620R printer_file=QSYSPRT ovrprtf: splfname=NWINVOICE formtype=INVOICE hold=*YES pagesize=66 132
+}
+
+message Nw600rLinrecRequest {
+  Nw600rKey key = 1;  // the key that submitted the screen
+  int64 lprd01 = 2;  // dds=LPRD01 dir=B len=5 row=6 col=5 type=Y
+  int64 lqty01 = 3;  // dds=LQTY01 dir=B len=5 row=6 col=39 type=Y
+  string lprc01 = 4;  // dds=LPRC01 dir=B len=7 dec=2 row=6 col=46 type=Y
+  int64 ldsc01 = 5;  // dds=LDSC01 dir=B len=2 row=6 col=57 type=Y
+  int64 lprd02 = 6;  // dds=LPRD02 dir=B len=5 row=7 col=5 type=Y
+  int64 lqty02 = 7;  // dds=LQTY02 dir=B len=5 row=7 col=39 type=Y
+  string lprc02 = 8;  // dds=LPRC02 dir=B len=7 dec=2 row=7 col=46 type=Y
+  int64 ldsc02 = 9;  // dds=LDSC02 dir=B len=2 row=7 col=57 type=Y
+  int64 lprd03 = 10;  // dds=LPRD03 dir=B len=5 row=8 col=5 type=Y
+  int64 lqty03 = 11;  // dds=LQTY03 dir=B len=5 row=8 col=39 type=Y
+  string lprc03 = 12;  // dds=LPRC03 dir=B len=7 dec=2 row=8 col=46 type=Y
+  int64 ldsc03 = 13;  // dds=LDSC03 dir=B len=2 row=8 col=57 type=Y
+  int64 lprd04 = 14;  // dds=LPRD04 dir=B len=5 row=9 col=5 type=Y
+  int64 lqty04 = 15;  // dds=LQTY04 dir=B len=5 row=9 col=39 type=Y
+  string lprc04 = 16;  // dds=LPRC04 dir=B len=7 dec=2 row=9 col=46 type=Y
+  int64 ldsc04 = 17;  // dds=LDSC04 dir=B len=2 row=9 col=57 type=Y
+  int64 lprd05 = 18;  // dds=LPRD05 dir=B len=5 row=10 col=5 type=Y
+  int64 lqty05 = 19;  // dds=LQTY05 dir=B len=5 row=10 col=39 type=Y
+  string lprc05 = 20;  // dds=LPRC05 dir=B len=7 dec=2 row=10 col=46 type=Y
+  int64 ldsc05 = 21;  // dds=LDSC05 dir=B len=2 row=10 col=57 type=Y
+  int64 lprd06 = 22;  // dds=LPRD06 dir=B len=5 row=11 col=5 type=Y
+  int64 lqty06 = 23;  // dds=LQTY06 dir=B len=5 row=11 col=39 type=Y
+  string lprc06 = 24;  // dds=LPRC06 dir=B len=7 dec=2 row=11 col=46 type=Y
+  int64 ldsc06 = 25;  // dds=LDSC06 dir=B len=2 row=11 col=57 type=Y
+  int64 lprd07 = 26;  // dds=LPRD07 dir=B len=5 row=12 col=5 type=Y
+  int64 lqty07 = 27;  // dds=LQTY07 dir=B len=5 row=12 col=39 type=Y
+  string lprc07 = 28;  // dds=LPRC07 dir=B len=7 dec=2 row=12 col=46 type=Y
+  int64 ldsc07 = 29;  // dds=LDSC07 dir=B len=2 row=12 col=57 type=Y
+  int64 lprd08 = 30;  // dds=LPRD08 dir=B len=5 row=13 col=5 type=Y
+  int64 lqty08 = 31;  // dds=LQTY08 dir=B len=5 row=13 col=39 type=Y
+  string lprc08 = 32;  // dds=LPRC08 dir=B len=7 dec=2 row=13 col=46 type=Y
+  int64 ldsc08 = 33;  // dds=LDSC08 dir=B len=2 row=13 col=57 type=Y
+  int64 lprd09 = 34;  // dds=LPRD09 dir=B len=5 row=14 col=5 type=Y
+  int64 lqty09 = 35;  // dds=LQTY09 dir=B len=5 row=14 col=39 type=Y
+  string lprc09 = 36;  // dds=LPRC09 dir=B len=7 dec=2 row=14 col=46 type=Y
+  int64 ldsc09 = 37;  // dds=LDSC09 dir=B len=2 row=14 col=57 type=Y
+  int64 lprd10 = 38;  // dds=LPRD10 dir=B len=5 row=15 col=5 type=Y
+  int64 lqty10 = 39;  // dds=LQTY10 dir=B len=5 row=15 col=39 type=Y
+  string lprc10 = 40;  // dds=LPRC10 dir=B len=7 dec=2 row=15 col=46 type=Y
+  int64 ldsc10 = 41;  // dds=LDSC10 dir=B len=2 row=15 col=57 type=Y
+  string l0prt = 42;  // dds=L0PRT dir=B len=1 row=19 col=23 type=A
+  string screen_state = 43;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw600rLinrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string l0cust = 4;  // dds=L0CUST dir=O len=5 row=3 col=12 type=A
+  string l0cnam = 5;  // dds=L0CNAM dir=O len=40 row=3 col=18 type=A
+  int64 lprd01 = 6;  // dds=LPRD01 dir=B len=5 row=6 col=5 type=Y
+  string lnam01 = 7;  // dds=LNAM01 dir=O len=25 row=6 col=12 type=A
+  int64 lqty01 = 8;  // dds=LQTY01 dir=B len=5 row=6 col=39 type=Y
+  string lprc01 = 9;  // dds=LPRC01 dir=B len=7 dec=2 row=6 col=46 type=Y
+  int64 ldsc01 = 10;  // dds=LDSC01 dir=B len=2 row=6 col=57 type=Y
+  string lext01 = 11;  // dds=LEXT01 dir=O len=9 dec=2 row=6 col=62 type=Y
+  int64 lprd02 = 12;  // dds=LPRD02 dir=B len=5 row=7 col=5 type=Y
+  string lnam02 = 13;  // dds=LNAM02 dir=O len=25 row=7 col=12 type=A
+  int64 lqty02 = 14;  // dds=LQTY02 dir=B len=5 row=7 col=39 type=Y
+  string lprc02 = 15;  // dds=LPRC02 dir=B len=7 dec=2 row=7 col=46 type=Y
+  int64 ldsc02 = 16;  // dds=LDSC02 dir=B len=2 row=7 col=57 type=Y
+  string lext02 = 17;  // dds=LEXT02 dir=O len=9 dec=2 row=7 col=62 type=Y
+  int64 lprd03 = 18;  // dds=LPRD03 dir=B len=5 row=8 col=5 type=Y
+  string lnam03 = 19;  // dds=LNAM03 dir=O len=25 row=8 col=12 type=A
+  int64 lqty03 = 20;  // dds=LQTY03 dir=B len=5 row=8 col=39 type=Y
+  string lprc03 = 21;  // dds=LPRC03 dir=B len=7 dec=2 row=8 col=46 type=Y
+  int64 ldsc03 = 22;  // dds=LDSC03 dir=B len=2 row=8 col=57 type=Y
+  string lext03 = 23;  // dds=LEXT03 dir=O len=9 dec=2 row=8 col=62 type=Y
+  int64 lprd04 = 24;  // dds=LPRD04 dir=B len=5 row=9 col=5 type=Y
+  string lnam04 = 25;  // dds=LNAM04 dir=O len=25 row=9 col=12 type=A
+  int64 lqty04 = 26;  // dds=LQTY04 dir=B len=5 row=9 col=39 type=Y
+  string lprc04 = 27;  // dds=LPRC04 dir=B len=7 dec=2 row=9 col=46 type=Y
+  int64 ldsc04 = 28;  // dds=LDSC04 dir=B len=2 row=9 col=57 type=Y
+  string lext04 = 29;  // dds=LEXT04 dir=O len=9 dec=2 row=9 col=62 type=Y
+  int64 lprd05 = 30;  // dds=LPRD05 dir=B len=5 row=10 col=5 type=Y
+  string lnam05 = 31;  // dds=LNAM05 dir=O len=25 row=10 col=12 type=A
+  int64 lqty05 = 32;  // dds=LQTY05 dir=B len=5 row=10 col=39 type=Y
+  string lprc05 = 33;  // dds=LPRC05 dir=B len=7 dec=2 row=10 col=46 type=Y
+  int64 ldsc05 = 34;  // dds=LDSC05 dir=B len=2 row=10 col=57 type=Y
+  string lext05 = 35;  // dds=LEXT05 dir=O len=9 dec=2 row=10 col=62 type=Y
+  int64 lprd06 = 36;  // dds=LPRD06 dir=B len=5 row=11 col=5 type=Y
+  string lnam06 = 37;  // dds=LNAM06 dir=O len=25 row=11 col=12 type=A
+  int64 lqty06 = 38;  // dds=LQTY06 dir=B len=5 row=11 col=39 type=Y
+  string lprc06 = 39;  // dds=LPRC06 dir=B len=7 dec=2 row=11 col=46 type=Y
+  int64 ldsc06 = 40;  // dds=LDSC06 dir=B len=2 row=11 col=57 type=Y
+  string lext06 = 41;  // dds=LEXT06 dir=O len=9 dec=2 row=11 col=62 type=Y
+  int64 lprd07 = 42;  // dds=LPRD07 dir=B len=5 row=12 col=5 type=Y
+  string lnam07 = 43;  // dds=LNAM07 dir=O len=25 row=12 col=12 type=A
+  int64 lqty07 = 44;  // dds=LQTY07 dir=B len=5 row=12 col=39 type=Y
+  string lprc07 = 45;  // dds=LPRC07 dir=B len=7 dec=2 row=12 col=46 type=Y
+  int64 ldsc07 = 46;  // dds=LDSC07 dir=B len=2 row=12 col=57 type=Y
+  string lext07 = 47;  // dds=LEXT07 dir=O len=9 dec=2 row=12 col=62 type=Y
+  int64 lprd08 = 48;  // dds=LPRD08 dir=B len=5 row=13 col=5 type=Y
+  string lnam08 = 49;  // dds=LNAM08 dir=O len=25 row=13 col=12 type=A
+  int64 lqty08 = 50;  // dds=LQTY08 dir=B len=5 row=13 col=39 type=Y
+  string lprc08 = 51;  // dds=LPRC08 dir=B len=7 dec=2 row=13 col=46 type=Y
+  int64 ldsc08 = 52;  // dds=LDSC08 dir=B len=2 row=13 col=57 type=Y
+  string lext08 = 53;  // dds=LEXT08 dir=O len=9 dec=2 row=13 col=62 type=Y
+  int64 lprd09 = 54;  // dds=LPRD09 dir=B len=5 row=14 col=5 type=Y
+  string lnam09 = 55;  // dds=LNAM09 dir=O len=25 row=14 col=12 type=A
+  int64 lqty09 = 56;  // dds=LQTY09 dir=B len=5 row=14 col=39 type=Y
+  string lprc09 = 57;  // dds=LPRC09 dir=B len=7 dec=2 row=14 col=46 type=Y
+  int64 ldsc09 = 58;  // dds=LDSC09 dir=B len=2 row=14 col=57 type=Y
+  string lext09 = 59;  // dds=LEXT09 dir=O len=9 dec=2 row=14 col=62 type=Y
+  int64 lprd10 = 60;  // dds=LPRD10 dir=B len=5 row=15 col=5 type=Y
+  string lnam10 = 61;  // dds=LNAM10 dir=O len=25 row=15 col=12 type=A
+  int64 lqty10 = 62;  // dds=LQTY10 dir=B len=5 row=15 col=39 type=Y
+  string lprc10 = 63;  // dds=LPRC10 dir=B len=7 dec=2 row=15 col=46 type=Y
+  int64 ldsc10 = 64;  // dds=LDSC10 dir=B len=2 row=15 col=57 type=Y
+  string lext10 = 65;  // dds=LEXT10 dir=O len=9 dec=2 row=15 col=62 type=Y
+  string l0tot = 66;  // dds=L0TOT dir=O len=11 dec=2 row=17 col=59 type=Y
+  string l0frt = 67;  // dds=L0FRT dir=O len=7 dec=2 row=18 col=64 type=Y
+  string l0prt = 68;  // dds=L0PRT dir=B len=1 row=19 col=23 type=A
+  string l0msg = 69;  // dds=L0MSG dir=O len=78 row=23 col=2 type=A
+  bool ind_61 = 70;  // indicator 61 conditions LPRD01 DSPATR(RI
+  bool ind_62 = 71;  // indicator 62 conditions LPRD02 DSPATR(RI
+  bool ind_63 = 72;  // indicator 63 conditions LPRD03 DSPATR(RI
+  bool ind_64 = 73;  // indicator 64 conditions LPRD04 DSPATR(RI
+  bool ind_65 = 74;  // indicator 65 conditions LPRD05 DSPATR(RI
+  bool ind_66 = 75;  // indicator 66 conditions LPRD06 DSPATR(RI
+  bool ind_67 = 76;  // indicator 67 conditions LPRD07 DSPATR(RI
+  bool ind_68 = 77;  // indicator 68 conditions LPRD08 DSPATR(RI
+  bool ind_69 = 78;  // indicator 69 conditions LPRD09 DSPATR(RI
+  bool ind_70 = 79;  // indicator 70 conditions LPRD10 DSPATR(RI
+  string screen_state = 80;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw600rShown shown = 81;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw600rCall call = 82;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+  repeated SpooledFile spooled = 83;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key): site=qrpglesrc/nw600r.rpgle:367 cl=NW620C (qclsrc/nw620c.clp:13) batch=NW620R printer_file=QSYSPRT ovrprtf: splfname=NWINVOICE formtype=INVOICE hold=*YES pagesize=66 132
+}
+
+message Nw600rResumeRequest {
+  string screen_state = 1;  // opaque: the screen_state of the response whose call opened the other program, sent back unchanged
+  Nw600rCall returned = 2;  // the called program's USING parameters as it handed them back: its return_<param> values under the same field names as in call, in the field of that program (one field set)
+}
+
+message Nw600rResumeResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next after the program goes on from its CALL; return when the program ends
+  string screen_state = 4;  // opaque state the program keeps between screens; send it back on the next screen call
+  Nw600rShown shown = 5;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw600rCall call = 6;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+  repeated SpooledFile spooled = 7;  // spooled files the program printed in this call (call the migrated batch package in process; fill from what the printer produced; empty when nothing was printed; the screen message stays the original's; never print on a CA key)
+}
+
+message Nw600rShown {
+  Nw600rHdrrecResponse hdrrec = 1;
+  Nw600rLinrecResponse linrec = 2;
+}
+
+message Nw600rCallNw190r {
+  string pkey = 1;  // rpg=PKEY type=A len=5 max_len=5 src=qrpglesrc/nw190r.rpgle:13 USING PKEY of NW190R: in call the value passed, in returned the value handed back (the called program's return_pkey)
+}
+
+message Nw600rCallNw490r {
+  sint32 pkey = 1;  // rpg=PKEY type=P len=5 dec=0 src=qrpglesrc/nw490r.rpgle:13 USING PKEY of NW490R: in call the value passed, in returned the value handed back (the called program's return_pkey)
+}
+
+message Nw600rCall {
+  Nw600rCallNw190r nw190r = 1;  // call=NW190R service=Nw190rScreen site=qrpglesrc/nw600r.rpgle:127
+  Nw600rCallNw490r nw490r = 2;  // call=NW490R service=Nw490rScreen site=qrpglesrc/nw600r.rpgle:293
+}
+
+message SpooledFile {
+  string program = 1;  // the batch program that wrote the printer file
+  string splfname = 2;  // spooled file name: SPLFNAME of the OVRPRTF, else the printer file name
+  int32 records = 3;  // records the printer produced for this file
+}
+
+// CALL NW620C at qrpglesrc/nw600r.rpgle:367 = print by batch program NW620R (qclsrc/nw620c.clp:13) printer_file=QSYSPRT splfname=NWINVOICE
+// DATA AREA NWNXTORD at qrpglesrc/nw600r.rpgle:113 (IN :309, ADD 1 at :311, OUT at :312) = db2access IncrementDataArea(DataArea{Library: NWLEGDTA, Name: NWNXTORD, Digits: 7, Scale: 0})
+service Nw600rScreen {
+  rpc DescribeScreen(Nw600rDescribeScreenRequest) returns (ScreenDescriptor) { option (google.api.http) = {get: "/screens/nw600r"}; }  // screen=NW600D program=NW600R
+  rpc Hdrrec(Nw600rHdrrecRequest) returns (Nw600rHdrrecResponse) { option (google.api.http) = {post: "/screens/nw600r/hdrrec" body: "*"}; }  // screen=NW600D/HDRREC program=NW600R
+  rpc Linrec(Nw600rLinrecRequest) returns (Nw600rLinrecResponse) { option (google.api.http) = {post: "/screens/nw600r/linrec" body: "*"}; }  // screen=NW600D/LINREC program=NW600R
+  rpc Resume(Nw600rResumeRequest) returns (Nw600rResumeResponse) { option (google.api.http) = {post: "/screens/nw600r/_resume" body: "*"}; }  // screen=NW600D/_RESUME program=NW600R
+}

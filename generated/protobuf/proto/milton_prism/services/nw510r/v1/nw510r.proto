@@ -1,0 +1,226 @@
+syntax = "proto3";
+
+package milton_prism.services.nw510r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/services/nw510r/v1;nw510rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw510rRequest {
+  sint32 pemp = 1;  // rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20
+}
+
+message Nw510rResponse {
+  string status = 1;  // execution status
+  sint32 pemp = 2;  // rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20 echoed back (a called program may change its *ENTRY parameters in place)
+}
+
+// ---- Service (derived from RPG program interfaces (program name / *ENTRY PLIST)) ----
+
+// RPG INDICATOR 03 of NW510R: role KEY; test qrpglesrc/nw510r.rpgle:46 COND, qrpglesrc/nw510r.rpgle:105 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw510d.dspf:6)
+// RPG INDICATOR 06 of NW510R: role KEY; test qrpglesrc/nw510r.rpgle:48 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw510d.dspf:16)
+// RPG INDICATOR 12 of NW510R: role KEY; test qrpglesrc/nw510r.rpgle:47 COND, qrpglesrc/nw510r.rpgle:104 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw510d.dspf:7)
+// RPG INDICATOR 31 of NW510R: role DISPLAY_CONDITION; set qrpglesrc/nw510r.rpgle:58 SETOF off, qrpglesrc/nw510r.rpgle:80 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw510d.dspf:18)
+// RPG INDICATOR 32 of NW510R: role DISPLAY_CONDITION; set qrpglesrc/nw510r.rpgle:58 SETOF off, qrpglesrc/nw510r.rpgle:78 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw510d.dspf:19)
+// RPG INDICATOR 33 of NW510R: role DISPLAY_CONDITION; set qrpglesrc/nw510r.rpgle:56 SETON on, qrpglesrc/nw510r.rpgle:58 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw510d.dspf:20)
+// RPG INDICATOR 34 of NW510R: role DISPLAY_CONDITION; set qrpglesrc/nw510r.rpgle:78 SETON on; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw510d.dspf:21)
+// RPG INDICATOR 51 of NW510R: role ERROR; set qrpglesrc/nw510r.rpgle:106 SETOF off, qrpglesrc/nw510r.rpgle:112 SETON on; dspf KEYWORD ERRMSG(_Code not found_ 51) ADDREC if 51 (qddssrc/nw510d.dspf:57)
+// RPG INDICATOR 52 of NW510R: role ERROR; set qrpglesrc/nw510r.rpgle:106 SETOF off, qrpglesrc/nw510r.rpgle:117 SETON on; dspf KEYWORD ERRMSG(_Already assigned_ 52) ADDREC if 52 (qddssrc/nw510d.dspf:58)
+// RPG INDICATOR 90 of NW510R: role FILE_STATUS; set qrpglesrc/nw510r.rpgle:62 RESULT_EQ, qrpglesrc/nw510r.rpgle:76 RESULT_EQ; test qrpglesrc/nw510r.rpgle:63 OPERAND
+// RPG INDICATOR 91 of NW510R: role FILE_STATUS; set qrpglesrc/nw510r.rpgle:87 RESULT_EQ, qrpglesrc/nw510r.rpgle:96 RESULT_EQ; test qrpglesrc/nw510r.rpgle:88 OPERAND
+// RPG INDICATOR 92 of NW510R: role FILE_STATUS; set qrpglesrc/nw510r.rpgle:34 RESULT_HI, qrpglesrc/nw510r.rpgle:92 RESULT_HI, qrpglesrc/nw510r.rpgle:115 RESULT_HI; test qrpglesrc/nw510r.rpgle:35 OPERAND, qrpglesrc/nw510r.rpgle:93 COND not, qrpglesrc/nw510r.rpgle:94 COND not, qrpglesrc/nw510r.rpgle:116 OPERAND
+// RPG INDICATOR 93 of NW510R: role FILE_STATUS; set qrpglesrc/nw510r.rpgle:69 RESULT_HI, qrpglesrc/nw510r.rpgle:110 RESULT_HI; test qrpglesrc/nw510r.rpgle:70 OPERAND, qrpglesrc/nw510r.rpgle:111 OPERAND
+// RPG INDICATOR LR of NW510R: role LAST_RECORD; set qrpglesrc/nw510r.rpgle:53 SETON on
+service Nw510rService {
+  rpc Nw510r(Nw510rRequest) returns (Nw510rResponse) {
+    option (google.api.http) = {post: "/v1/nw510rs:nw510r" body: "*"};
+  }  // using:NW510R
+}
+
+// ---- Screen descriptor (derived by the platform from the DDS; DescribeScreen serves it unchanged) ----
+
+message ScreenDescriptor {
+  string program = 1;
+  string display_file = 2;
+  string dsp_size = 3;
+  repeated ScreenCommandKey command_keys = 4;
+  repeated ScreenFormat formats = 5;
+}
+
+message ScreenFormat {
+  string name = 1;
+  string role = 2;  // SFL, SFLCTL or RECORD
+  string subfile = 3;  // the SFL format an SFLCTL controls
+  uint32 sfl_page = 4;
+  uint32 sfl_size = 5;
+  ScreenWindow window = 6;
+  repeated ScreenCommandKey command_keys = 7;
+  repeated ScreenField fields = 8;
+  repeated ScreenConstant constants = 9;
+}
+
+message ScreenWindow {
+  uint32 start_row = 1;
+  uint32 start_col = 2;
+  uint32 rows = 3;
+  uint32 cols = 4;
+}
+
+message ScreenCommandKey {
+  string key = 1;
+  string indicator = 2;
+  string text = 3;
+  string indicators = 4;
+}
+
+message ScreenField {
+  string name = 1;
+  string usage = 2;  // I, O, B, H, M or P
+  string type = 3;
+  uint32 length = 4;
+  uint32 decimals = 5;
+  uint32 row = 6;
+  uint32 col = 7;
+  bool row_relative = 8;
+  bool col_relative = 9;
+  string indicators = 10;
+  string edit = 11;  // EDTCDE(x) or EDTWRD('...') as written; empty when the field is not edited
+  string dspatr = 12;  // DSPATR operands of the field, any indicator, e.g. ND PR; ND: a non-display field, its value never in logs or reports
+  repeated string checks = 13;  // CHECK codes as written; without LC the display station upper-cases what is typed
+  repeated string values = 14;  // VALUES: the only values the display station accepts; another never reaches the program
+  repeated ScreenAttribute attributes = 15;  // DSPATR keywords, each with the indicators that turn it on
+  repeated ScreenErrorMessage error_messages = 16;  // ERRMSG keywords: the message line text an indicator shows
+}
+
+message ScreenAttribute {
+  string value = 1;  // the DSPATR operand: HI, RI, PR, ND, UL, PC (cursor), several separated by blanks
+  string indicators = 2;  // the option indicators that condition it, as written; empty when always on
+}
+
+message ScreenErrorMessage {
+  string text = 1;
+  string indicator = 2;  // the response indicator the display station turns off on the next input; empty when none
+  string indicators = 3;  // the option indicators that show it, as written
+}
+
+message ScreenConstant {
+  string text = 1;
+  uint32 row = 2;
+  uint32 col = 3;
+  bool row_relative = 4;
+  bool col_relative = 5;
+  string indicators = 6;
+}
+
+// ---- Screen API of Nw510rScreen (ADR-0072 amendment 2) ----
+
+enum Nw510rKey {
+  NW510R_KEY_ENTER = 0;  // Enter
+  NW510R_KEY_CF03 = 1;  // Exit
+  NW510R_KEY_CF12 = 2;  // Cancel
+  NW510R_KEY_CF06 = 3;  // Add
+}
+
+message Nw510rDescribeScreenRequest {
+  // no parameters: the descriptor is fixed by the DDS
+}
+
+message Nw510rFmt01Request {
+  Nw510rKey key = 1;  // the key that submitted the screen
+  sint32 pemp = 2;  // rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20 USING input PEMP: the parameter the program was called with, sent on every screen call
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw510rFmt01Response {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string msglin = 4;  // dds=MSGLIN dir=O len=78 row=23 col=2 type=A
+  sint32 return_pemp = 5;  // USING PEMP as the program returns it to its caller; set when next is return; typed as the input: rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20
+  string screen_state = 6;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw510rShown shown = 7;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw510rSflctlRequest {
+  Nw510rKey key = 1;  // the key that submitted the screen
+  sint32 pemp = 2;  // rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20 USING input PEMP: the parameter the program was called with, sent on every screen call
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw510rSflctlResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  int64 h1key = 4;  // dds=H1KEY dir=O len=5 row=3 col=14 type=Y
+  string h1name = 5;  // dds=H1NAME dir=O len=40 row=3 col=21 type=A
+  string page_token = 6;  // opaque token of the first page of SFLREC as this screen loaded it (positioning included); send it to the subfile rpc
+  bool ind_31 = 7;  // indicator 31 conditions SFLDSP
+  bool ind_32 = 8;  // indicator 32 conditions SFLDSPCTL
+  bool ind_33 = 9;  // indicator 33 conditions SFLCLR
+  bool ind_34 = 10;  // indicator 34 conditions SFLEND
+  sint32 return_pemp = 11;  // USING PEMP as the program returns it to its caller; set when next is return; typed as the input: rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20
+  string screen_state = 12;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw510rShown shown = 13;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw510rSflrecRow {
+  string s1opt = 1;  // dds=S1OPT dir=B len=1 row=8 col=3 type=A
+  string s1code = 2;  // dds=S1CODE dir=O len=10 row=8 col=6 type=A
+  string s1desc = 3;  // dds=S1DESC dir=O len=50 row=8 col=18 type=A
+}
+
+message Nw510rSflrecRequest {
+  repeated Nw510rSflrecRow rows = 1;  // subfile rows the user changed (input-capable and hidden fields)
+  string page_token = 2;  // opaque: the page to show (from the control response or next_page_token), or the page the changed rows belong to
+  sint32 pemp = 3;  // rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20 USING input PEMP: the parameter the program was called with, sent on every screen call
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+  Nw510rKey key = 5;  // the key pressed with the rows: unset is Enter; a CF key sends the rows as Enter does (VALUES applies, the next READC gets them), a CA key sends none
+}
+
+message Nw510rSflrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  repeated Nw510rSflrecRow rows = 3;  // one page of subfile rows
+  uint32 page_size = 4;  // SFLPAG 12 rows per page (SFLCTL)
+  string next_page_token = 5;  // empty on the last page
+  bool end_of_list = 6;  // no more rows (SFLEND)
+  string next = 7;  // the format shown next: after a page request, the control format SFLCTL (its page is shown inside it); return when the program ends
+  sint32 return_pemp = 8;  // USING PEMP as the program returns it to its caller; set when next is return; typed as the input: rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20
+  string screen_state = 9;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw510rShown shown = 10;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw510rAddrecRequest {
+  Nw510rKey key = 1;  // the key that submitted the screen
+  string a1code = 2;  // dds=A1CODE dir=B len=10 row=6 col=34 type=A
+  sint32 pemp = 3;  // rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20 USING input PEMP: the parameter the program was called with, sent on every screen call
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw510rAddrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string a1code = 4;  // dds=A1CODE dir=B len=10 row=6 col=34 type=A
+  bool ind_51 = 5;  // indicator 51 conditions A1CODE ERRMSG(_Code
+  bool ind_52 = 6;  // indicator 52 conditions A1CODE ERRMSG(_Already
+  sint32 return_pemp = 7;  // USING PEMP as the program returns it to its caller; set when next is return; typed as the input: rpg=PEMP type=P len=5 dec=0 src=qrpglesrc/nw510r.rpgle:20
+  string screen_state = 8;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw510rShown shown = 9;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw510rShown {
+  Nw510rFmt01Response fmt01 = 1;
+  Nw510rSflctlResponse sflctl = 2;
+  Nw510rAddrecResponse addrec = 3;
+}
+
+service Nw510rScreen {
+  rpc DescribeScreen(Nw510rDescribeScreenRequest) returns (ScreenDescriptor) { option (google.api.http) = {get: "/screens/nw510r"}; }  // screen=NW510D program=NW510R
+  rpc Fmt01(Nw510rFmt01Request) returns (Nw510rFmt01Response) { option (google.api.http) = {post: "/screens/nw510r/fmt01" body: "*"}; }  // screen=NW510D/FMT01 program=NW510R
+  rpc Sflctl(Nw510rSflctlRequest) returns (Nw510rSflctlResponse) { option (google.api.http) = {post: "/screens/nw510r/sflctl" body: "*"}; }  // screen=NW510D/SFLCTL program=NW510R
+  rpc Sflrec(Nw510rSflrecRequest) returns (Nw510rSflrecResponse) { option (google.api.http) = {post: "/screens/nw510r/sflrec" body: "*"}; }  // screen=NW510D/SFLREC program=NW510R
+  rpc Addrec(Nw510rAddrecRequest) returns (Nw510rAddrecResponse) { option (google.api.http) = {post: "/screens/nw510r/addrec" body: "*"}; }  // screen=NW510D/ADDREC program=NW510R
+}

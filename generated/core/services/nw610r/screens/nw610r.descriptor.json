@@ -1,0 +1,575 @@
+{
+  "program": "NW610R",
+  "displayFile": "NW610D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF03",
+      "indicator": "03",
+      "text": "Exit"
+    },
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "SFLREC",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "S1OPT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 3,
+          "values": [
+            " ",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "name": "S1ORD",
+          "usage": "O",
+          "type": "Y",
+          "length": 7,
+          "row": 8,
+          "col": 6,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "S1CUST",
+          "usage": "O",
+          "type": "A",
+          "length": 5,
+          "row": 8,
+          "col": 14
+        },
+        {
+          "name": "S1CNAM",
+          "usage": "O",
+          "type": "A",
+          "length": 20,
+          "row": 8,
+          "col": 20
+        },
+        {
+          "name": "S1ODAT",
+          "usage": "O",
+          "type": "Y",
+          "length": 6,
+          "row": 8,
+          "col": 41,
+          "edit": "EDTWRD('  /  /  ')"
+        },
+        {
+          "name": "S1STAT",
+          "usage": "O",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 51
+        },
+        {
+          "name": "S1TOTL",
+          "usage": "O",
+          "type": "Y",
+          "length": 11,
+          "decimals": 2,
+          "row": 8,
+          "col": 54,
+          "edit": "EDTCDE(1)"
+        }
+      ]
+    },
+    {
+      "name": "SFLCTL",
+      "role": "SFLCTL",
+      "subfile": "SFLREC",
+      "sflPage": 12,
+      "sflSize": 999,
+      "commandKeys": [
+        {
+          "key": "CF05",
+          "indicator": "05",
+          "text": "Refresh"
+        }
+      ],
+      "fields": [
+        {
+          "name": "C1CUST",
+          "usage": "B",
+          "type": "A",
+          "length": 5,
+          "row": 3,
+          "col": 30
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW610D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Order Inquiry",
+          "row": 1,
+          "col": 33
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Customer (blank = all) . .",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "4=Cancel order  5=Display  6=Print",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "invoice",
+          "row": 5,
+          "col": 37
+        },
+        {
+          "text": "Opt",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Order#",
+          "row": 7,
+          "col": 6
+        },
+        {
+          "text": "Cust",
+          "row": 7,
+          "col": 14
+        },
+        {
+          "text": "Name",
+          "row": 7,
+          "col": 20
+        },
+        {
+          "text": "Ordered",
+          "row": 7,
+          "col": 41
+        },
+        {
+          "text": "St",
+          "row": 7,
+          "col": 50
+        },
+        {
+          "text": "Total",
+          "row": 7,
+          "col": 60
+        }
+      ]
+    },
+    {
+      "name": "FMT01",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "MSGLIN",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "F3=Exit   F5=Refresh   F12=Cancel",
+          "row": 22,
+          "col": 2
+        },
+        {
+          "text": "Status: O=Open S=Shipped",
+          "row": 22,
+          "col": 38
+        },
+        {
+          "text": "C=Cancelled",
+          "row": 22,
+          "col": 63
+        }
+      ]
+    },
+    {
+      "name": "LINSFL",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "L1LIN",
+          "usage": "O",
+          "type": "Y",
+          "length": 3,
+          "row": 11,
+          "col": 2,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "L1PRD",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 11,
+          "col": 6,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "L1NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 11,
+          "col": 12
+        },
+        {
+          "name": "L1QTY",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 11,
+          "col": 38,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "L1PRIC",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 11,
+          "col": 44,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "L1DISC",
+          "usage": "O",
+          "type": "Y",
+          "length": 3,
+          "decimals": 2,
+          "row": 11,
+          "col": 57,
+          "edit": "EDTCDE(3)"
+        },
+        {
+          "name": "L1EXT",
+          "usage": "O",
+          "type": "Y",
+          "length": 11,
+          "decimals": 2,
+          "row": 11,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        }
+      ]
+    },
+    {
+      "name": "LINCTL",
+      "role": "SFLCTL",
+      "subfile": "LINSFL",
+      "sflPage": 9,
+      "sflSize": 99,
+      "fields": [
+        {
+          "name": "D1ORD",
+          "usage": "O",
+          "type": "Y",
+          "length": 7,
+          "row": 3,
+          "col": 9,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        },
+        {
+          "name": "D1CUST",
+          "usage": "O",
+          "type": "A",
+          "length": 5,
+          "row": 3,
+          "col": 28
+        },
+        {
+          "name": "D1CNAM",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 3,
+          "col": 34
+        },
+        {
+          "name": "D1ODAT",
+          "usage": "O",
+          "type": "Y",
+          "length": 6,
+          "row": 4,
+          "col": 11,
+          "edit": "EDTWRD('  /  /  ')"
+        },
+        {
+          "name": "D1RDAT",
+          "usage": "O",
+          "type": "Y",
+          "length": 6,
+          "row": 4,
+          "col": 31,
+          "edit": "EDTWRD('  /  /  ')"
+        },
+        {
+          "name": "D1SDAT",
+          "usage": "O",
+          "type": "Y",
+          "length": 6,
+          "row": 4,
+          "col": 50,
+          "edit": "EDTWRD('  /  /  ')"
+        },
+        {
+          "name": "D1STAT",
+          "usage": "O",
+          "type": "A",
+          "length": 1,
+          "row": 4,
+          "col": 68,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        },
+        {
+          "name": "D1SNAM",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 5,
+          "col": 11
+        },
+        {
+          "name": "D1SADR",
+          "usage": "O",
+          "type": "A",
+          "length": 60,
+          "row": 6,
+          "col": 11
+        },
+        {
+          "name": "D1SCTY",
+          "usage": "O",
+          "type": "A",
+          "length": 15,
+          "row": 7,
+          "col": 11
+        },
+        {
+          "name": "D1SCNT",
+          "usage": "O",
+          "type": "A",
+          "length": 15,
+          "row": 7,
+          "col": 27
+        },
+        {
+          "name": "D1SHPV",
+          "usage": "O",
+          "type": "A",
+          "length": 1,
+          "row": 7,
+          "col": 54
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW610D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Order Inquiry - Display Order",
+          "row": 1,
+          "col": 25
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Order",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "Customer",
+          "row": 3,
+          "col": 19
+        },
+        {
+          "text": "Ordered",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "text": "Required",
+          "row": 4,
+          "col": 22
+        },
+        {
+          "text": "Shipped",
+          "row": 4,
+          "col": 42
+        },
+        {
+          "text": "Status",
+          "row": 4,
+          "col": 61
+        },
+        {
+          "text": "Ship to",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Ship via",
+          "row": 7,
+          "col": 45
+        },
+        {
+          "text": "Ln",
+          "row": 10,
+          "col": 2
+        },
+        {
+          "text": "Prod#",
+          "row": 10,
+          "col": 6
+        },
+        {
+          "text": "Description",
+          "row": 10,
+          "col": 12
+        },
+        {
+          "text": "Qty",
+          "row": 10,
+          "col": 39
+        },
+        {
+          "text": "Price",
+          "row": 10,
+          "col": 48
+        },
+        {
+          "text": "Disc",
+          "row": 10,
+          "col": 56
+        },
+        {
+          "text": "Extended",
+          "row": 10,
+          "col": 66
+        }
+      ]
+    },
+    {
+      "name": "DSPFTR",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D1TOT",
+          "usage": "O",
+          "type": "Y",
+          "length": 11,
+          "decimals": 2,
+          "row": 21,
+          "col": 8,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "D1FRT",
+          "usage": "O",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 21,
+          "col": 32,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "D1TOTS",
+          "usage": "O",
+          "type": "Y",
+          "length": 11,
+          "decimals": 2,
+          "row": 21,
+          "col": 56,
+          "edit": "EDTCDE(1)"
+        }
+      ],
+      "constants": [
+        {
+          "text": "Items",
+          "row": 21,
+          "col": 2
+        },
+        {
+          "text": "Freight",
+          "row": 21,
+          "col": 24
+        },
+        {
+          "text": "Stored total",
+          "row": 21,
+          "col": 43
+        },
+        {
+          "text": "Enter=Continue   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}

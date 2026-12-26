@@ -1,0 +1,608 @@
+{
+  "program": "NW400R",
+  "displayFile": "NW400D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF03",
+      "indicator": "03",
+      "text": "Exit"
+    },
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "SFLREC",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "S1OPT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 3,
+          "values": [
+            " ",
+            "2",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name": "S1PRD",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 8,
+          "col": 6,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "S1NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 32,
+          "row": 8,
+          "col": 12
+        },
+        {
+          "name": "S1PRIC",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 8,
+          "col": 45,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "S1STCK",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 8,
+          "col": 58,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "S1DISC",
+          "usage": "O",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 66
+        }
+      ]
+    },
+    {
+      "name": "SFLCTL",
+      "role": "SFLCTL",
+      "subfile": "SFLREC",
+      "sflPage": 12,
+      "sflSize": 12,
+      "commandKeys": [
+        {
+          "key": "ROLLUP",
+          "indicator": "25",
+          "text": "Page down"
+        },
+        {
+          "key": "CF06",
+          "indicator": "06",
+          "text": "Add"
+        }
+      ],
+      "fields": [
+        {
+          "name": "C1POS",
+          "usage": "B",
+          "type": "A",
+          "length": 20,
+          "row": 3,
+          "col": 23
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW400D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Product Master Maintenance",
+          "row": 1,
+          "col": 27
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Position to name . .",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "2=Change 4=Delete 5=Display",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Opt",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Prod#",
+          "row": 7,
+          "col": 6
+        },
+        {
+          "text": "Product name",
+          "row": 7,
+          "col": 12
+        },
+        {
+          "text": "Unit price",
+          "row": 7,
+          "col": 47
+        },
+        {
+          "text": "Stock",
+          "row": 7,
+          "col": 58
+        },
+        {
+          "text": "Dsc",
+          "row": 7,
+          "col": 65
+        }
+      ]
+    },
+    {
+      "name": "FMT01",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "MSGLIN",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "F3=Exit   F6=Add   F12=Cancel",
+          "row": 22,
+          "col": 2
+        },
+        {
+          "text": "Roll up=Next page",
+          "row": 22,
+          "col": 34
+        }
+      ]
+    },
+    {
+      "name": "DTLREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D1MODE",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 3,
+          "col": 2,
+          "dspatr": "RI",
+          "attributes": [
+            {
+              "value": "RI"
+            }
+          ]
+        },
+        {
+          "name": "D1PRD",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 5,
+          "col": 20,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "40"
+            },
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1NAME",
+          "usage": "B",
+          "type": "A",
+          "length": 40,
+          "row": 6,
+          "col": 20,
+          "dspatr": "PR RI PC",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "51"
+            }
+          ]
+        },
+        {
+          "name": "D1SUP",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 7,
+          "col": 20,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "PR RI PC",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "52"
+            }
+          ]
+        },
+        {
+          "name": "D1CATG",
+          "usage": "B",
+          "type": "Y",
+          "length": 3,
+          "row": 8,
+          "col": 20,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "PR RI PC",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "53"
+            }
+          ]
+        },
+        {
+          "name": "D1QPU",
+          "usage": "B",
+          "type": "A",
+          "length": 20,
+          "row": 9,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1PRIC",
+          "usage": "B",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 10,
+          "col": 20,
+          "edit": "EDTCDE(1)",
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1STCK",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 11,
+          "col": 20,
+          "edit": "EDTCDE(J)",
+          "dspatr": "PR RI PC",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "54"
+            }
+          ]
+        },
+        {
+          "name": "D1ONOR",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 12,
+          "col": 20,
+          "edit": "EDTCDE(J)",
+          "dspatr": "PR RI PC",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "55"
+            }
+          ]
+        },
+        {
+          "name": "D1ROLV",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 13,
+          "col": 20,
+          "edit": "EDTCDE(J)",
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1DISC",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 14,
+          "col": 20,
+          "dspatr": "PR",
+          "values": [
+            "Y",
+            "N"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1SUPN",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 7,
+          "col": 30
+        },
+        {
+          "name": "D1CATN",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 8,
+          "col": 30
+        },
+        {
+          "name": "D1MSG",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW400D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Product Master Maintenance",
+          "row": 1,
+          "col": 27
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Product no. . .",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Product name . .",
+          "row": 6,
+          "col": 2
+        },
+        {
+          "text": "Supplier . . . .",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Category . . . .",
+          "row": 8,
+          "col": 2
+        },
+        {
+          "text": "Qty per unit . .",
+          "row": 9,
+          "col": 2
+        },
+        {
+          "text": "Unit price . . .",
+          "row": 10,
+          "col": 2
+        },
+        {
+          "text": "Units in stock .",
+          "row": 11,
+          "col": 2
+        },
+        {
+          "text": "Units on order .",
+          "row": 12,
+          "col": 2
+        },
+        {
+          "text": "Reorder level .",
+          "row": 13,
+          "col": 2
+        },
+        {
+          "text": "Discontinued . .",
+          "row": 14,
+          "col": 2
+        },
+        {
+          "text": "Y=Yes  N=No",
+          "row": 14,
+          "col": 30
+        },
+        {
+          "text": "F3=Exit   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "DLTREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D2PRD",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 6,
+          "col": 26,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "D2NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 7,
+          "col": 26
+        },
+        {
+          "name": "D2CONF",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 10,
+          "col": 32,
+          "values": [
+            "Y",
+            "N"
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW400D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Product Master Maintenance",
+          "row": 1,
+          "col": 27
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Delete product",
+          "row": 6,
+          "col": 10
+        },
+        {
+          "text": "Are you sure (Y/N) ?",
+          "row": 10,
+          "col": 10
+        },
+        {
+          "text": "F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nw510r
+  labels:
+    app: nw510r
+spec:
+  type: ClusterIP
+  selector:
+    app: nw510r
+  ports:
+    - name: app
+      port: 50058
+      targetPort: 50058

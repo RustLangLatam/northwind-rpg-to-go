@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package milton_prism.services.nw620r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/services/nw620r/v1;nw620rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw620rRequest {
+  sint32 pord = 1;  // rpg=PORD type=P len=7 dec=0 src=qrpglesrc/nw620r.rpgle:21
+}
+
+message Nw620rResponse {
+  string status = 1;  // execution status
+  sint32 pord = 2;  // rpg=PORD type=P len=7 dec=0 src=qrpglesrc/nw620r.rpgle:21 echoed back (a called program may change its *ENTRY parameters in place)
+}
+
+// ---- Service (derived from RPG program interfaces (program name / *ENTRY PLIST)) ----
+
+// RPG INDICATOR 90 of NW620R: role FILE_STATUS; set qrpglesrc/nw620r.rpgle:27 RESULT_HI; test qrpglesrc/nw620r.rpgle:28 OPERAND
+// RPG INDICATOR 91 of NW620R: role FILE_STATUS; set qrpglesrc/nw620r.rpgle:32 RESULT_HI; test qrpglesrc/nw620r.rpgle:33 COND
+// RPG INDICATOR 92 of NW620R: role FILE_STATUS; set qrpglesrc/nw620r.rpgle:48 RESULT_EQ, qrpglesrc/nw620r.rpgle:62 RESULT_EQ; test qrpglesrc/nw620r.rpgle:49 OPERAND
+// RPG INDICATOR 93 of NW620R: role FILE_STATUS; set qrpglesrc/nw620r.rpgle:54 RESULT_HI; test qrpglesrc/nw620r.rpgle:55 COND
+// RPG INDICATOR LR of NW620R: role LAST_RECORD; set qrpglesrc/nw620r.rpgle:29 SETON on, qrpglesrc/nw620r.rpgle:66 SETON on
+// RPG INDICATOR OF of NW620R: role OVERFLOW; set qrpglesrc/nw620r.rpgle:52 SETOF off; test qrpglesrc/nw620r.rpgle:50 OPERAND
+// DATA AREA NWCOMP at qrpglesrc/nw620r.rpgle:24 (IN qrpglesrc/nw620r.rpgle:25) = db2access ReadCharDataArea(CharDataArea{Library: NWLEGDTA, Name: NWCOMP, Length: 40}); the value read is the program's field COMPNM, *CHAR of 40 characters, created at setup/nwlbuild.clle:318, blank padded to its length
+service Nw620rService {
+  rpc Nw620r(Nw620rRequest) returns (Nw620rResponse) {
+    option (google.api.http) = {
+      post: "/v1/nw620rs:nw620r"
+      body: "*"
+    };
+  }  // using:NW620R
+}

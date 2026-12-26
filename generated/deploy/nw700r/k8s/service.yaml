@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nw700r
+  labels:
+    app: nw700r
+spec:
+  type: ClusterIP
+  selector:
+    app: nw700r
+  ports:
+    - name: app
+      port: 50063
+      targetPort: 50063

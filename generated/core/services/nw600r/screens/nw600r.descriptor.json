@@ -1,0 +1,1208 @@
+{
+  "program": "NW600R",
+  "displayFile": "NW600D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF03",
+      "indicator": "03",
+      "text": "Exit"
+    },
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "HDRREC",
+      "role": "RECORD",
+      "commandKeys": [
+        {
+          "key": "CF04",
+          "indicator": "04",
+          "text": "Prompt"
+        }
+      ],
+      "fields": [
+        {
+          "name": "H1ORD",
+          "usage": "O",
+          "type": "Y",
+          "length": 7,
+          "row": 3,
+          "col": 20,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "H1CUST",
+          "usage": "B",
+          "type": "A",
+          "length": 5,
+          "row": 5,
+          "col": 20,
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "51"
+            }
+          ]
+        },
+        {
+          "name": "H1EMP",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 6,
+          "col": 20,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "52"
+            }
+          ]
+        },
+        {
+          "name": "H1ODAT",
+          "usage": "B",
+          "type": "Y",
+          "length": 6,
+          "row": 7,
+          "col": 20,
+          "edit": "EDTWRD('  /  /  ')",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "53"
+            }
+          ]
+        },
+        {
+          "name": "H1RDAT",
+          "usage": "B",
+          "type": "Y",
+          "length": 6,
+          "row": 8,
+          "col": 20,
+          "edit": "EDTWRD('  /  /  ')",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "54"
+            }
+          ]
+        },
+        {
+          "name": "H1SHPV",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 9,
+          "col": 20,
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "55"
+            }
+          ]
+        },
+        {
+          "name": "H1FRT",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 10,
+          "col": 20,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "H1CNAM",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 5,
+          "col": 30
+        },
+        {
+          "name": "H1ENAM",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 6,
+          "col": 30
+        },
+        {
+          "name": "H1SHPN",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 9,
+          "col": 30
+        },
+        {
+          "name": "H1SNAM",
+          "usage": "B",
+          "type": "A",
+          "length": 40,
+          "row": 13,
+          "col": 20,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "H1SADR",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 14,
+          "col": 20,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "H1SCTY",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 15,
+          "col": 20,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "H1SREG",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 16,
+          "col": 20,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "H1SPST",
+          "usage": "B",
+          "type": "A",
+          "length": 10,
+          "row": 17,
+          "col": 20,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "H1SCNT",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 18,
+          "col": 20,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "H1MSG",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW600D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Order Entry",
+          "row": 1,
+          "col": 34
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Order number . .",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "(assigned when order is accepted)",
+          "row": 3,
+          "col": 30
+        },
+        {
+          "text": "Customer . . . .",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Employee . . . .",
+          "row": 6,
+          "col": 2
+        },
+        {
+          "text": "Order date . . .",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Required date  .",
+          "row": 8,
+          "col": 2
+        },
+        {
+          "text": "Ship via . . . .",
+          "row": 9,
+          "col": 2
+        },
+        {
+          "text": "Freight  . . . .",
+          "row": 10,
+          "col": 2
+        },
+        {
+          "text": "MMDDYY",
+          "row": 7,
+          "col": 30
+        },
+        {
+          "text": "MMDDYY",
+          "row": 8,
+          "col": 30
+        },
+        {
+          "text": "Ship to",
+          "row": 12,
+          "col": 2
+        },
+        {
+          "text": "Name . . . . .",
+          "row": 13,
+          "col": 4
+        },
+        {
+          "text": "Address  . . .",
+          "row": 14,
+          "col": 4
+        },
+        {
+          "text": "City . . . . .",
+          "row": 15,
+          "col": 4
+        },
+        {
+          "text": "Region . . . .",
+          "row": 16,
+          "col": 4
+        },
+        {
+          "text": "Postal code  .",
+          "row": 17,
+          "col": 4
+        },
+        {
+          "text": "Country  . . .",
+          "row": 18,
+          "col": 4
+        },
+        {
+          "text": "F3=Exit   F4=Prompt customer",
+          "row": 22,
+          "col": 2
+        },
+        {
+          "text": "F12=Cancel   Enter=Continue",
+          "row": 22,
+          "col": 33
+        }
+      ]
+    },
+    {
+      "name": "LINREC",
+      "role": "RECORD",
+      "commandKeys": [
+        {
+          "key": "CF04",
+          "indicator": "04",
+          "text": "Prompt"
+        },
+        {
+          "key": "CF10",
+          "indicator": "10",
+          "text": "Accept"
+        }
+      ],
+      "fields": [
+        {
+          "name": "L0CUST",
+          "usage": "O",
+          "type": "A",
+          "length": 5,
+          "row": 3,
+          "col": 12,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        },
+        {
+          "name": "L0CNAM",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 3,
+          "col": 18
+        },
+        {
+          "name": "LPRD01",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 6,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "61"
+            }
+          ]
+        },
+        {
+          "name": "LNAM01",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 6,
+          "col": 12
+        },
+        {
+          "name": "LQTY01",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 6,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC01",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 6,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC01",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 6,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT01",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 6,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD02",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 7,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "62"
+            }
+          ]
+        },
+        {
+          "name": "LNAM02",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 7,
+          "col": 12
+        },
+        {
+          "name": "LQTY02",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 7,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC02",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 7,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC02",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 7,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT02",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 7,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD03",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 8,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "63"
+            }
+          ]
+        },
+        {
+          "name": "LNAM03",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 8,
+          "col": 12
+        },
+        {
+          "name": "LQTY03",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 8,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC03",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 8,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC03",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 8,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT03",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 8,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD04",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 9,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "64"
+            }
+          ]
+        },
+        {
+          "name": "LNAM04",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 9,
+          "col": 12
+        },
+        {
+          "name": "LQTY04",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 9,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC04",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 9,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC04",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 9,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT04",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 9,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD05",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 10,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "65"
+            }
+          ]
+        },
+        {
+          "name": "LNAM05",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 10,
+          "col": 12
+        },
+        {
+          "name": "LQTY05",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 10,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC05",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 10,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC05",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 10,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT05",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 10,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD06",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 11,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "66"
+            }
+          ]
+        },
+        {
+          "name": "LNAM06",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 11,
+          "col": 12
+        },
+        {
+          "name": "LQTY06",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 11,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC06",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 11,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC06",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 11,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT06",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 11,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD07",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 12,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "67"
+            }
+          ]
+        },
+        {
+          "name": "LNAM07",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 12,
+          "col": 12
+        },
+        {
+          "name": "LQTY07",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 12,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC07",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 12,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC07",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 12,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT07",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 12,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD08",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 13,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "68"
+            }
+          ]
+        },
+        {
+          "name": "LNAM08",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 13,
+          "col": 12
+        },
+        {
+          "name": "LQTY08",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 13,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC08",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 13,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC08",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 13,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT08",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 13,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD09",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 14,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "69"
+            }
+          ]
+        },
+        {
+          "name": "LNAM09",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 14,
+          "col": 12
+        },
+        {
+          "name": "LQTY09",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 14,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC09",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 14,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC09",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 14,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT09",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 14,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LPRD10",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 15,
+          "col": 5,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "RI PC",
+          "attributes": [
+            {
+              "value": "RI PC",
+              "indicators": "70"
+            }
+          ]
+        },
+        {
+          "name": "LNAM10",
+          "usage": "O",
+          "type": "A",
+          "length": 25,
+          "row": 15,
+          "col": 12
+        },
+        {
+          "name": "LQTY10",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 15,
+          "col": 39,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LPRC10",
+          "usage": "B",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 15,
+          "col": 46,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "LDSC10",
+          "usage": "B",
+          "type": "Y",
+          "length": 2,
+          "row": 15,
+          "col": 57,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "LEXT10",
+          "usage": "O",
+          "type": "Y",
+          "length": 9,
+          "decimals": 2,
+          "row": 15,
+          "col": 62,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "L0TOT",
+          "usage": "O",
+          "type": "Y",
+          "length": 11,
+          "decimals": 2,
+          "row": 17,
+          "col": 59,
+          "edit": "EDTCDE(1)",
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        },
+        {
+          "name": "L0FRT",
+          "usage": "O",
+          "type": "Y",
+          "length": 7,
+          "decimals": 2,
+          "row": 18,
+          "col": 64,
+          "edit": "EDTCDE(1)"
+        },
+        {
+          "name": "L0PRT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 19,
+          "col": 23,
+          "values": [
+            "Y",
+            "N"
+          ]
+        },
+        {
+          "name": "L0MSG",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW600D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Order Entry - Items",
+          "row": 1,
+          "col": 30
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Order for",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "Ln",
+          "row": 5,
+          "col": 1
+        },
+        {
+          "text": "Prod#",
+          "row": 5,
+          "col": 5
+        },
+        {
+          "text": "Description",
+          "row": 5,
+          "col": 12
+        },
+        {
+          "text": "Qty",
+          "row": 5,
+          "col": 39
+        },
+        {
+          "text": "Price",
+          "row": 5,
+          "col": 47
+        },
+        {
+          "text": "Dsc%",
+          "row": 5,
+          "col": 56
+        },
+        {
+          "text": "Extended",
+          "row": 5,
+          "col": 66
+        },
+        {
+          "text": " 1",
+          "row": 6,
+          "col": 1
+        },
+        {
+          "text": " 2",
+          "row": 7,
+          "col": 1
+        },
+        {
+          "text": " 3",
+          "row": 8,
+          "col": 1
+        },
+        {
+          "text": " 4",
+          "row": 9,
+          "col": 1
+        },
+        {
+          "text": " 5",
+          "row": 10,
+          "col": 1
+        },
+        {
+          "text": " 6",
+          "row": 11,
+          "col": 1
+        },
+        {
+          "text": " 7",
+          "row": 12,
+          "col": 1
+        },
+        {
+          "text": " 8",
+          "row": 13,
+          "col": 1
+        },
+        {
+          "text": " 9",
+          "row": 14,
+          "col": 1
+        },
+        {
+          "text": "10",
+          "row": 15,
+          "col": 1
+        },
+        {
+          "text": "Items total",
+          "row": 17,
+          "col": 40
+        },
+        {
+          "text": "Freight",
+          "row": 18,
+          "col": 40
+        },
+        {
+          "text": "Print invoice (Y/N)",
+          "row": 19,
+          "col": 2
+        },
+        {
+          "text": "F3=Exit  F4=Prompt product",
+          "row": 22,
+          "col": 2
+        },
+        {
+          "text": "F10=Accept order  F12=Header",
+          "row": 22,
+          "col": 30
+        },
+        {
+          "text": "Enter=Recalc",
+          "row": 22,
+          "col": 60
+        }
+      ]
+    }
+  ]
+}

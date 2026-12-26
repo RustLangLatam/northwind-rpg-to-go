@@ -1,0 +1,1013 @@
+name: northwind-ibmi-rpg-legacy-application
+
+services:
+  nw100r:
+    build:
+      context: .
+      dockerfile: deploy/nw100r/Dockerfile
+    image: nw100r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50051:50051"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw100r/db2-ca:/etc/nw100r/db2-ca:ro
+      - ./deploy/nw100r/tls:/etc/nw100r/tls:ro
+      - ./deploy/nw100r/metrics:/etc/nw100r/metrics:ro
+    env_file:
+      - deploy/nw100r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50051"
+      GRPC_TLS_CERT_FILE: "/etc/nw100r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw100r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw100r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9100"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw100r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw100r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw190r:
+    build:
+      context: .
+      dockerfile: deploy/nw190r/Dockerfile
+    image: nw190r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50052:50052"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw190r/db2-ca:/etc/nw190r/db2-ca:ro
+      - ./deploy/nw190r/tls:/etc/nw190r/tls:ro
+      - ./deploy/nw190r/metrics:/etc/nw190r/metrics:ro
+    env_file:
+      - deploy/nw190r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50052"
+      GRPC_TLS_CERT_FILE: "/etc/nw190r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw190r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw190r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9101"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw190r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw190r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "*NONE"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw200r:
+    build:
+      context: .
+      dockerfile: deploy/nw200r/Dockerfile
+    image: nw200r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50053:50053"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw200r/db2-ca:/etc/nw200r/db2-ca:ro
+      - ./deploy/nw200r/tls:/etc/nw200r/tls:ro
+      - ./deploy/nw200r/metrics:/etc/nw200r/metrics:ro
+    env_file:
+      - deploy/nw200r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50053"
+      GRPC_TLS_CERT_FILE: "/etc/nw200r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw200r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw200r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9102"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw200r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw200r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw300r:
+    build:
+      context: .
+      dockerfile: deploy/nw300r/Dockerfile
+    image: nw300r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50054:50054"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw300r/db2-ca:/etc/nw300r/db2-ca:ro
+      - ./deploy/nw300r/tls:/etc/nw300r/tls:ro
+      - ./deploy/nw300r/metrics:/etc/nw300r/metrics:ro
+    env_file:
+      - deploy/nw300r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50054"
+      GRPC_TLS_CERT_FILE: "/etc/nw300r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw300r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw300r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9103"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw300r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw300r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw400r:
+    build:
+      context: .
+      dockerfile: deploy/nw400r/Dockerfile
+    image: nw400r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50055:50055"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw400r/db2-ca:/etc/nw400r/db2-ca:ro
+      - ./deploy/nw400r/tls:/etc/nw400r/tls:ro
+      - ./deploy/nw400r/metrics:/etc/nw400r/metrics:ro
+    env_file:
+      - deploy/nw400r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50055"
+      GRPC_TLS_CERT_FILE: "/etc/nw400r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw400r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw400r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9104"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw400r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw400r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw490r:
+    build:
+      context: .
+      dockerfile: deploy/nw490r/Dockerfile
+    image: nw490r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50056:50056"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw490r/db2-ca:/etc/nw490r/db2-ca:ro
+      - ./deploy/nw490r/tls:/etc/nw490r/tls:ro
+      - ./deploy/nw490r/metrics:/etc/nw490r/metrics:ro
+    env_file:
+      - deploy/nw490r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50056"
+      GRPC_TLS_CERT_FILE: "/etc/nw490r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw490r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw490r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9105"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw490r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw490r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "*NONE"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw500r:
+    build:
+      context: .
+      dockerfile: deploy/nw500r/Dockerfile
+    image: nw500r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50057:50057"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw500r/db2-ca:/etc/nw500r/db2-ca:ro
+      - ./deploy/nw500r/tls:/etc/nw500r/tls:ro
+      - ./deploy/nw500r/metrics:/etc/nw500r/metrics:ro
+    env_file:
+      - deploy/nw500r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50057"
+      GRPC_TLS_CERT_FILE: "/etc/nw500r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw500r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw500r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9106"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw500r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw500r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw510r:
+    build:
+      context: .
+      dockerfile: deploy/nw510r/Dockerfile
+    image: nw510r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50058:50058"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw510r/db2-ca:/etc/nw510r/db2-ca:ro
+      - ./deploy/nw510r/tls:/etc/nw510r/tls:ro
+      - ./deploy/nw510r/metrics:/etc/nw510r/metrics:ro
+    env_file:
+      - deploy/nw510r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50058"
+      GRPC_TLS_CERT_FILE: "/etc/nw510r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw510r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw510r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9107"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw510r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw510r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw520r:
+    build:
+      context: .
+      dockerfile: deploy/nw520r/Dockerfile
+    image: nw520r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50059:50059"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/nw520r/db2-ca:/etc/nw520r/db2-ca:ro
+      - ./deploy/nw520r/tls:/etc/nw520r/tls:ro
+      - ./deploy/nw520r/metrics:/etc/nw520r/metrics:ro
+    env_file:
+      - deploy/nw520r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50059"
+      GRPC_TLS_CERT_FILE: "/etc/nw520r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw520r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw520r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9108"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw520r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw520r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw600r:
+    build:
+      context: .
+      dockerfile: deploy/nw600r/Dockerfile
+    image: nw600r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50060:50060"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+      - /var/lib/nw600r/print-output:uid=65532,gid=65532,mode=0700,size=128mi
+    volumes:
+      - ./deploy/nw600r/db2-ca:/etc/nw600r/db2-ca:ro
+      - ./deploy/nw600r/tls:/etc/nw600r/tls:ro
+      - ./deploy/nw600r/metrics:/etc/nw600r/metrics:ro
+    env_file:
+      - deploy/nw600r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50060"
+      GRPC_TLS_CERT_FILE: "/etc/nw600r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw600r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw600r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9109"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw600r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw600r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      PRINT_OUTPUT_DIR: "/var/lib/nw600r/print-output"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw610r:
+    build:
+      context: .
+      dockerfile: deploy/nw610r/Dockerfile
+    image: nw610r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50061:50061"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+      - /var/lib/nw610r/print-output:uid=65532,gid=65532,mode=0700,size=128mi
+    volumes:
+      - ./deploy/nw610r/db2-ca:/etc/nw610r/db2-ca:ro
+      - ./deploy/nw610r/tls:/etc/nw610r/tls:ro
+      - ./deploy/nw610r/metrics:/etc/nw610r/metrics:ro
+    env_file:
+      - deploy/nw610r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50061"
+      GRPC_TLS_CERT_FILE: "/etc/nw610r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw610r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw610r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9110"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw610r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw610r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "SET_ME"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      PRINT_OUTPUT_DIR: "/var/lib/nw610r/print-output"
+      SCREEN_STATE_KEY: "${SCREEN_STATE_KEY:?set SCREEN_STATE_KEY in .env or the shell, see deploy/README.md}"
+  nw620r:
+    build:
+      context: .
+      dockerfile: deploy/nw620r/Dockerfile
+    image: nw620r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50062:50062"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+      - /var/lib/nw620r/output:uid=65532,gid=65532,mode=0700,size=128mi
+    volumes:
+      - ./deploy/nw620r/db2-ca:/etc/nw620r/db2-ca:ro
+      - ./deploy/nw620r/tls:/etc/nw620r/tls:ro
+      - ./deploy/nw620r/metrics:/etc/nw620r/metrics:ro
+    env_file:
+      - deploy/nw620r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50062"
+      GRPC_TLS_CERT_FILE: "/etc/nw620r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw620r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw620r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9111"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw620r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw620r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "*NONE"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      NW620R_OUTPUT_DIR: "/var/lib/nw620r/output"
+  nw700r:
+    build:
+      context: .
+      dockerfile: deploy/nw700r/Dockerfile
+    image: nw700r:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50063:50063"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+      - /var/lib/nw700r/report:uid=65532,gid=65532,mode=0700,size=128mi
+    volumes:
+      - ./deploy/nw700r/db2-ca:/etc/nw700r/db2-ca:ro
+      - ./deploy/nw700r/tls:/etc/nw700r/tls:ro
+      - ./deploy/nw700r/metrics:/etc/nw700r/metrics:ro
+    env_file:
+      - deploy/nw700r/secret.env
+    environment:
+      GRPC_HOST: "0.0.0.0"
+      GRPC_PORT: "50063"
+      GRPC_TLS_CERT_FILE: "/etc/nw700r/tls/tls.crt"
+      GRPC_TLS_KEY_FILE: "/etc/nw700r/tls/tls.key"
+      GRPC_TLS_CLIENT_CA_FILE: ""
+      GRPC_ALLOW_PLAINTEXT: "false"
+      GRPC_ALLOW_PLAINTEXT_REMOTE: "false"
+      GRPC_AUTH_MODE: "token"
+      AUTH_TOKEN_SCHEMA: "JWT"
+      AUTH_TOKEN_PUBLIC_KEY: ""
+      AUTH_TOKEN_ISSUER: ""
+      AUTH_TOKEN_AUDIENCE: "nw700r"
+      AUTH_TOKEN_ALLOW_ANY_AUDIENCE: "false"
+      AUTH_TOKEN_CLOCK_SKEW: "30s"
+      AUTH_TOKEN_MAX_LIFETIME: "24h"
+      AUTH_TOKEN_REQUIRED_SCOPES: ""
+      GRPC_MTLS_ALLOWED_CLIENTS: ""
+      GRPC_DEFAULT_TIMEOUT: "30s"
+      GRPC_MAX_CONCURRENT_STREAMS: "100"
+      GRPC_MAX_RECV_MSG_BYTES: "4194304"
+      METRICS_HOST: "0.0.0.0"
+      METRICS_PORT: "9112"
+      METRICS_BEARER_TOKEN_FILE: "/etc/nw700r/metrics/token"
+      METRICS_ALLOW_UNAUTHENTICATED: "false"
+      SHUTDOWN_TIMEOUT: "15s"
+      READYZ_CACHE_TTL: "2s"
+      OTEL_SERVICE_NAME: "nw700r"
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_EXPORTER_OTLP_INSECURE: "false"
+      SERVICE_TIME_ZONE: ""
+      LOG_LEVEL: "info"
+      LOG_FORMAT: "json"
+      DB2_HOST: "your-db2-host"
+      DB2_PORT: "9471"
+      DB2_LIBRARY: "YOURLIB"
+      DB2_USER: "your-user"
+      DB2_COMMIT_MODE: "*NONE"
+      DB2_CCSID: "SET_ME"
+      DB2_MIN_PASSWORD_LEVEL: "2"
+      DB2_CA_FILE: ""
+      DB2_SERVER_NAME: ""
+      DB2_ALLOW_PLAINTEXT: "false"
+      DB2_MAX_ROWS: "10000"
+      DB2_MAX_LIMIT: "100000"
+      DB2_MAX_OPEN_CONNS: "5"
+      DB2_MAX_IDLE_CONNS: "2"
+      DB2_CONN_MAX_LIFETIME: "30m"
+      DB2_CONN_MAX_IDLE_TIME: "5m"
+      DB2_QUERY_TIMEOUT: "30s"
+      NW700R_REPORT_DIR: "/var/lib/nw700r/report"
+  api-gateway:
+    build:
+      context: .
+      dockerfile: deploy/api-gateway/Dockerfile
+    image: api-gateway:1.0.0-dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=64mi
+    volumes:
+      - ./deploy/api-gateway/tls:/etc/api-gateway/tls:ro
+      - ./deploy/api-gateway/upstream-ca:/etc/api-gateway/upstream-ca:ro
+    environment:
+      GATEWAY_HOST: "0.0.0.0"
+      GATEWAY_PORT: "8080"
+      GATEWAY_TLS_CERT_FILE: "/etc/api-gateway/tls/tls.crt"
+      GATEWAY_TLS_KEY_FILE: "/etc/api-gateway/tls/tls.key"
+      GATEWAY_ALLOW_PLAINTEXT: "false"
+      GATEWAY_MAX_BODY_BYTES: "1048576"
+      UPSTREAM_TLS_CA_FILE: "/etc/api-gateway/upstream-ca/ca.crt"
+      UPSTREAM_ALLOW_PLAINTEXT: "false"
+      NW100R_GRPC_ADDR: "nw100r:50051"
+      NW190R_GRPC_ADDR: "nw190r:50052"
+      NW200R_GRPC_ADDR: "nw200r:50053"
+      NW300R_GRPC_ADDR: "nw300r:50054"
+      NW400R_GRPC_ADDR: "nw400r:50055"
+      NW490R_GRPC_ADDR: "nw490r:50056"
+      NW500R_GRPC_ADDR: "nw500r:50057"
+      NW510R_GRPC_ADDR: "nw510r:50058"
+      NW520R_GRPC_ADDR: "nw520r:50059"
+      NW600R_GRPC_ADDR: "nw600r:50060"
+      NW610R_GRPC_ADDR: "nw610r:50061"
+      NW620R_GRPC_ADDR: "nw620r:50062"
+      NW700R_GRPC_ADDR: "nw700r:50063"
+    depends_on:
+      - nw100r
+      - nw190r
+      - nw200r
+      - nw300r
+      - nw400r
+      - nw490r
+      - nw500r
+      - nw510r
+      - nw520r
+      - nw600r
+      - nw610r
+      - nw620r
+      - nw700r

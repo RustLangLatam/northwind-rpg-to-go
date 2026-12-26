@@ -1,0 +1,4992 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: "Milton PrismIA Deliverable API"
+    version: 1.0.1-dev
+paths:
+    /screens/nw100r:
+        get:
+            tags:
+                - Nw100RScreen
+            operationId: Nw100RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw100r/_resume:
+        post:
+            tags:
+                - Nw100RScreen
+            operationId: Nw100RScreen_Resume
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw100rResumeRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw100rResumeResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw100r/dltrec:
+        post:
+            tags:
+                - Nw100RScreen
+            operationId: Nw100RScreen_Dltrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw100rDltrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw100rDltrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw100r/dtlrec:
+        post:
+            tags:
+                - Nw100RScreen
+            operationId: Nw100RScreen_Dtlrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw100rDtlrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw100rDtlrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw100r/fmt01:
+        post:
+            tags:
+                - Nw100RScreen
+            operationId: Nw100RScreen_Fmt01
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw100rFmt01Request'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw100rFmt01Response'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw100r/sflctl:
+        post:
+            tags:
+                - Nw100RScreen
+            operationId: Nw100RScreen_Sflctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw100rSflctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw100rSflctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw100r/sflrec:
+        post:
+            tags:
+                - Nw100RScreen
+            operationId: Nw100RScreen_Sflrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw100rSflrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw100rSflrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw190r:
+        get:
+            tags:
+                - Nw190RScreen
+            operationId: Nw190RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw190r/w1ctl:
+        post:
+            tags:
+                - Nw190RScreen
+            operationId: Nw190RScreen_W1Ctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw190rW1ctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw190rW1ctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw190r/w1sfl:
+        post:
+            tags:
+                - Nw190RScreen
+            operationId: Nw190RScreen_W1Sfl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw190rW1sflRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw190rW1sflResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw200r:
+        get:
+            tags:
+                - Nw200RScreen
+            operationId: Nw200RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw200r/_resume:
+        post:
+            tags:
+                - Nw200RScreen
+            operationId: Nw200RScreen_Resume
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw200rResumeRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw200rResumeResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw200r/dltrec:
+        post:
+            tags:
+                - Nw200RScreen
+            operationId: Nw200RScreen_Dltrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw200rDltrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw200rDltrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw200r/dtlrec:
+        post:
+            tags:
+                - Nw200RScreen
+            operationId: Nw200RScreen_Dtlrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw200rDtlrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw200rDtlrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw200r/fmt01:
+        post:
+            tags:
+                - Nw200RScreen
+            operationId: Nw200RScreen_Fmt01
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw200rFmt01Request'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw200rFmt01Response'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw200r/notrec:
+        post:
+            tags:
+                - Nw200RScreen
+            operationId: Nw200RScreen_Notrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw200rNotrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw200rNotrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw200r/sflctl:
+        post:
+            tags:
+                - Nw200RScreen
+            operationId: Nw200RScreen_Sflctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw200rSflctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw200rSflctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw200r/sflrec:
+        post:
+            tags:
+                - Nw200RScreen
+            operationId: Nw200RScreen_Sflrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw200rSflrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw200rSflrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw300r:
+        get:
+            tags:
+                - Nw300RScreen
+            operationId: Nw300RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw300r/dltrec:
+        post:
+            tags:
+                - Nw300RScreen
+            operationId: Nw300RScreen_Dltrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw300rDltrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw300rDltrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw300r/dtlrec:
+        post:
+            tags:
+                - Nw300RScreen
+            operationId: Nw300RScreen_Dtlrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw300rDtlrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw300rDtlrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw300r/fmt01:
+        post:
+            tags:
+                - Nw300RScreen
+            operationId: Nw300RScreen_Fmt01
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw300rFmt01Request'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw300rFmt01Response'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw300r/sflctl:
+        post:
+            tags:
+                - Nw300RScreen
+            operationId: Nw300RScreen_Sflctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw300rSflctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw300rSflctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw300r/sflrec:
+        post:
+            tags:
+                - Nw300RScreen
+            operationId: Nw300RScreen_Sflrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw300rSflrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw300rSflrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw400r:
+        get:
+            tags:
+                - Nw400RScreen
+            operationId: Nw400RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw400r/dltrec:
+        post:
+            tags:
+                - Nw400RScreen
+            operationId: Nw400RScreen_Dltrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw400rDltrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw400rDltrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw400r/dtlrec:
+        post:
+            tags:
+                - Nw400RScreen
+            operationId: Nw400RScreen_Dtlrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw400rDtlrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw400rDtlrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw400r/fmt01:
+        post:
+            tags:
+                - Nw400RScreen
+            operationId: Nw400RScreen_Fmt01
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw400rFmt01Request'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw400rFmt01Response'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw400r/sflctl:
+        post:
+            tags:
+                - Nw400RScreen
+            operationId: Nw400RScreen_Sflctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw400rSflctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw400rSflctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw400r/sflrec:
+        post:
+            tags:
+                - Nw400RScreen
+            operationId: Nw400RScreen_Sflrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw400rSflrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw400rSflrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw490r:
+        get:
+            tags:
+                - Nw490RScreen
+            operationId: Nw490RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw490r/w1ctl:
+        post:
+            tags:
+                - Nw490RScreen
+            operationId: Nw490RScreen_W1Ctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw490rW1ctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw490rW1ctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw490r/w1sfl:
+        post:
+            tags:
+                - Nw490RScreen
+            operationId: Nw490RScreen_W1Sfl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw490rW1sflRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw490rW1sflResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw500r:
+        get:
+            tags:
+                - Nw500RScreen
+            operationId: Nw500RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw500r/dtlrec:
+        post:
+            tags:
+                - Nw500RScreen
+            operationId: Nw500RScreen_Dtlrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw500rDtlrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw500rDtlrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw500r/fmt01:
+        post:
+            tags:
+                - Nw500RScreen
+            operationId: Nw500RScreen_Fmt01
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw500rFmt01Request'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw500rFmt01Response'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw500r/sflctl:
+        post:
+            tags:
+                - Nw500RScreen
+            operationId: Nw500RScreen_Sflctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw500rSflctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw500rSflctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw500r/sflrec:
+        post:
+            tags:
+                - Nw500RScreen
+            operationId: Nw500RScreen_Sflrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw500rSflrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw500rSflrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw510r:
+        get:
+            tags:
+                - Nw510RScreen
+            operationId: Nw510RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw510r/addrec:
+        post:
+            tags:
+                - Nw510RScreen
+            operationId: Nw510RScreen_Addrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw510rAddrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw510rAddrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw510r/fmt01:
+        post:
+            tags:
+                - Nw510RScreen
+            operationId: Nw510RScreen_Fmt01
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw510rFmt01Request'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw510rFmt01Response'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw510r/sflctl:
+        post:
+            tags:
+                - Nw510RScreen
+            operationId: Nw510RScreen_Sflctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw510rSflctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw510rSflctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw510r/sflrec:
+        post:
+            tags:
+                - Nw510RScreen
+            operationId: Nw510RScreen_Sflrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw510rSflrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw510rSflrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw520r:
+        get:
+            tags:
+                - Nw520RScreen
+            operationId: Nw520RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw520r/addrec:
+        post:
+            tags:
+                - Nw520RScreen
+            operationId: Nw520RScreen_Addrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw520rAddrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw520rAddrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw520r/fmt01:
+        post:
+            tags:
+                - Nw520RScreen
+            operationId: Nw520RScreen_Fmt01
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw520rFmt01Request'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw520rFmt01Response'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw520r/sflctl:
+        post:
+            tags:
+                - Nw520RScreen
+            operationId: Nw520RScreen_Sflctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw520rSflctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw520rSflctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw520r/sflrec:
+        post:
+            tags:
+                - Nw520RScreen
+            operationId: Nw520RScreen_Sflrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw520rSflrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw520rSflrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw600r:
+        get:
+            tags:
+                - Nw600RScreen
+            operationId: Nw600RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw600r/_resume:
+        post:
+            tags:
+                - Nw600RScreen
+            operationId: Nw600RScreen_Resume
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw600rResumeRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw600rResumeResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw600r/hdrrec:
+        post:
+            tags:
+                - Nw600RScreen
+            operationId: Nw600RScreen_Hdrrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw600rHdrrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw600rHdrrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw600r/linrec:
+        post:
+            tags:
+                - Nw600RScreen
+            operationId: Nw600RScreen_Linrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw600rLinrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw600rLinrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw610r:
+        get:
+            tags:
+                - Nw610RScreen
+            operationId: Nw610RScreen_DescribeScreen
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ScreenDescriptor'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw610r/dspftr:
+        post:
+            tags:
+                - Nw610RScreen
+            operationId: Nw610RScreen_Dspftr
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw610rDspftrRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw610rDspftrResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw610r/fmt01:
+        post:
+            tags:
+                - Nw610RScreen
+            operationId: Nw610RScreen_Fmt01
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw610rFmt01Request'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw610rFmt01Response'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw610r/linctl:
+        post:
+            tags:
+                - Nw610RScreen
+            operationId: Nw610RScreen_Linctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw610rLinctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw610rLinctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw610r/linsfl:
+        post:
+            tags:
+                - Nw610RScreen
+            operationId: Nw610RScreen_Linsfl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw610rLinsflRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw610rLinsflResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw610r/sflctl:
+        post:
+            tags:
+                - Nw610RScreen
+            operationId: Nw610RScreen_Sflctl
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw610rSflctlRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw610rSflctlResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /screens/nw610r/sflrec:
+        post:
+            tags:
+                - Nw610RScreen
+            operationId: Nw610RScreen_Sflrec
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw610rSflrecRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw610rSflrecResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw100rs:nw100r:
+        post:
+            tags:
+                - Nw100RService
+            operationId: Nw100RService_Nw100R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw100rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw100rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw190rs:nw190r:
+        post:
+            tags:
+                - Nw190RService
+            operationId: Nw190RService_Nw190R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw190rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw190rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw200rs:nw200r:
+        post:
+            tags:
+                - Nw200RService
+            operationId: Nw200RService_Nw200R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw200rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw200rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw300rs:nw300r:
+        post:
+            tags:
+                - Nw300RService
+            operationId: Nw300RService_Nw300R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw300rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw300rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw400rs:nw400r:
+        post:
+            tags:
+                - Nw400RService
+            operationId: Nw400RService_Nw400R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw400rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw400rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw490rs:nw490r:
+        post:
+            tags:
+                - Nw490RService
+            operationId: Nw490RService_Nw490R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw490rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw490rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw500rs:nw500r:
+        post:
+            tags:
+                - Nw500RService
+            operationId: Nw500RService_Nw500R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw500rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw500rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw510rs:nw510r:
+        post:
+            tags:
+                - Nw510RService
+            operationId: Nw510RService_Nw510R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw510rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw510rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw520rs:nw520r:
+        post:
+            tags:
+                - Nw520RService
+            operationId: Nw520RService_Nw520R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw520rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw520rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw600rs:nw600r:
+        post:
+            tags:
+                - Nw600RService
+            operationId: Nw600RService_Nw600R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw600rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw600rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw610rs:nw610r:
+        post:
+            tags:
+                - Nw610RService
+            operationId: Nw610RService_Nw610R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw610rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw610rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw620rs:nw620r:
+        post:
+            tags:
+                - Nw620RService
+            operationId: Nw620RService_Nw620R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw620rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw620rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /v1/nw700rs:nw700r:
+        post:
+            tags:
+                - Nw700RService
+            operationId: Nw700RService_Nw700R
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/Nw700rRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Nw700rResponse'
+                default:
+                    description: Default Api GateWay error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+components:
+    schemas:
+        GoogleProtobufAny:
+            type: object
+            properties:
+                '@type':
+                    type: string
+                    description: The type of the serialized message.
+            additionalProperties: true
+            description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+        Nw100rCall:
+            type: object
+            properties:
+                nw520r:
+                    $ref: '#/components/schemas/Nw100rCallNw520r'
+                nw610r:
+                    $ref: '#/components/schemas/Nw100rCallNw610r'
+        Nw100rCallNw520r:
+            type: object
+            properties:
+                pcust:
+                    type: string
+        Nw100rCallNw610r:
+            type: object
+            properties:
+                lda:
+                    type: string
+        Nw100rDltrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW100R_KEY_ENTER
+                        - NW100R_KEY_CF03
+                        - NW100R_KEY_CF12
+                        - NW100R_KEY_CF06
+                    type: string
+                    format: enum
+                d2conf:
+                    type: string
+                lda:
+                    type: string
+                screenState:
+                    type: string
+        Nw100rDltrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d2cust:
+                    type: string
+                d2name:
+                    type: string
+                d2conf:
+                    type: string
+                returnLda:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw100rShown'
+                call:
+                    $ref: '#/components/schemas/Nw100rCall'
+        Nw100rDtlrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW100R_KEY_ENTER
+                        - NW100R_KEY_CF03
+                        - NW100R_KEY_CF12
+                        - NW100R_KEY_CF06
+                    type: string
+                    format: enum
+                d1cust:
+                    type: string
+                d1name:
+                    type: string
+                d1cont:
+                    type: string
+                d1titl:
+                    type: string
+                d1addr:
+                    type: string
+                d1city:
+                    type: string
+                d1regn:
+                    type: string
+                d1post:
+                    type: string
+                d1cnty:
+                    type: string
+                d1phon:
+                    type: string
+                d1fax:
+                    type: string
+                lda:
+                    type: string
+                screenState:
+                    type: string
+        Nw100rDtlrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d1mode:
+                    type: string
+                d1cust:
+                    type: string
+                d1name:
+                    type: string
+                d1cont:
+                    type: string
+                d1titl:
+                    type: string
+                d1addr:
+                    type: string
+                d1city:
+                    type: string
+                d1regn:
+                    type: string
+                d1post:
+                    type: string
+                d1cnty:
+                    type: string
+                d1phon:
+                    type: string
+                d1fax:
+                    type: string
+                d1crdt:
+                    type: string
+                d1chdt:
+                    type: string
+                d1chus:
+                    type: string
+                ind40:
+                    type: boolean
+                ind41:
+                    type: boolean
+                ind51:
+                    type: boolean
+                ind53:
+                    type: boolean
+                ind54:
+                    type: boolean
+                ind55:
+                    type: boolean
+                ind56:
+                    type: boolean
+                ind57:
+                    type: boolean
+                returnLda:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw100rShown'
+                call:
+                    $ref: '#/components/schemas/Nw100rCall'
+        Nw100rFmt01Request:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW100R_KEY_ENTER
+                        - NW100R_KEY_CF03
+                        - NW100R_KEY_CF12
+                        - NW100R_KEY_CF06
+                    type: string
+                    format: enum
+                lda:
+                    type: string
+                screenState:
+                    type: string
+        Nw100rFmt01Response:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                msglin:
+                    type: string
+                returnLda:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw100rShown'
+                call:
+                    $ref: '#/components/schemas/Nw100rCall'
+        Nw100rRequest:
+            type: object
+        Nw100rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+        Nw100rResumeRequest:
+            type: object
+            properties:
+                screenState:
+                    type: string
+                returned:
+                    $ref: '#/components/schemas/Nw100rCall'
+                lda:
+                    type: string
+        Nw100rResumeResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                returnLda:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw100rShown'
+                call:
+                    $ref: '#/components/schemas/Nw100rCall'
+        Nw100rSflctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW100R_KEY_ENTER
+                        - NW100R_KEY_CF03
+                        - NW100R_KEY_CF12
+                        - NW100R_KEY_CF06
+                    type: string
+                    format: enum
+                c1pos:
+                    type: string
+                lda:
+                    type: string
+                screenState:
+                    type: string
+        Nw100rSflctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                c1pos:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                returnLda:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw100rShown'
+                call:
+                    $ref: '#/components/schemas/Nw100rCall'
+        Nw100rSflrecRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw100rSflrecRow'
+                pageToken:
+                    type: string
+                lda:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW100R_KEY_ENTER
+                        - NW100R_KEY_CF03
+                        - NW100R_KEY_CF12
+                        - NW100R_KEY_CF06
+                    type: string
+                    format: enum
+        Nw100rSflrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw100rSflrecRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                returnLda:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw100rShown'
+                call:
+                    $ref: '#/components/schemas/Nw100rCall'
+        Nw100rSflrecRow:
+            type: object
+            properties:
+                s1opt:
+                    type: string
+                s1cust:
+                    type: string
+                s1name:
+                    type: string
+                s1city:
+                    type: string
+                s1cnty:
+                    type: string
+        Nw100rShown:
+            type: object
+            properties:
+                fmt01:
+                    $ref: '#/components/schemas/Nw100rFmt01Response'
+                sflctl:
+                    $ref: '#/components/schemas/Nw100rSflctlResponse'
+                dtlrec:
+                    $ref: '#/components/schemas/Nw100rDtlrecResponse'
+                dltrec:
+                    $ref: '#/components/schemas/Nw100rDltrecResponse'
+        Nw190rRequest:
+            type: object
+            properties:
+                pkey:
+                    type: string
+        Nw190rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                pkey:
+                    type: string
+        Nw190rShown:
+            type: object
+            properties:
+                w1ctl:
+                    $ref: '#/components/schemas/Nw190rW1ctlResponse'
+        Nw190rW1ctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW190R_KEY_ENTER
+                        - NW190R_KEY_CF12
+                    type: string
+                    format: enum
+                w1pos:
+                    type: string
+                pkey:
+                    type: string
+                screenState:
+                    type: string
+        Nw190rW1ctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                w1pos:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                returnPkey:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw190rShown'
+        Nw190rW1sflRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw190rW1sflRow'
+                pageToken:
+                    type: string
+                pkey:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW190R_KEY_ENTER
+                        - NW190R_KEY_CF12
+                    type: string
+                    format: enum
+        Nw190rW1sflResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw190rW1sflRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                returnPkey:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw190rShown'
+        Nw190rW1sflRow:
+            type: object
+            properties:
+                w1opt:
+                    type: string
+                w1key:
+                    type: string
+                w1name:
+                    type: string
+        Nw200rCall:
+            type: object
+            properties:
+                nw510r:
+                    $ref: '#/components/schemas/Nw200rCallNw510r'
+        Nw200rCallNw510r:
+            type: object
+            properties:
+                pemp:
+                    type: integer
+                    format: sint32
+        Nw200rDltrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW200R_KEY_ENTER
+                        - NW200R_KEY_CF03
+                        - NW200R_KEY_CF12
+                        - NW200R_KEY_ROLLUP
+                        - NW200R_KEY_CF06
+                    type: string
+                    format: enum
+                d2conf:
+                    type: string
+                screenState:
+                    type: string
+        Nw200rDltrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d2emp:
+                    type: string
+                d2name:
+                    type: string
+                d2conf:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw200rShown'
+                call:
+                    $ref: '#/components/schemas/Nw200rCall'
+        Nw200rDtlrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW200R_KEY_ENTER
+                        - NW200R_KEY_CF03
+                        - NW200R_KEY_CF12
+                        - NW200R_KEY_ROLLUP
+                        - NW200R_KEY_CF06
+                    type: string
+                    format: enum
+                d1emp:
+                    type: string
+                d1lnam:
+                    type: string
+                d1fnam:
+                    type: string
+                d1titl:
+                    type: string
+                d1crts:
+                    type: string
+                d1bdat:
+                    type: string
+                d1hdat:
+                    type: string
+                d1addr:
+                    type: string
+                d1city:
+                    type: string
+                d1regn:
+                    type: string
+                d1post:
+                    type: string
+                d1cnty:
+                    type: string
+                d1hphn:
+                    type: string
+                d1ext:
+                    type: string
+                d1rpto:
+                    type: string
+                screenState:
+                    type: string
+        Nw200rDtlrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d1mode:
+                    type: string
+                d1emp:
+                    type: string
+                d1lnam:
+                    type: string
+                d1fnam:
+                    type: string
+                d1titl:
+                    type: string
+                d1crts:
+                    type: string
+                d1bdat:
+                    type: string
+                d1hdat:
+                    type: string
+                d1addr:
+                    type: string
+                d1city:
+                    type: string
+                d1regn:
+                    type: string
+                d1post:
+                    type: string
+                d1cnty:
+                    type: string
+                d1hphn:
+                    type: string
+                d1ext:
+                    type: string
+                d1rpto:
+                    type: string
+                d1rpnm:
+                    type: string
+                d1msg:
+                    type: string
+                ind40:
+                    type: boolean
+                ind41:
+                    type: boolean
+                ind51:
+                    type: boolean
+                ind52:
+                    type: boolean
+                ind53:
+                    type: boolean
+                ind56:
+                    type: boolean
+                ind57:
+                    type: boolean
+                ind58:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw200rShown'
+                call:
+                    $ref: '#/components/schemas/Nw200rCall'
+        Nw200rFmt01Request:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW200R_KEY_ENTER
+                        - NW200R_KEY_CF03
+                        - NW200R_KEY_CF12
+                        - NW200R_KEY_ROLLUP
+                        - NW200R_KEY_CF06
+                    type: string
+                    format: enum
+                screenState:
+                    type: string
+        Nw200rFmt01Response:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                msglin:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw200rShown'
+                call:
+                    $ref: '#/components/schemas/Nw200rCall'
+        Nw200rNotrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW200R_KEY_ENTER
+                        - NW200R_KEY_CF03
+                        - NW200R_KEY_CF12
+                        - NW200R_KEY_ROLLUP
+                        - NW200R_KEY_CF06
+                    type: string
+                    format: enum
+                n01:
+                    type: string
+                n02:
+                    type: string
+                n03:
+                    type: string
+                n04:
+                    type: string
+                n05:
+                    type: string
+                n06:
+                    type: string
+                n07:
+                    type: string
+                n08:
+                    type: string
+                n09:
+                    type: string
+                n10:
+                    type: string
+                screenState:
+                    type: string
+        Nw200rNotrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                n0emp:
+                    type: string
+                n0name:
+                    type: string
+                n01:
+                    type: string
+                n02:
+                    type: string
+                n03:
+                    type: string
+                n04:
+                    type: string
+                n05:
+                    type: string
+                n06:
+                    type: string
+                n07:
+                    type: string
+                n08:
+                    type: string
+                n09:
+                    type: string
+                n10:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw200rShown'
+                call:
+                    $ref: '#/components/schemas/Nw200rCall'
+        Nw200rRequest:
+            type: object
+        Nw200rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+        Nw200rResumeRequest:
+            type: object
+            properties:
+                screenState:
+                    type: string
+                returned:
+                    $ref: '#/components/schemas/Nw200rCall'
+        Nw200rResumeResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw200rShown'
+                call:
+                    $ref: '#/components/schemas/Nw200rCall'
+        Nw200rSflctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW200R_KEY_ENTER
+                        - NW200R_KEY_CF03
+                        - NW200R_KEY_CF12
+                        - NW200R_KEY_ROLLUP
+                        - NW200R_KEY_CF06
+                    type: string
+                    format: enum
+                c1pos:
+                    type: string
+                screenState:
+                    type: string
+        Nw200rSflctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                c1pos:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw200rShown'
+                call:
+                    $ref: '#/components/schemas/Nw200rCall'
+        Nw200rSflrecRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw200rSflrecRow'
+                pageToken:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW200R_KEY_ENTER
+                        - NW200R_KEY_CF03
+                        - NW200R_KEY_CF12
+                        - NW200R_KEY_ROLLUP
+                        - NW200R_KEY_CF06
+                    type: string
+                    format: enum
+        Nw200rSflrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw200rSflrecRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw200rShown'
+                call:
+                    $ref: '#/components/schemas/Nw200rCall'
+        Nw200rSflrecRow:
+            type: object
+            properties:
+                s1opt:
+                    type: string
+                s1emp:
+                    type: string
+                s1lnam:
+                    type: string
+                s1fnam:
+                    type: string
+                s1titl:
+                    type: string
+        Nw200rShown:
+            type: object
+            properties:
+                fmt01:
+                    $ref: '#/components/schemas/Nw200rFmt01Response'
+                sflctl:
+                    $ref: '#/components/schemas/Nw200rSflctlResponse'
+                dtlrec:
+                    $ref: '#/components/schemas/Nw200rDtlrecResponse'
+                dltrec:
+                    $ref: '#/components/schemas/Nw200rDltrecResponse'
+                notrec:
+                    $ref: '#/components/schemas/Nw200rNotrecResponse'
+        Nw300rDltrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW300R_KEY_ENTER
+                        - NW300R_KEY_CF03
+                        - NW300R_KEY_CF12
+                        - NW300R_KEY_CF06
+                    type: string
+                    format: enum
+                d2conf:
+                    type: string
+                screenState:
+                    type: string
+        Nw300rDltrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d2sup:
+                    type: string
+                d2name:
+                    type: string
+                d2conf:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw300rShown'
+        Nw300rDtlrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW300R_KEY_ENTER
+                        - NW300R_KEY_CF03
+                        - NW300R_KEY_CF12
+                        - NW300R_KEY_CF06
+                    type: string
+                    format: enum
+                smsup:
+                    type: string
+                smname:
+                    type: string
+                smcont:
+                    type: string
+                smtitl:
+                    type: string
+                smaddr:
+                    type: string
+                smcity:
+                    type: string
+                smregn:
+                    type: string
+                smpost:
+                    type: string
+                smcnty:
+                    type: string
+                smphon:
+                    type: string
+                smfax:
+                    type: string
+                smhome:
+                    type: string
+                screenState:
+                    type: string
+        Nw300rDtlrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d1mode:
+                    type: string
+                smsup:
+                    type: string
+                smname:
+                    type: string
+                smcont:
+                    type: string
+                smtitl:
+                    type: string
+                smaddr:
+                    type: string
+                smcity:
+                    type: string
+                smregn:
+                    type: string
+                smpost:
+                    type: string
+                smcnty:
+                    type: string
+                smphon:
+                    type: string
+                smfax:
+                    type: string
+                smhome:
+                    type: string
+                ind40:
+                    type: boolean
+                ind41:
+                    type: boolean
+                ind51:
+                    type: boolean
+                ind53:
+                    type: boolean
+                ind54:
+                    type: boolean
+                ind57:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw300rShown'
+        Nw300rFmt01Request:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW300R_KEY_ENTER
+                        - NW300R_KEY_CF03
+                        - NW300R_KEY_CF12
+                        - NW300R_KEY_CF06
+                    type: string
+                    format: enum
+                screenState:
+                    type: string
+        Nw300rFmt01Response:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                msglin:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw300rShown'
+        Nw300rRequest:
+            type: object
+        Nw300rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+        Nw300rSflctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW300R_KEY_ENTER
+                        - NW300R_KEY_CF03
+                        - NW300R_KEY_CF12
+                        - NW300R_KEY_CF06
+                    type: string
+                    format: enum
+                c1pos:
+                    type: string
+                screenState:
+                    type: string
+        Nw300rSflctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                c1pos:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw300rShown'
+        Nw300rSflrecRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw300rSflrecRow'
+                pageToken:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW300R_KEY_ENTER
+                        - NW300R_KEY_CF03
+                        - NW300R_KEY_CF12
+                        - NW300R_KEY_CF06
+                    type: string
+                    format: enum
+        Nw300rSflrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw300rSflrecRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw300rShown'
+        Nw300rSflrecRow:
+            type: object
+            properties:
+                s1opt:
+                    type: string
+                s1sup:
+                    type: string
+                s1name:
+                    type: string
+                s1city:
+                    type: string
+                s1cnty:
+                    type: string
+        Nw300rShown:
+            type: object
+            properties:
+                fmt01:
+                    $ref: '#/components/schemas/Nw300rFmt01Response'
+                sflctl:
+                    $ref: '#/components/schemas/Nw300rSflctlResponse'
+                dtlrec:
+                    $ref: '#/components/schemas/Nw300rDtlrecResponse'
+                dltrec:
+                    $ref: '#/components/schemas/Nw300rDltrecResponse'
+        Nw400rDltrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW400R_KEY_ENTER
+                        - NW400R_KEY_CF03
+                        - NW400R_KEY_CF12
+                        - NW400R_KEY_ROLLUP
+                        - NW400R_KEY_CF06
+                    type: string
+                    format: enum
+                d2conf:
+                    type: string
+                screenState:
+                    type: string
+        Nw400rDltrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d2prd:
+                    type: string
+                d2name:
+                    type: string
+                d2conf:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw400rShown'
+        Nw400rDtlrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW400R_KEY_ENTER
+                        - NW400R_KEY_CF03
+                        - NW400R_KEY_CF12
+                        - NW400R_KEY_ROLLUP
+                        - NW400R_KEY_CF06
+                    type: string
+                    format: enum
+                d1prd:
+                    type: string
+                d1name:
+                    type: string
+                d1sup:
+                    type: string
+                d1catg:
+                    type: string
+                d1qpu:
+                    type: string
+                d1pric:
+                    type: string
+                d1stck:
+                    type: string
+                d1onor:
+                    type: string
+                d1rolv:
+                    type: string
+                d1disc:
+                    type: string
+                screenState:
+                    type: string
+        Nw400rDtlrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d1mode:
+                    type: string
+                d1prd:
+                    type: string
+                d1name:
+                    type: string
+                d1sup:
+                    type: string
+                d1catg:
+                    type: string
+                d1qpu:
+                    type: string
+                d1pric:
+                    type: string
+                d1stck:
+                    type: string
+                d1onor:
+                    type: string
+                d1rolv:
+                    type: string
+                d1disc:
+                    type: string
+                d1supn:
+                    type: string
+                d1catn:
+                    type: string
+                d1msg:
+                    type: string
+                ind40:
+                    type: boolean
+                ind41:
+                    type: boolean
+                ind51:
+                    type: boolean
+                ind52:
+                    type: boolean
+                ind53:
+                    type: boolean
+                ind54:
+                    type: boolean
+                ind55:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw400rShown'
+        Nw400rFmt01Request:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW400R_KEY_ENTER
+                        - NW400R_KEY_CF03
+                        - NW400R_KEY_CF12
+                        - NW400R_KEY_ROLLUP
+                        - NW400R_KEY_CF06
+                    type: string
+                    format: enum
+                screenState:
+                    type: string
+        Nw400rFmt01Response:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                msglin:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw400rShown'
+        Nw400rRequest:
+            type: object
+        Nw400rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+        Nw400rSflctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW400R_KEY_ENTER
+                        - NW400R_KEY_CF03
+                        - NW400R_KEY_CF12
+                        - NW400R_KEY_ROLLUP
+                        - NW400R_KEY_CF06
+                    type: string
+                    format: enum
+                c1pos:
+                    type: string
+                screenState:
+                    type: string
+        Nw400rSflctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                c1pos:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw400rShown'
+        Nw400rSflrecRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw400rSflrecRow'
+                pageToken:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW400R_KEY_ENTER
+                        - NW400R_KEY_CF03
+                        - NW400R_KEY_CF12
+                        - NW400R_KEY_ROLLUP
+                        - NW400R_KEY_CF06
+                    type: string
+                    format: enum
+        Nw400rSflrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw400rSflrecRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw400rShown'
+        Nw400rSflrecRow:
+            type: object
+            properties:
+                s1opt:
+                    type: string
+                s1prd:
+                    type: string
+                s1name:
+                    type: string
+                s1pric:
+                    type: string
+                s1stck:
+                    type: string
+                s1disc:
+                    type: string
+        Nw400rShown:
+            type: object
+            properties:
+                fmt01:
+                    $ref: '#/components/schemas/Nw400rFmt01Response'
+                sflctl:
+                    $ref: '#/components/schemas/Nw400rSflctlResponse'
+                dtlrec:
+                    $ref: '#/components/schemas/Nw400rDtlrecResponse'
+                dltrec:
+                    $ref: '#/components/schemas/Nw400rDltrecResponse'
+        Nw490rRequest:
+            type: object
+            properties:
+                pkey:
+                    type: integer
+                    format: sint32
+        Nw490rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                pkey:
+                    type: integer
+                    format: sint32
+        Nw490rShown:
+            type: object
+            properties:
+                w1ctl:
+                    $ref: '#/components/schemas/Nw490rW1ctlResponse'
+        Nw490rW1ctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW490R_KEY_ENTER
+                        - NW490R_KEY_CF12
+                    type: string
+                    format: enum
+                w1pos:
+                    type: string
+                pkey:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+        Nw490rW1ctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                w1pos:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                returnPkey:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw490rShown'
+        Nw490rW1sflRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw490rW1sflRow'
+                pageToken:
+                    type: string
+                pkey:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW490R_KEY_ENTER
+                        - NW490R_KEY_CF12
+                    type: string
+                    format: enum
+        Nw490rW1sflResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw490rW1sflRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                returnPkey:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw490rShown'
+        Nw490rW1sflRow:
+            type: object
+            properties:
+                w1opt:
+                    type: string
+                w1key:
+                    type: string
+                w1name:
+                    type: string
+        Nw500rDtlrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW500R_KEY_ENTER
+                        - NW500R_KEY_CF03
+                        - NW500R_KEY_CF12
+                        - NW500R_KEY_CF06
+                    type: string
+                    format: enum
+                d1code:
+                    type: string
+                d1desc:
+                    type: string
+                d1alt1:
+                    type: string
+                d1alt2:
+                    type: string
+                ptype:
+                    type: string
+                screenState:
+                    type: string
+        Nw500rDtlrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d1titl:
+                    type: string
+                d1mode:
+                    type: string
+                d1code:
+                    type: string
+                d1desc:
+                    type: string
+                d1l1:
+                    type: string
+                d1alt1:
+                    type: string
+                d1l2:
+                    type: string
+                d1alt2:
+                    type: string
+                ind40:
+                    type: boolean
+                ind51:
+                    type: boolean
+                ind55:
+                    type: boolean
+                ind56:
+                    type: boolean
+                ind58:
+                    type: boolean
+                ind61:
+                    type: boolean
+                ind62:
+                    type: boolean
+                returnPtype:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw500rShown'
+        Nw500rFmt01Request:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW500R_KEY_ENTER
+                        - NW500R_KEY_CF03
+                        - NW500R_KEY_CF12
+                        - NW500R_KEY_CF06
+                    type: string
+                    format: enum
+                ptype:
+                    type: string
+                screenState:
+                    type: string
+        Nw500rFmt01Response:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                msglin:
+                    type: string
+                returnPtype:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw500rShown'
+        Nw500rRequest:
+            type: object
+            properties:
+                ptype:
+                    type: string
+        Nw500rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                ptype:
+                    type: string
+        Nw500rSflctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW500R_KEY_ENTER
+                        - NW500R_KEY_CF03
+                        - NW500R_KEY_CF12
+                        - NW500R_KEY_CF06
+                    type: string
+                    format: enum
+                ptype:
+                    type: string
+                screenState:
+                    type: string
+        Nw500rSflctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                c1titl:
+                    type: string
+                c1type:
+                    type: string
+                c1alth:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                returnPtype:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw500rShown'
+        Nw500rSflrecRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw500rSflrecRow'
+                pageToken:
+                    type: string
+                ptype:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW500R_KEY_ENTER
+                        - NW500R_KEY_CF03
+                        - NW500R_KEY_CF12
+                        - NW500R_KEY_CF06
+                    type: string
+                    format: enum
+        Nw500rSflrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw500rSflrecRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                returnPtype:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw500rShown'
+        Nw500rSflrecRow:
+            type: object
+            properties:
+                s1opt:
+                    type: string
+                s1code:
+                    type: string
+                s1desc:
+                    type: string
+                s1alt:
+                    type: string
+        Nw500rShown:
+            type: object
+            properties:
+                fmt01:
+                    $ref: '#/components/schemas/Nw500rFmt01Response'
+                sflctl:
+                    $ref: '#/components/schemas/Nw500rSflctlResponse'
+                dtlrec:
+                    $ref: '#/components/schemas/Nw500rDtlrecResponse'
+        Nw510rAddrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW510R_KEY_ENTER
+                        - NW510R_KEY_CF03
+                        - NW510R_KEY_CF12
+                        - NW510R_KEY_CF06
+                    type: string
+                    format: enum
+                a1code:
+                    type: string
+                pemp:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+        Nw510rAddrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                a1code:
+                    type: string
+                ind51:
+                    type: boolean
+                ind52:
+                    type: boolean
+                returnPemp:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw510rShown'
+        Nw510rFmt01Request:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW510R_KEY_ENTER
+                        - NW510R_KEY_CF03
+                        - NW510R_KEY_CF12
+                        - NW510R_KEY_CF06
+                    type: string
+                    format: enum
+                pemp:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+        Nw510rFmt01Response:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                msglin:
+                    type: string
+                returnPemp:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw510rShown'
+        Nw510rRequest:
+            type: object
+            properties:
+                pemp:
+                    type: integer
+                    format: sint32
+        Nw510rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                pemp:
+                    type: integer
+                    format: sint32
+        Nw510rSflctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW510R_KEY_ENTER
+                        - NW510R_KEY_CF03
+                        - NW510R_KEY_CF12
+                        - NW510R_KEY_CF06
+                    type: string
+                    format: enum
+                pemp:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+        Nw510rSflctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                h1key:
+                    type: string
+                h1name:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                returnPemp:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw510rShown'
+        Nw510rSflrecRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw510rSflrecRow'
+                pageToken:
+                    type: string
+                pemp:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW510R_KEY_ENTER
+                        - NW510R_KEY_CF03
+                        - NW510R_KEY_CF12
+                        - NW510R_KEY_CF06
+                    type: string
+                    format: enum
+        Nw510rSflrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw510rSflrecRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                returnPemp:
+                    type: integer
+                    format: sint32
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw510rShown'
+        Nw510rSflrecRow:
+            type: object
+            properties:
+                s1opt:
+                    type: string
+                s1code:
+                    type: string
+                s1desc:
+                    type: string
+        Nw510rShown:
+            type: object
+            properties:
+                fmt01:
+                    $ref: '#/components/schemas/Nw510rFmt01Response'
+                sflctl:
+                    $ref: '#/components/schemas/Nw510rSflctlResponse'
+                addrec:
+                    $ref: '#/components/schemas/Nw510rAddrecResponse'
+        Nw520rAddrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW520R_KEY_ENTER
+                        - NW520R_KEY_CF03
+                        - NW520R_KEY_CF12
+                        - NW520R_KEY_CF06
+                    type: string
+                    format: enum
+                a1code:
+                    type: string
+                pcust:
+                    type: string
+                screenState:
+                    type: string
+        Nw520rAddrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                a1code:
+                    type: string
+                ind51:
+                    type: boolean
+                ind52:
+                    type: boolean
+                returnPcust:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw520rShown'
+        Nw520rFmt01Request:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW520R_KEY_ENTER
+                        - NW520R_KEY_CF03
+                        - NW520R_KEY_CF12
+                        - NW520R_KEY_CF06
+                    type: string
+                    format: enum
+                pcust:
+                    type: string
+                screenState:
+                    type: string
+        Nw520rFmt01Response:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                msglin:
+                    type: string
+                returnPcust:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw520rShown'
+        Nw520rRequest:
+            type: object
+            properties:
+                pcust:
+                    type: string
+        Nw520rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                pcust:
+                    type: string
+        Nw520rSflctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW520R_KEY_ENTER
+                        - NW520R_KEY_CF03
+                        - NW520R_KEY_CF12
+                        - NW520R_KEY_CF06
+                    type: string
+                    format: enum
+                pcust:
+                    type: string
+                screenState:
+                    type: string
+        Nw520rSflctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                h1key:
+                    type: string
+                h1name:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                returnPcust:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw520rShown'
+        Nw520rSflrecRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw520rSflrecRow'
+                pageToken:
+                    type: string
+                pcust:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW520R_KEY_ENTER
+                        - NW520R_KEY_CF03
+                        - NW520R_KEY_CF12
+                        - NW520R_KEY_CF06
+                    type: string
+                    format: enum
+        Nw520rSflrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw520rSflrecRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                returnPcust:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw520rShown'
+        Nw520rSflrecRow:
+            type: object
+            properties:
+                s1opt:
+                    type: string
+                s1code:
+                    type: string
+                s1desc:
+                    type: string
+        Nw520rShown:
+            type: object
+            properties:
+                fmt01:
+                    $ref: '#/components/schemas/Nw520rFmt01Response'
+                sflctl:
+                    $ref: '#/components/schemas/Nw520rSflctlResponse'
+                addrec:
+                    $ref: '#/components/schemas/Nw520rAddrecResponse'
+        Nw600rCall:
+            type: object
+            properties:
+                nw190r:
+                    $ref: '#/components/schemas/Nw600rCallNw190r'
+                nw490r:
+                    $ref: '#/components/schemas/Nw600rCallNw490r'
+        Nw600rCallNw190r:
+            type: object
+            properties:
+                pkey:
+                    type: string
+        Nw600rCallNw490r:
+            type: object
+            properties:
+                pkey:
+                    type: integer
+                    format: sint32
+        Nw600rHdrrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW600R_KEY_ENTER
+                        - NW600R_KEY_CF03
+                        - NW600R_KEY_CF12
+                        - NW600R_KEY_CF04
+                        - NW600R_KEY_CF10
+                    type: string
+                    format: enum
+                h1cust:
+                    type: string
+                h1emp:
+                    type: string
+                h1odat:
+                    type: string
+                h1rdat:
+                    type: string
+                h1shpv:
+                    type: string
+                h1frt:
+                    type: string
+                h1snam:
+                    type: string
+                h1sadr:
+                    type: string
+                h1scty:
+                    type: string
+                h1sreg:
+                    type: string
+                h1spst:
+                    type: string
+                h1scnt:
+                    type: string
+                screenState:
+                    type: string
+        Nw600rHdrrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                h1ord:
+                    type: string
+                h1cust:
+                    type: string
+                h1emp:
+                    type: string
+                h1odat:
+                    type: string
+                h1rdat:
+                    type: string
+                h1shpv:
+                    type: string
+                h1frt:
+                    type: string
+                h1cnam:
+                    type: string
+                h1enam:
+                    type: string
+                h1shpn:
+                    type: string
+                h1snam:
+                    type: string
+                h1sadr:
+                    type: string
+                h1scty:
+                    type: string
+                h1sreg:
+                    type: string
+                h1spst:
+                    type: string
+                h1scnt:
+                    type: string
+                h1msg:
+                    type: string
+                ind51:
+                    type: boolean
+                ind52:
+                    type: boolean
+                ind53:
+                    type: boolean
+                ind54:
+                    type: boolean
+                ind55:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw600rShown'
+                call:
+                    $ref: '#/components/schemas/Nw600rCall'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw600rLinrecRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW600R_KEY_ENTER
+                        - NW600R_KEY_CF03
+                        - NW600R_KEY_CF12
+                        - NW600R_KEY_CF04
+                        - NW600R_KEY_CF10
+                    type: string
+                    format: enum
+                lprd01:
+                    type: string
+                lqty01:
+                    type: string
+                lprc01:
+                    type: string
+                ldsc01:
+                    type: string
+                lprd02:
+                    type: string
+                lqty02:
+                    type: string
+                lprc02:
+                    type: string
+                ldsc02:
+                    type: string
+                lprd03:
+                    type: string
+                lqty03:
+                    type: string
+                lprc03:
+                    type: string
+                ldsc03:
+                    type: string
+                lprd04:
+                    type: string
+                lqty04:
+                    type: string
+                lprc04:
+                    type: string
+                ldsc04:
+                    type: string
+                lprd05:
+                    type: string
+                lqty05:
+                    type: string
+                lprc05:
+                    type: string
+                ldsc05:
+                    type: string
+                lprd06:
+                    type: string
+                lqty06:
+                    type: string
+                lprc06:
+                    type: string
+                ldsc06:
+                    type: string
+                lprd07:
+                    type: string
+                lqty07:
+                    type: string
+                lprc07:
+                    type: string
+                ldsc07:
+                    type: string
+                lprd08:
+                    type: string
+                lqty08:
+                    type: string
+                lprc08:
+                    type: string
+                ldsc08:
+                    type: string
+                lprd09:
+                    type: string
+                lqty09:
+                    type: string
+                lprc09:
+                    type: string
+                ldsc09:
+                    type: string
+                lprd10:
+                    type: string
+                lqty10:
+                    type: string
+                lprc10:
+                    type: string
+                ldsc10:
+                    type: string
+                l0prt:
+                    type: string
+                screenState:
+                    type: string
+        Nw600rLinrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                l0cust:
+                    type: string
+                l0cnam:
+                    type: string
+                lprd01:
+                    type: string
+                lnam01:
+                    type: string
+                lqty01:
+                    type: string
+                lprc01:
+                    type: string
+                ldsc01:
+                    type: string
+                lext01:
+                    type: string
+                lprd02:
+                    type: string
+                lnam02:
+                    type: string
+                lqty02:
+                    type: string
+                lprc02:
+                    type: string
+                ldsc02:
+                    type: string
+                lext02:
+                    type: string
+                lprd03:
+                    type: string
+                lnam03:
+                    type: string
+                lqty03:
+                    type: string
+                lprc03:
+                    type: string
+                ldsc03:
+                    type: string
+                lext03:
+                    type: string
+                lprd04:
+                    type: string
+                lnam04:
+                    type: string
+                lqty04:
+                    type: string
+                lprc04:
+                    type: string
+                ldsc04:
+                    type: string
+                lext04:
+                    type: string
+                lprd05:
+                    type: string
+                lnam05:
+                    type: string
+                lqty05:
+                    type: string
+                lprc05:
+                    type: string
+                ldsc05:
+                    type: string
+                lext05:
+                    type: string
+                lprd06:
+                    type: string
+                lnam06:
+                    type: string
+                lqty06:
+                    type: string
+                lprc06:
+                    type: string
+                ldsc06:
+                    type: string
+                lext06:
+                    type: string
+                lprd07:
+                    type: string
+                lnam07:
+                    type: string
+                lqty07:
+                    type: string
+                lprc07:
+                    type: string
+                ldsc07:
+                    type: string
+                lext07:
+                    type: string
+                lprd08:
+                    type: string
+                lnam08:
+                    type: string
+                lqty08:
+                    type: string
+                lprc08:
+                    type: string
+                ldsc08:
+                    type: string
+                lext08:
+                    type: string
+                lprd09:
+                    type: string
+                lnam09:
+                    type: string
+                lqty09:
+                    type: string
+                lprc09:
+                    type: string
+                ldsc09:
+                    type: string
+                lext09:
+                    type: string
+                lprd10:
+                    type: string
+                lnam10:
+                    type: string
+                lqty10:
+                    type: string
+                lprc10:
+                    type: string
+                ldsc10:
+                    type: string
+                lext10:
+                    type: string
+                l0tot:
+                    type: string
+                l0frt:
+                    type: string
+                l0prt:
+                    type: string
+                l0msg:
+                    type: string
+                ind61:
+                    type: boolean
+                ind62:
+                    type: boolean
+                ind63:
+                    type: boolean
+                ind64:
+                    type: boolean
+                ind65:
+                    type: boolean
+                ind66:
+                    type: boolean
+                ind67:
+                    type: boolean
+                ind68:
+                    type: boolean
+                ind69:
+                    type: boolean
+                ind70:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw600rShown'
+                call:
+                    $ref: '#/components/schemas/Nw600rCall'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw600rRequest:
+            type: object
+        Nw600rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+        Nw600rResumeRequest:
+            type: object
+            properties:
+                screenState:
+                    type: string
+                returned:
+                    $ref: '#/components/schemas/Nw600rCall'
+        Nw600rResumeResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw600rShown'
+                call:
+                    $ref: '#/components/schemas/Nw600rCall'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw600rShown:
+            type: object
+            properties:
+                hdrrec:
+                    $ref: '#/components/schemas/Nw600rHdrrecResponse'
+                linrec:
+                    $ref: '#/components/schemas/Nw600rLinrecResponse'
+        Nw610rDspftrRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW610R_KEY_ENTER
+                        - NW610R_KEY_CF03
+                        - NW610R_KEY_CF12
+                        - NW610R_KEY_CF05
+                    type: string
+                    format: enum
+                lda:
+                    type: string
+                screenState:
+                    type: string
+        Nw610rDspftrResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d1tot:
+                    type: string
+                d1frt:
+                    type: string
+                d1tots:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw610rShown'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw610rFmt01Request:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW610R_KEY_ENTER
+                        - NW610R_KEY_CF03
+                        - NW610R_KEY_CF12
+                        - NW610R_KEY_CF05
+                    type: string
+                    format: enum
+                lda:
+                    type: string
+                screenState:
+                    type: string
+        Nw610rFmt01Response:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                msglin:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw610rShown'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw610rLinctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW610R_KEY_ENTER
+                        - NW610R_KEY_CF03
+                        - NW610R_KEY_CF12
+                        - NW610R_KEY_CF05
+                    type: string
+                    format: enum
+                lda:
+                    type: string
+                screenState:
+                    type: string
+        Nw610rLinctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                d1ord:
+                    type: string
+                d1cust:
+                    type: string
+                d1cnam:
+                    type: string
+                d1odat:
+                    type: string
+                d1rdat:
+                    type: string
+                d1sdat:
+                    type: string
+                d1stat:
+                    type: string
+                d1snam:
+                    type: string
+                d1sadr:
+                    type: string
+                d1scty:
+                    type: string
+                d1scnt:
+                    type: string
+                d1shpv:
+                    type: string
+                pageToken:
+                    type: string
+                ind35:
+                    type: boolean
+                ind36:
+                    type: boolean
+                ind37:
+                    type: boolean
+                ind38:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw610rShown'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw610rLinsflRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw610rLinsflRow'
+                pageToken:
+                    type: string
+                lda:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW610R_KEY_ENTER
+                        - NW610R_KEY_CF03
+                        - NW610R_KEY_CF12
+                        - NW610R_KEY_CF05
+                    type: string
+                    format: enum
+        Nw610rLinsflResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw610rLinsflRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw610rShown'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw610rLinsflRow:
+            type: object
+            properties:
+                l1lin:
+                    type: string
+                l1prd:
+                    type: string
+                l1name:
+                    type: string
+                l1qty:
+                    type: string
+                l1pric:
+                    type: string
+                l1disc:
+                    type: string
+                l1ext:
+                    type: string
+        Nw610rRequest:
+            type: object
+        Nw610rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+        Nw610rSflctlRequest:
+            type: object
+            properties:
+                key:
+                    enum:
+                        - NW610R_KEY_ENTER
+                        - NW610R_KEY_CF03
+                        - NW610R_KEY_CF12
+                        - NW610R_KEY_CF05
+                    type: string
+                    format: enum
+                c1cust:
+                    type: string
+                lda:
+                    type: string
+                screenState:
+                    type: string
+        Nw610rSflctlResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                next:
+                    type: string
+                c1cust:
+                    type: string
+                pageToken:
+                    type: string
+                ind31:
+                    type: boolean
+                ind32:
+                    type: boolean
+                ind33:
+                    type: boolean
+                ind34:
+                    type: boolean
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw610rShown'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw610rSflrecRequest:
+            type: object
+            properties:
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw610rSflrecRow'
+                pageToken:
+                    type: string
+                lda:
+                    type: string
+                screenState:
+                    type: string
+                key:
+                    enum:
+                        - NW610R_KEY_ENTER
+                        - NW610R_KEY_CF03
+                        - NW610R_KEY_CF12
+                        - NW610R_KEY_CF05
+                    type: string
+                    format: enum
+        Nw610rSflrecResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                message:
+                    type: string
+                rows:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Nw610rSflrecRow'
+                pageSize:
+                    type: integer
+                    format: uint32
+                nextPageToken:
+                    type: string
+                endOfList:
+                    type: boolean
+                next:
+                    type: string
+                screenState:
+                    type: string
+                shown:
+                    $ref: '#/components/schemas/Nw610rShown'
+                spooled:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SpooledFile'
+        Nw610rSflrecRow:
+            type: object
+            properties:
+                s1opt:
+                    type: string
+                s1ord:
+                    type: string
+                s1cust:
+                    type: string
+                s1cnam:
+                    type: string
+                s1odat:
+                    type: string
+                s1stat:
+                    type: string
+                s1totl:
+                    type: string
+        Nw610rShown:
+            type: object
+            properties:
+                fmt01:
+                    $ref: '#/components/schemas/Nw610rFmt01Response'
+                sflctl:
+                    $ref: '#/components/schemas/Nw610rSflctlResponse'
+                linctl:
+                    $ref: '#/components/schemas/Nw610rLinctlResponse'
+                dspftr:
+                    $ref: '#/components/schemas/Nw610rDspftrResponse'
+        Nw620rRequest:
+            type: object
+            properties:
+                pord:
+                    type: integer
+                    format: sint32
+        Nw620rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+                pord:
+                    type: integer
+                    format: sint32
+        Nw700rRequest:
+            type: object
+        Nw700rResponse:
+            type: object
+            properties:
+                status:
+                    type: string
+        ScreenAttribute:
+            type: object
+            properties:
+                value:
+                    type: string
+                indicators:
+                    type: string
+        ScreenCommandKey:
+            type: object
+            properties:
+                key:
+                    type: string
+                indicator:
+                    type: string
+                text:
+                    type: string
+                indicators:
+                    type: string
+        ScreenConstant:
+            type: object
+            properties:
+                text:
+                    type: string
+                row:
+                    type: integer
+                    format: uint32
+                col:
+                    type: integer
+                    format: uint32
+                rowRelative:
+                    type: boolean
+                colRelative:
+                    type: boolean
+                indicators:
+                    type: string
+        ScreenDescriptor:
+            type: object
+            properties:
+                program:
+                    type: string
+                displayFile:
+                    type: string
+                dspSize:
+                    type: string
+                commandKeys:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScreenCommandKey'
+                formats:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScreenFormat'
+        ScreenErrorMessage:
+            type: object
+            properties:
+                text:
+                    type: string
+                indicator:
+                    type: string
+                indicators:
+                    type: string
+        ScreenField:
+            type: object
+            properties:
+                name:
+                    type: string
+                usage:
+                    type: string
+                type:
+                    type: string
+                length:
+                    type: integer
+                    format: uint32
+                decimals:
+                    type: integer
+                    format: uint32
+                row:
+                    type: integer
+                    format: uint32
+                col:
+                    type: integer
+                    format: uint32
+                rowRelative:
+                    type: boolean
+                colRelative:
+                    type: boolean
+                indicators:
+                    type: string
+                edit:
+                    type: string
+                dspatr:
+                    type: string
+                checks:
+                    type: array
+                    items:
+                        type: string
+                values:
+                    type: array
+                    items:
+                        type: string
+                attributes:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScreenAttribute'
+                errorMessages:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScreenErrorMessage'
+        ScreenFormat:
+            type: object
+            properties:
+                name:
+                    type: string
+                role:
+                    type: string
+                subfile:
+                    type: string
+                sflPage:
+                    type: integer
+                    format: uint32
+                sflSize:
+                    type: integer
+                    format: uint32
+                window:
+                    $ref: '#/components/schemas/ScreenWindow'
+                commandKeys:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScreenCommandKey'
+                fields:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScreenField'
+                constants:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ScreenConstant'
+        ScreenWindow:
+            type: object
+            properties:
+                startRow:
+                    type: integer
+                    format: uint32
+                startCol:
+                    type: integer
+                    format: uint32
+                rows:
+                    type: integer
+                    format: uint32
+                cols:
+                    type: integer
+                    format: uint32
+        SpooledFile:
+            type: object
+            properties:
+                program:
+                    type: string
+                splfname:
+                    type: string
+                records:
+                    type: integer
+                    format: int32
+        Status:
+            example: {"message": "the user already has 1 player", "error": "UserAlreadyHasPlayer", "code": "InvalidArgument"}
+            required:
+                - message
+                - code
+                - error
+            type: object
+            properties:
+                code:
+                    type: string
+                    description: The status code, which should be an enum value of MetaXar code errors
+                message:
+                    type: string
+                    description: Human-readable message describing the error.
+                error:
+                    type: string
+                    description: Detailed description of the error.
+            description: Human-readable error response message in response to an invalid request.
+tags:
+    - name: Nw100RScreen
+    - name: Nw100RService
+      description: |-
+        RPG INDICATOR 03 of NW100R: role KEY; test qrpglesrc/nw100r.rpgle:43 COND, qrpglesrc/nw100r.rpgle:130 COND, qrpglesrc/nw100r.rpgle:151 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw100d.dspf:8)
+         RPG INDICATOR 06 of NW100R: role KEY; test qrpglesrc/nw100r.rpgle:45 COND, qrpglesrc/nw100r.rpgle:46 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw100d.dspf:20)
+         RPG INDICATOR 12 of NW100R: role KEY; test qrpglesrc/nw100r.rpgle:44 COND, qrpglesrc/nw100r.rpgle:129 COND, qrpglesrc/nw100r.rpgle:150 COND, qrpglesrc/nw100r.rpgle:188 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw100d.dspf:9)
+         RPG INDICATOR 31 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:67 SETOF off, qrpglesrc/nw100r.rpgle:94 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw100d.dspf:22)
+         RPG INDICATOR 32 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:67 SETOF off, qrpglesrc/nw100r.rpgle:92 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw100d.dspf:23)
+         RPG INDICATOR 33 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:65 SETON on, qrpglesrc/nw100r.rpgle:67 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw100d.dspf:24)
+         RPG INDICATOR 34 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:98 SETON on; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw100d.dspf:25)
+         RPG INDICATOR 40 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:124 SETON on, qrpglesrc/nw100r.rpgle:146 SETOF off, qrpglesrc/nw100r.rpgle:208 SETON on; dspf KEYWORD DSPATR(PR) DTLREC if 40 (qddssrc/nw100d.dspf:67)
+         RPG INDICATOR 41 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:125 SETOF off, qrpglesrc/nw100r.rpgle:146 SETOF off, qrpglesrc/nw100r.rpgle:208 SETON on; dspf KEYWORD DSPATR(PR) DTLREC if 41
+         RPG INDICATOR 50 of NW100R: role OTHER; set qrpglesrc/nw100r.rpgle:154 SETON on, qrpglesrc/nw100r.rpgle:160 SETON on, qrpglesrc/nw100r.rpgle:232 SETOF off, qrpglesrc/nw100r.rpgle:235 SETON on, qrpglesrc/nw100r.rpgle:238 SETON on, qrpglesrc/nw100r.rpgle:241 SETON on, qrpglesrc/nw100r.rpgle:243 SETON on; test qrpglesrc/nw100r.rpgle:132 OPERAND, qrpglesrc/nw100r.rpgle:164 OPERAND
+         RPG INDICATOR 51 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:232 SETOF off, qrpglesrc/nw100r.rpgle:235 SETON on; dspf KEYWORD ERRMSG(_Company name required_ 51) DTLREC if 51 (qddssrc/nw100d.dspf:74)
+         RPG INDICATOR 53 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:232 SETOF off, qrpglesrc/nw100r.rpgle:238 SETON on; dspf KEYWORD ERRMSG(_Country is required_ 53) DTLREC if 53 (qddssrc/nw100d.dspf:102)
+         RPG INDICATOR 54 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:233 SETOF off, qrpglesrc/nw100r.rpgle:240 RESULT_EQ; test qrpglesrc/nw100r.rpgle:241 COND; dspf KEYWORD ERRMSG(_Phone has bad chars_ 54) DTLREC if 54 (qddssrc/nw100d.dspf:106)
+         RPG INDICATOR 55 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:152 SETOF off, qrpglesrc/nw100r.rpgle:160 SETON on; dspf KEYWORD ERRMSG(_Customer already exists_ 55) DTLREC if 55 (qddssrc/nw100d.dspf:68)
+         RPG INDICATOR 56 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:152 SETOF off, qrpglesrc/nw100r.rpgle:154 SETON on; dspf KEYWORD ERRMSG(_Customer no. required_ 56) DTLREC if 56 (qddssrc/nw100d.dspf:69)
+         RPG INDICATOR 57 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:233 SETOF off, qrpglesrc/nw100r.rpgle:242 RESULT_EQ; test qrpglesrc/nw100r.rpgle:243 COND; dspf KEYWORD ERRMSG(_Fax has bad chars_ 57) DTLREC if 57 (qddssrc/nw100d.dspf:110)
+         RPG INDICATOR 90 of NW100R: role FILE_STATUS; set qrpglesrc/nw100r.rpgle:74 RESULT_EQ, qrpglesrc/nw100r.rpgle:88 RESULT_EQ; test qrpglesrc/nw100r.rpgle:75 OPERAND
+         RPG INDICATOR 91 of NW100R: role FILE_STATUS; set qrpglesrc/nw100r.rpgle:104 RESULT_EQ, qrpglesrc/nw100r.rpgle:112 RESULT_EQ; test qrpglesrc/nw100r.rpgle:105 OPERAND
+         RPG INDICATOR 92 of NW100R: role FILE_STATUS; set qrpglesrc/nw100r.rpgle:119 RESULT_HI, qrpglesrc/nw100r.rpgle:158 RESULT_HI, qrpglesrc/nw100r.rpgle:179 RESULT_HI, qrpglesrc/nw100r.rpgle:203 RESULT_HI; test qrpglesrc/nw100r.rpgle:120 OPERAND, qrpglesrc/nw100r.rpgle:159 OPERAND, qrpglesrc/nw100r.rpgle:180 OPERAND, qrpglesrc/nw100r.rpgle:204 OPERAND
+         RPG INDICATOR LR of NW100R: role LAST_RECORD; set qrpglesrc/nw100r.rpgle:59 SETON on
+    - name: Nw190RScreen
+    - name: Nw190RService
+      description: |-
+        RPG INDICATOR 12 of NW190R: role KEY; test qrpglesrc/nw190r.rpgle:19 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw190d.dspf:5)
+         RPG INDICATOR 31 of NW190R: role DISPLAY_CONDITION; set qrpglesrc/nw190r.rpgle:39 SETOF off, qrpglesrc/nw190r.rpgle:57 SETON on; dspf KEYWORD SFLDSP W1CTL if 31 (qddssrc/nw190d.dspf:16)
+         RPG INDICATOR 32 of NW190R: role DISPLAY_CONDITION; set qrpglesrc/nw190r.rpgle:55 SETON on; dspf KEYWORD SFLDSPCTL W1CTL if 32 (qddssrc/nw190d.dspf:17)
+         RPG INDICATOR 33 of NW190R: role DISPLAY_CONDITION; set qrpglesrc/nw190r.rpgle:37 SETON on, qrpglesrc/nw190r.rpgle:39 SETOF off; dspf KEYWORD SFLCLR W1CTL if 33 (qddssrc/nw190d.dspf:18)
+         RPG INDICATOR 34 of NW190R: role DISPLAY_CONDITION; set qrpglesrc/nw190r.rpgle:55 SETON on; dspf KEYWORD SFLEND W1CTL if 34 (qddssrc/nw190d.dspf:19)
+         RPG INDICATOR 90 of NW190R: role FILE_STATUS; set qrpglesrc/nw190r.rpgle:45 RESULT_EQ, qrpglesrc/nw190r.rpgle:53 RESULT_EQ; test qrpglesrc/nw190r.rpgle:46 OPERAND
+         RPG INDICATOR 91 of NW190R: role FILE_STATUS; set qrpglesrc/nw190r.rpgle:24 RESULT_EQ, qrpglesrc/nw190r.rpgle:30 RESULT_EQ; test qrpglesrc/nw190r.rpgle:25 OPERAND
+         RPG INDICATOR LR of NW190R: role LAST_RECORD; set qrpglesrc/nw190r.rpgle:34 SETON on
+    - name: Nw200RScreen
+    - name: Nw200RService
+      description: |-
+        RPG INDICATOR 03 of NW200R: role KEY; test qrpglesrc/nw200r.rpgle:61 COND, qrpglesrc/nw200r.rpgle:156 COND, qrpglesrc/nw200r.rpgle:182 COND, qrpglesrc/nw200r.rpgle:251 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw200d.dspf:6)
+         RPG INDICATOR 06 of NW200R: role KEY; test qrpglesrc/nw200r.rpgle:73 COND, qrpglesrc/nw200r.rpgle:74 COND, qrpglesrc/nw200r.rpgle:75 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw200d.dspf:20)
+         RPG INDICATOR 12 of NW200R: role KEY; test qrpglesrc/nw200r.rpgle:62 COND, qrpglesrc/nw200r.rpgle:155 COND, qrpglesrc/nw200r.rpgle:181 COND, qrpglesrc/nw200r.rpgle:212 COND, qrpglesrc/nw200r.rpgle:250 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw200d.dspf:7)
+         RPG INDICATOR 25 of NW200R: role KEY; test qrpglesrc/nw200r.rpgle:64 OPERAND; dspf COMMAND_KEY ROLLUP SFLCTL if 25 (qddssrc/nw200d.dspf:19)
+         RPG INDICATOR 31 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:100 SETOF off, qrpglesrc/nw200r.rpgle:118 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw200d.dspf:22)
+         RPG INDICATOR 32 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:116 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw200d.dspf:23)
+         RPG INDICATOR 33 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:98 SETON on, qrpglesrc/nw200r.rpgle:100 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw200d.dspf:24)
+         RPG INDICATOR 34 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:100 SETOF off, qrpglesrc/nw200r.rpgle:115 SETON on; test qrpglesrc/nw200r.rpgle:65 OPERAND; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw200d.dspf:25)
+         RPG INDICATOR 40 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:149 SETON on, qrpglesrc/nw200r.rpgle:169 SETOF off, qrpglesrc/nw200r.rpgle:226 SETON on; dspf KEYWORD DSPATR(PR) DTLREC if 40 (qddssrc/nw200d.dspf:69)
+         RPG INDICATOR 41 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:150 SETOF off, qrpglesrc/nw200r.rpgle:169 SETOF off, qrpglesrc/nw200r.rpgle:226 SETON on; dspf KEYWORD DSPATR(PR) DTLREC if 41 (qddssrc/nw200d.dspf:70 and following)
+         RPG INDICATOR 50 of NW200R: role OTHER; set qrpglesrc/nw200r.rpgle:186 SETON on, qrpglesrc/nw200r.rpgle:281 SETOF off, qrpglesrc/nw200r.rpgle:286 SETON on, qrpglesrc/nw200r.rpgle:291 SETON on, qrpglesrc/nw200r.rpgle:298 SETON on, qrpglesrc/nw200r.rpgle:305 SETON on, qrpglesrc/nw200r.rpgle:313 SETON on; test qrpglesrc/nw200r.rpgle:158 OPERAND, qrpglesrc/nw200r.rpgle:191 OPERAND
+         RPG INDICATOR 51 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:186 SETON on, qrpglesrc/nw200r.rpgle:281 SETOF off; dspf KEYWORD DSPATR(RI PC) DTLREC if 51 (qddssrc/nw200d.dspf:71)
+         RPG INDICATOR 52 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:281 SETOF off, qrpglesrc/nw200r.rpgle:286 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 52 (qddssrc/nw200d.dspf:76)
+         RPG INDICATOR 53 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:282 SETOF off, qrpglesrc/nw200r.rpgle:291 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 53 (qddssrc/nw200d.dspf:81)
+         RPG INDICATOR 56 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:282 SETOF off, qrpglesrc/nw200r.rpgle:298 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 56 (qddssrc/nw200d.dspf:94)
+         RPG INDICATOR 57 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:282 SETOF off, qrpglesrc/nw200r.rpgle:305 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 57 (qddssrc/nw200d.dspf:101)
+         RPG INDICATOR 58 of NW200R: role DISPLAY_CONDITION; set qrpglesrc/nw200r.rpgle:283 SETOF off, qrpglesrc/nw200r.rpgle:313 SETON on; dspf KEYWORD DSPATR(RI PC) DTLREC if 58 (qddssrc/nw200d.dspf:133)
+         RPG INDICATOR 59 of NW200R: role OTHER; set qrpglesrc/nw200r.rpgle:327 SETOF off, qrpglesrc/nw200r.rpgle:342 SETON on; test qrpglesrc/nw200r.rpgle:297 OPERAND, qrpglesrc/nw200r.rpgle:304 OPERAND
+         RPG INDICATOR 90 of NW200R: role FILE_STATUS; set qrpglesrc/nw200r.rpgle:103 RESULT_EQ, qrpglesrc/nw200r.rpgle:172 RESULT_EQ, qrpglesrc/nw200r.rpgle:241 RESULT_EQ, qrpglesrc/nw200r.rpgle:247 RESULT_EQ, qrpglesrc/nw200r.rpgle:254 RESULT_EQ, qrpglesrc/nw200r.rpgle:257 RESULT_EQ; test qrpglesrc/nw200r.rpgle:104 OPERAND, qrpglesrc/nw200r.rpgle:115 COND, qrpglesrc/nw200r.rpgle:173 OPERAND, qrpglesrc/nw200r.rpgle:242 OPERAND, qrpglesrc/nw200r.rpgle:255 OPERAND
+         RPG INDICATOR 91 of NW200R: role FILE_STATUS; set qrpglesrc/nw200r.rpgle:127 RESULT_EQ, qrpglesrc/nw200r.rpgle:136 RESULT_EQ; test qrpglesrc/nw200r.rpgle:128 OPERAND
+         RPG INDICATOR 92 of NW200R: role FILE_STATUS; set qrpglesrc/nw200r.rpgle:143 RESULT_HI, qrpglesrc/nw200r.rpgle:184 RESULT_HI, qrpglesrc/nw200r.rpgle:203 RESULT_HI, qrpglesrc/nw200r.rpgle:223 RESULT_HI; test qrpglesrc/nw200r.rpgle:144 OPERAND, qrpglesrc/nw200r.rpgle:185 OPERAND, qrpglesrc/nw200r.rpgle:204 OPERAND, qrpglesrc/nw200r.rpgle:224 OPERAND
+         RPG INDICATOR 93 of NW200R: role FILE_STATUS; set qrpglesrc/nw200r.rpgle:235 RESULT_HI, qrpglesrc/nw200r.rpgle:311 RESULT_HI; test qrpglesrc/nw200r.rpgle:312 OPERAND
+         RPG INDICATOR LR of NW200R: role LAST_RECORD; set qrpglesrc/nw200r.rpgle:85 SETON on
+    - name: Nw300RScreen
+    - name: Nw300RService
+      description: |-
+        RPG INDICATOR 03 of NW300R: role KEY; test qrpglesrc/nw300r.rpgle:28 COND, qrpglesrc/nw300r.rpgle:104 COND, qrpglesrc/nw300r.rpgle:130 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw300d.dspf:7)
+         RPG INDICATOR 06 of NW300R: role KEY; test qrpglesrc/nw300r.rpgle:30 COND, qrpglesrc/nw300r.rpgle:31 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw300d.dspf:20)
+         RPG INDICATOR 12 of NW300R: role KEY; test qrpglesrc/nw300r.rpgle:29 COND, qrpglesrc/nw300r.rpgle:103 COND, qrpglesrc/nw300r.rpgle:129 COND, qrpglesrc/nw300r.rpgle:151 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw300d.dspf:8)
+         RPG INDICATOR 31 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD SFLDSP SFLCTL if 31
+         RPG INDICATOR 32 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD SFLDSPCTL SFLCTL if 32
+         RPG INDICATOR 33 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD SFLCLR SFLCTL if 33
+         RPG INDICATOR 34 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD SFLEND SFLCTL if 34
+         RPG INDICATOR 40 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD DSPATR(PR) DTLREC if 40
+         RPG INDICATOR 41 of NW300R: role DISPLAY_CONDITION; dspf KEYWORD DSPATR(PR) DTLREC if 41
+         RPG INDICATOR 50 of NW300R: role OTHER
+         RPG INDICATOR 51 of NW300R: role ERROR; dspf KEYWORD ERRMSG(Company name required 51) DTLREC if 51
+         RPG INDICATOR 53 of NW300R: role ERROR; dspf KEYWORD ERRMSG(Country is required 53) DTLREC if 53
+         RPG INDICATOR 54 of NW300R: role ERROR; dspf KEYWORD ERRMSG(Phone has bad chars 54) DTLREC if 54
+         RPG INDICATOR 57 of NW300R: role ERROR; dspf KEYWORD ERRMSG(Fax has bad chars 57) DTLREC if 57
+         RPG INDICATOR 90 of NW300R: role FILE_STATUS
+         RPG INDICATOR 91 of NW300R: role FILE_STATUS
+         RPG INDICATOR 92 of NW300R: role FILE_STATUS
+         RPG INDICATOR LR of NW300R: role LAST_RECORD
+    - name: Nw400RScreen
+      description: 'DATA AREA NWNXTPRD at qrpglesrc/nw400r.rpgle:23 (IN qrpglesrc/nw400r.rpgle:141, ADD 1 at :154, OUT at :155) = db2access IncrementDataArea(DataArea{Library: NWLEGDTA, Name: NWNXTPRD, Digits: 5, Scale: 0}); the value read by IN is the returned value minus 1, and the field NXTPRD holds the returned value after the ADD'
+    - name: Nw400RService
+      description: |-
+        RPG INDICATOR 03 of NW400R: role KEY (CF03 Exit)
+         RPG INDICATOR 06 of NW400R: role KEY (CF06 Add)
+         RPG INDICATOR 12 of NW400R: role KEY (CF12 Cancel)
+         RPG INDICATOR 25 of NW400R: role KEY (ROLLUP)
+         RPG INDICATOR 31 to 34 of NW400R: role DISPLAY_CONDITION (SFLDSP, SFLDSPCTL, SFLCLR, SFLEND)
+         RPG INDICATOR 40, 41 of NW400R: role DISPLAY_CONDITION (DSPATR(PR) of DTLREC)
+         RPG INDICATOR 50 of NW400R: role OTHER (edit error found)
+         RPG INDICATOR 51 to 55 of NW400R: role DISPLAY_CONDITION (DSPATR(RI PC) of DTLREC)
+         RPG INDICATOR 90 to 94 of NW400R: role FILE_STATUS
+         RPG INDICATOR LR of NW400R: role LAST_RECORD
+    - name: Nw490RScreen
+    - name: Nw490RService
+      description: |-
+        RPG INDICATOR 12 of NW490R: role KEY; test qrpglesrc/nw490r.rpgle:19 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw490d.dspf:5)
+         RPG INDICATOR 31 of NW490R: role DISPLAY_CONDITION; set qrpglesrc/nw490r.rpgle:39 SETOF off, qrpglesrc/nw490r.rpgle:57 SETON on; dspf KEYWORD SFLDSP W1CTL if 31 (qddssrc/nw490d.dspf:17)
+         RPG INDICATOR 32 of NW490R: role DISPLAY_CONDITION; set qrpglesrc/nw490r.rpgle:55 SETON on; dspf KEYWORD SFLDSPCTL W1CTL if 32 (qddssrc/nw490d.dspf:18)
+         RPG INDICATOR 33 of NW490R: role DISPLAY_CONDITION; set qrpglesrc/nw490r.rpgle:37 SETON on, qrpglesrc/nw490r.rpgle:39 SETOF off; dspf KEYWORD SFLCLR W1CTL if 33 (qddssrc/nw490d.dspf:19)
+         RPG INDICATOR 34 of NW490R: role DISPLAY_CONDITION; set qrpglesrc/nw490r.rpgle:55 SETON on; dspf KEYWORD SFLEND W1CTL if 34 (qddssrc/nw490d.dspf:20)
+         RPG INDICATOR 90 of NW490R: role FILE_STATUS; set qrpglesrc/nw490r.rpgle:45 RESULT_EQ, qrpglesrc/nw490r.rpgle:53 RESULT_EQ; test qrpglesrc/nw490r.rpgle:46 OPERAND
+         RPG INDICATOR 91 of NW490R: role FILE_STATUS; set qrpglesrc/nw490r.rpgle:24 RESULT_EQ, qrpglesrc/nw490r.rpgle:30 RESULT_EQ; test qrpglesrc/nw490r.rpgle:25 OPERAND
+         RPG INDICATOR LR of NW490R: role LAST_RECORD; set qrpglesrc/nw490r.rpgle:34 SETON on
+    - name: Nw500RScreen
+    - name: Nw500RService
+      description: |-
+        RPG INDICATOR 03 of NW500R: role KEY; CF03 Exit
+         RPG INDICATOR 06 of NW500R: role KEY; CF06 Add
+         RPG INDICATOR 12 of NW500R: role KEY; CF12 Cancel
+         RPG INDICATOR 31 of NW500R: role DISPLAY_CONDITION; SFLDSP
+         RPG INDICATOR 32 of NW500R: role DISPLAY_CONDITION; SFLDSPCTL
+         RPG INDICATOR 33 of NW500R: role DISPLAY_CONDITION; SFLCLR
+         RPG INDICATOR 34 of NW500R: role DISPLAY_CONDITION; SFLEND
+         RPG INDICATOR 40 of NW500R: role DISPLAY_CONDITION; DSPATR(PR) of D1CODE
+         RPG INDICATOR 50 of NW500R: role OTHER; edit error found
+         RPG INDICATOR 51 of NW500R: role ERROR; Description required
+         RPG INDICATOR 55 of NW500R: role ERROR; Code already exists
+         RPG INDICATOR 56 of NW500R: role ERROR; Code is required
+         RPG INDICATOR 58 of NW500R: role ERROR; Region code not found
+         RPG INDICATOR 61 of NW500R: role DISPLAY_CONDITION; ND of D1L1 and ND PR of D1ALT1
+         RPG INDICATOR 62 of NW500R: role DISPLAY_CONDITION; ND of D1L2 and ND PR of D1ALT2
+         RPG INDICATOR LR of NW500R: role LAST_RECORD
+    - name: Nw510RScreen
+    - name: Nw510RService
+      description: |-
+        RPG INDICATOR 03 of NW510R: role KEY; test qrpglesrc/nw510r.rpgle:46 COND, qrpglesrc/nw510r.rpgle:105 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw510d.dspf:6)
+         RPG INDICATOR 06 of NW510R: role KEY; test qrpglesrc/nw510r.rpgle:48 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw510d.dspf:16)
+         RPG INDICATOR 12 of NW510R: role KEY; test qrpglesrc/nw510r.rpgle:47 COND, qrpglesrc/nw510r.rpgle:104 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw510d.dspf:7)
+         RPG INDICATOR 31 of NW510R: role DISPLAY_CONDITION; set qrpglesrc/nw510r.rpgle:58 SETOF off, qrpglesrc/nw510r.rpgle:80 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw510d.dspf:18)
+         RPG INDICATOR 32 of NW510R: role DISPLAY_CONDITION; set qrpglesrc/nw510r.rpgle:58 SETOF off, qrpglesrc/nw510r.rpgle:78 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw510d.dspf:19)
+         RPG INDICATOR 33 of NW510R: role DISPLAY_CONDITION; set qrpglesrc/nw510r.rpgle:56 SETON on, qrpglesrc/nw510r.rpgle:58 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw510d.dspf:20)
+         RPG INDICATOR 34 of NW510R: role DISPLAY_CONDITION; set qrpglesrc/nw510r.rpgle:78 SETON on; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw510d.dspf:21)
+         RPG INDICATOR 51 of NW510R: role ERROR; set qrpglesrc/nw510r.rpgle:106 SETOF off, qrpglesrc/nw510r.rpgle:112 SETON on; dspf KEYWORD ERRMSG(_Code not found_ 51) ADDREC if 51 (qddssrc/nw510d.dspf:57)
+         RPG INDICATOR 52 of NW510R: role ERROR; set qrpglesrc/nw510r.rpgle:106 SETOF off, qrpglesrc/nw510r.rpgle:117 SETON on; dspf KEYWORD ERRMSG(_Already assigned_ 52) ADDREC if 52 (qddssrc/nw510d.dspf:58)
+         RPG INDICATOR 90 of NW510R: role FILE_STATUS; set qrpglesrc/nw510r.rpgle:62 RESULT_EQ, qrpglesrc/nw510r.rpgle:76 RESULT_EQ; test qrpglesrc/nw510r.rpgle:63 OPERAND
+         RPG INDICATOR 91 of NW510R: role FILE_STATUS; set qrpglesrc/nw510r.rpgle:87 RESULT_EQ, qrpglesrc/nw510r.rpgle:96 RESULT_EQ; test qrpglesrc/nw510r.rpgle:88 OPERAND
+         RPG INDICATOR 92 of NW510R: role FILE_STATUS; set qrpglesrc/nw510r.rpgle:34 RESULT_HI, qrpglesrc/nw510r.rpgle:92 RESULT_HI, qrpglesrc/nw510r.rpgle:115 RESULT_HI; test qrpglesrc/nw510r.rpgle:35 OPERAND, qrpglesrc/nw510r.rpgle:93 COND not, qrpglesrc/nw510r.rpgle:94 COND not, qrpglesrc/nw510r.rpgle:116 OPERAND
+         RPG INDICATOR 93 of NW510R: role FILE_STATUS; set qrpglesrc/nw510r.rpgle:69 RESULT_HI, qrpglesrc/nw510r.rpgle:110 RESULT_HI; test qrpglesrc/nw510r.rpgle:70 OPERAND, qrpglesrc/nw510r.rpgle:111 OPERAND
+         RPG INDICATOR LR of NW510R: role LAST_RECORD; set qrpglesrc/nw510r.rpgle:53 SETON on
+    - name: Nw520RScreen
+    - name: Nw520RService
+      description: |-
+        RPG INDICATOR 03 of NW520R: role KEY; test qrpglesrc/nw520r.rpgle:46 COND, qrpglesrc/nw520r.rpgle:105 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw520d.dspf:6)
+         RPG INDICATOR 06 of NW520R: role KEY; test qrpglesrc/nw520r.rpgle:48 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw520d.dspf:16)
+         RPG INDICATOR 12 of NW520R: role KEY; test qrpglesrc/nw520r.rpgle:47 COND, qrpglesrc/nw520r.rpgle:104 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw520d.dspf:7)
+         RPG INDICATOR 31 of NW520R: role DISPLAY_CONDITION; set qrpglesrc/nw520r.rpgle:58 SETOF off, qrpglesrc/nw520r.rpgle:80 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw520d.dspf:18)
+         RPG INDICATOR 32 of NW520R: role DISPLAY_CONDITION; set qrpglesrc/nw520r.rpgle:58 SETOF off, qrpglesrc/nw520r.rpgle:78 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw520d.dspf:19)
+         RPG INDICATOR 33 of NW520R: role DISPLAY_CONDITION; set qrpglesrc/nw520r.rpgle:56 SETON on, qrpglesrc/nw520r.rpgle:58 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw520d.dspf:20)
+         RPG INDICATOR 34 of NW520R: role DISPLAY_CONDITION; set qrpglesrc/nw520r.rpgle:78 SETON on; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw520d.dspf:21)
+         RPG INDICATOR 51 of NW520R: role ERROR; set qrpglesrc/nw520r.rpgle:106 SETOF off, qrpglesrc/nw520r.rpgle:112 SETON on; dspf KEYWORD ERRMSG(_Code not found_ 51) ADDREC if 51 (qddssrc/nw520d.dspf:56)
+         RPG INDICATOR 52 of NW520R: role ERROR; set qrpglesrc/nw520r.rpgle:106 SETOF off, qrpglesrc/nw520r.rpgle:117 SETON on; dspf KEYWORD ERRMSG(_Already assigned_ 52) ADDREC if 52 (qddssrc/nw520d.dspf:57)
+         RPG INDICATOR 90 of NW520R: role FILE_STATUS; set qrpglesrc/nw520r.rpgle:62 RESULT_EQ, qrpglesrc/nw520r.rpgle:76 RESULT_EQ; test qrpglesrc/nw520r.rpgle:63 OPERAND
+         RPG INDICATOR 91 of NW520R: role FILE_STATUS; set qrpglesrc/nw520r.rpgle:87 RESULT_EQ, qrpglesrc/nw520r.rpgle:96 RESULT_EQ; test qrpglesrc/nw520r.rpgle:88 OPERAND
+         RPG INDICATOR 92 of NW520R: role FILE_STATUS; set qrpglesrc/nw520r.rpgle:34 RESULT_HI, qrpglesrc/nw520r.rpgle:92 RESULT_HI, qrpglesrc/nw520r.rpgle:115 RESULT_HI; test qrpglesrc/nw520r.rpgle:35 OPERAND, qrpglesrc/nw520r.rpgle:93 COND not, qrpglesrc/nw520r.rpgle:94 COND not, qrpglesrc/nw520r.rpgle:116 OPERAND
+         RPG INDICATOR 93 of NW520R: role FILE_STATUS; set qrpglesrc/nw520r.rpgle:69 RESULT_HI, qrpglesrc/nw520r.rpgle:110 RESULT_HI; test qrpglesrc/nw520r.rpgle:70 OPERAND, qrpglesrc/nw520r.rpgle:111 OPERAND
+         RPG INDICATOR LR of NW520R: role LAST_RECORD; set qrpglesrc/nw520r.rpgle:53 SETON on
+    - name: Nw600RScreen
+      description: |-
+        CALL NW620C at qrpglesrc/nw600r.rpgle:367 = print by batch program NW620R (qclsrc/nw620c.clp:13) printer_file=QSYSPRT splfname=NWINVOICE
+         DATA AREA NWNXTORD at qrpglesrc/nw600r.rpgle:113 (IN :309, ADD 1 at :311, OUT at :312) = db2access IncrementDataArea(DataArea{Library: NWLEGDTA, Name: NWNXTORD, Digits: 7, Scale: 0})
+    - name: Nw600RService
+      description: |-
+        RPG INDICATOR 03 of NW600R: role KEY; test qrpglesrc/nw600r.rpgle:124 COND, qrpglesrc/nw600r.rpgle:141 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw600d.dspf:7)
+         RPG INDICATOR 04 of NW600R: role KEY; test qrpglesrc/nw600r.rpgle:126 OPERAND, qrpglesrc/nw600r.rpgle:143 OPERAND
+         RPG INDICATOR 10 of NW600R: role KEY; test qrpglesrc/nw600r.rpgle:150 COND not
+         RPG INDICATOR 12 of NW600R: role KEY; test qrpglesrc/nw600r.rpgle:125 COND, qrpglesrc/nw600r.rpgle:142 COND
+         RPG INDICATOR 50 of NW600R: role OTHER; edit error found
+         RPG INDICATOR 51 to 55 of NW600R: role DISPLAY_CONDITION; DSPATR(RI PC) of H1CUST, H1EMP, H1ODAT, H1RDAT, H1SHPV
+         RPG INDICATOR 59 of NW600R: role OTHER; date check failed (DATCHK)
+         RPG INDICATOR 61 to 70 of NW600R: role DISPLAY_CONDITION; DSPATR(RI PC) of LPRD01 to LPRD10
+         RPG INDICATOR 81 of NW600R: role OTHER; LOOKUP found an empty product line
+         RPG INDICATOR 92 of NW600R: role FILE_STATUS; CHAIN not found of CUSMST, EMPMST, CODTBL
+         RPG INDICATOR 93 of NW600R: role FILE_STATUS; CHAIN not found of PRDMST
+         RPG INDICATOR LR of NW600R: role LAST_RECORD
+    - name: Nw610RScreen
+      description: 'CALL NW620C at qrpglesrc/nw610r.rpgle:215 = print by batch program NW620R (qclsrc/nw620c.clp:13) printer_file=QSYSPRT splfname=NWINVOICE: port the print in this service (the batch program is migrated too; its code is not in this workspace) and fill spooled'
+    - name: Nw610RService
+      description: |-
+        RPG INDICATOR 03 of NW610R: role KEY; test qrpglesrc/nw610r.rpgle:46 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw610d.dspf:6)
+         RPG INDICATOR 05 of NW610R: role KEY; test qrpglesrc/nw610r.rpgle:48 COND, qrpglesrc/nw610r.rpgle:49 COND; dspf COMMAND_KEY CF05 SFLCTL if 05 (qddssrc/nw610d.dspf:23)
+         RPG INDICATOR 12 of NW610R: role KEY; test qrpglesrc/nw610r.rpgle:47 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw610d.dspf:7)
+         RPG INDICATOR 31 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:64 SETOF off, qrpglesrc/nw610r.rpgle:87 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw610d.dspf:25)
+         RPG INDICATOR 32 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:64 SETOF off, qrpglesrc/nw610r.rpgle:85 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw610d.dspf:26)
+         RPG INDICATOR 33 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:62 SETON on, qrpglesrc/nw610r.rpgle:64 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw610d.dspf:27)
+         RPG INDICATOR 34 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:85 SETON on; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw610d.dspf:28)
+         RPG INDICATOR 35 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:179 SETOF off, qrpglesrc/nw610r.rpgle:207 SETON on; dspf KEYWORD SFLDSP LINCTL if 35 (qddssrc/nw610d.dspf:83)
+         RPG INDICATOR 36 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:179 SETOF off, qrpglesrc/nw610r.rpgle:205 SETON on; dspf KEYWORD SFLDSPCTL LINCTL if 36 (qddssrc/nw610d.dspf:84)
+         RPG INDICATOR 37 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:177 SETON on, qrpglesrc/nw610r.rpgle:179 SETOF off; dspf KEYWORD SFLCLR LINCTL if 37 (qddssrc/nw610d.dspf:85)
+         RPG INDICATOR 38 of NW610R: role DISPLAY_CONDITION; set qrpglesrc/nw610r.rpgle:205 SETON on; dspf KEYWORD SFLEND LINCTL if 38 (qddssrc/nw610d.dspf:86)
+         RPG INDICATOR 90 of NW610R: role FILE_STATUS; set qrpglesrc/nw610r.rpgle:69 RESULT_EQ, qrpglesrc/nw610r.rpgle:73 RESULT_EQ, qrpglesrc/nw610r.rpgle:77 RESULT_EQ, qrpglesrc/nw610r.rpgle:81 RESULT_EQ, qrpglesrc/nw610r.rpgle:183 RESULT_EQ, qrpglesrc/nw610r.rpgle:203 RESULT_EQ; test qrpglesrc/nw610r.rpgle:70 OPERAND, qrpglesrc/nw610r.rpgle:78 OPERAND, qrpglesrc/nw610r.rpgle:184 OPERAND
+         RPG INDICATOR 91 of NW610R: role FILE_STATUS; set qrpglesrc/nw610r.rpgle:114 RESULT_EQ, qrpglesrc/nw610r.rpgle:123 RESULT_EQ; test qrpglesrc/nw610r.rpgle:115 OPERAND
+         RPG INDICATOR 92 of NW610R: role FILE_STATUS; set qrpglesrc/nw610r.rpgle:130 RESULT_HI, qrpglesrc/nw610r.rpgle:150 RESULT_HI; test qrpglesrc/nw610r.rpgle:131 OPERAND, qrpglesrc/nw610r.rpgle:151 OPERAND
+         RPG INDICATOR 93 of NW610R: role FILE_STATUS; set qrpglesrc/nw610r.rpgle:99 RESULT_HI, qrpglesrc/nw610r.rpgle:188 RESULT_HI; test qrpglesrc/nw610r.rpgle:100 OPERAND, qrpglesrc/nw610r.rpgle:189 OPERAND
+         RPG INDICATOR LR of NW610R: role LAST_RECORD; set qrpglesrc/nw610r.rpgle:57 SETON on
+    - name: Nw620RService
+      description: |-
+        RPG INDICATOR 90 of NW620R: role FILE_STATUS; set qrpglesrc/nw620r.rpgle:27 RESULT_HI; test qrpglesrc/nw620r.rpgle:28 OPERAND
+         RPG INDICATOR 91 of NW620R: role FILE_STATUS; set qrpglesrc/nw620r.rpgle:32 RESULT_HI; test qrpglesrc/nw620r.rpgle:33 COND
+         RPG INDICATOR 92 of NW620R: role FILE_STATUS; set qrpglesrc/nw620r.rpgle:48 RESULT_EQ, qrpglesrc/nw620r.rpgle:62 RESULT_EQ; test qrpglesrc/nw620r.rpgle:49 OPERAND
+         RPG INDICATOR 93 of NW620R: role FILE_STATUS; set qrpglesrc/nw620r.rpgle:54 RESULT_HI; test qrpglesrc/nw620r.rpgle:55 COND
+         RPG INDICATOR LR of NW620R: role LAST_RECORD; set qrpglesrc/nw620r.rpgle:29 SETON on, qrpglesrc/nw620r.rpgle:66 SETON on
+         RPG INDICATOR OF of NW620R: role OVERFLOW; set qrpglesrc/nw620r.rpgle:52 SETOF off; test qrpglesrc/nw620r.rpgle:50 OPERAND
+         DATA AREA NWCOMP at qrpglesrc/nw620r.rpgle:24 (IN qrpglesrc/nw620r.rpgle:25) = db2access ReadCharDataArea(CharDataArea{Library: NWLEGDTA, Name: NWCOMP, Length: 40}); the value read is the program's field COMPNM, *CHAR of 40 characters, created at setup/nwlbuild.clle:318, blank padded to its length
+    - name: Nw700RService
+      description: |-
+        RPG CYCLE of NW700R: primary file CUSMSTL2 (qrpgsrc/nw700r.rpg:11); the program reads no record itself: the cycle is an explicit loop (read next primary record, compare control fields of each level with the previous record, a break at a higher level sets the lower ones, total-time output before detail-time, LR at end of file)
+         control level L1 on field CMCNTY (qrpgsrc/nw700r.rpg:14) rpg=CMCNTY type=A len=15
+         overflow indicator OF of QSYSPRT (qrpgsrc/nw700r.rpg:12)
+         RPG INDICATOR 01 of NW700R: role OTHER; set qrpgsrc/nw700r.rpg:13 ISPEC_RECORD; test qrpgsrc/nw700r.rpg:15 COND, qrpgsrc/nw700r.rpg:16 COND, qrpgsrc/nw700r.rpg:31 OSPEC
+         RPG INDICATOR 1P of NW700R: role OTHER; test qrpgsrc/nw700r.rpg:17 OSPEC, qrpgsrc/nw700r.rpg:24 OSPEC
+         RPG INDICATOR L1 of NW700R: role LEVEL_BREAK; set qrpgsrc/nw700r.rpg:14 ISPEC_LEVEL; test qrpgsrc/nw700r.rpg:37 OSPEC
+         RPG INDICATOR LR of NW700R: role LAST_RECORD; test qrpgsrc/nw700r.rpg:40 OSPEC
+         RPG INDICATOR OF of NW700R: role OVERFLOW; test qrpgsrc/nw700r.rpg:18 OSPEC, qrpgsrc/nw700r.rpg:25 OSPEC

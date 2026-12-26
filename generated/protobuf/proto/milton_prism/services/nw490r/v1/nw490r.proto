@@ -1,0 +1,177 @@
+syntax = "proto3";
+
+package milton_prism.services.nw490r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/pkg/pb/gen/milton_prism/services/nw490r/v1;nw490rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw490rRequest {
+  sint32 pkey = 1;  // rpg=PKEY type=P len=5 dec=0 src=qrpglesrc/nw490r.rpgle:13
+}
+
+message Nw490rResponse {
+  string status = 1;  // execution status
+  sint32 pkey = 2;  // rpg=PKEY type=P len=5 dec=0 src=qrpglesrc/nw490r.rpgle:13 echoed back (a called program may change its *ENTRY parameters in place)
+}
+
+// RPG INDICATOR 12 of NW490R: role KEY; test qrpglesrc/nw490r.rpgle:19 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw490d.dspf:5)
+// RPG INDICATOR 31 of NW490R: role DISPLAY_CONDITION; set qrpglesrc/nw490r.rpgle:39 SETOF off, qrpglesrc/nw490r.rpgle:57 SETON on; dspf KEYWORD SFLDSP W1CTL if 31 (qddssrc/nw490d.dspf:17)
+// RPG INDICATOR 32 of NW490R: role DISPLAY_CONDITION; set qrpglesrc/nw490r.rpgle:55 SETON on; dspf KEYWORD SFLDSPCTL W1CTL if 32 (qddssrc/nw490d.dspf:18)
+// RPG INDICATOR 33 of NW490R: role DISPLAY_CONDITION; set qrpglesrc/nw490r.rpgle:37 SETON on, qrpglesrc/nw490r.rpgle:39 SETOF off; dspf KEYWORD SFLCLR W1CTL if 33 (qddssrc/nw490d.dspf:19)
+// RPG INDICATOR 34 of NW490R: role DISPLAY_CONDITION; set qrpglesrc/nw490r.rpgle:55 SETON on; dspf KEYWORD SFLEND W1CTL if 34 (qddssrc/nw490d.dspf:20)
+// RPG INDICATOR 90 of NW490R: role FILE_STATUS; set qrpglesrc/nw490r.rpgle:45 RESULT_EQ, qrpglesrc/nw490r.rpgle:53 RESULT_EQ; test qrpglesrc/nw490r.rpgle:46 OPERAND
+// RPG INDICATOR 91 of NW490R: role FILE_STATUS; set qrpglesrc/nw490r.rpgle:24 RESULT_EQ, qrpglesrc/nw490r.rpgle:30 RESULT_EQ; test qrpglesrc/nw490r.rpgle:25 OPERAND
+// RPG INDICATOR LR of NW490R: role LAST_RECORD; set qrpglesrc/nw490r.rpgle:34 SETON on
+service Nw490rService {
+  rpc Nw490r(Nw490rRequest) returns (Nw490rResponse) {
+    option (google.api.http) = {post: "/v1/nw490rs:nw490r" body: "*"};
+  }  // using:NW490R
+}
+
+// ---- Screen descriptor (derived by the platform from the DDS; DescribeScreen serves it unchanged) ----
+
+message ScreenDescriptor {
+  string program = 1;
+  string display_file = 2;
+  string dsp_size = 3;
+  repeated ScreenCommandKey command_keys = 4;
+  repeated ScreenFormat formats = 5;
+}
+
+message ScreenFormat {
+  string name = 1;
+  string role = 2;  // SFL, SFLCTL or RECORD
+  string subfile = 3;  // the SFL format an SFLCTL controls
+  uint32 sfl_page = 4;
+  uint32 sfl_size = 5;
+  ScreenWindow window = 6;
+  repeated ScreenCommandKey command_keys = 7;
+  repeated ScreenField fields = 8;
+  repeated ScreenConstant constants = 9;
+}
+
+message ScreenWindow {
+  uint32 start_row = 1;
+  uint32 start_col = 2;
+  uint32 rows = 3;
+  uint32 cols = 4;
+}
+
+message ScreenCommandKey {
+  string key = 1;
+  string indicator = 2;
+  string text = 3;
+  string indicators = 4;
+}
+
+message ScreenField {
+  string name = 1;
+  string usage = 2;  // I, O, B, H, M or P
+  string type = 3;
+  uint32 length = 4;
+  uint32 decimals = 5;
+  uint32 row = 6;
+  uint32 col = 7;
+  bool row_relative = 8;
+  bool col_relative = 9;
+  string indicators = 10;
+  string edit = 11;  // EDTCDE(x) or EDTWRD('...') as written; empty when the field is not edited
+  string dspatr = 12;  // DSPATR operands of the field, any indicator, e.g. ND PR; ND: a non-display field, its value never in logs or reports
+  repeated string checks = 13;  // CHECK codes as written; without LC the display station upper-cases what is typed
+  repeated string values = 14;  // VALUES: the only values the display station accepts; another never reaches the program
+  repeated ScreenAttribute attributes = 15;  // DSPATR keywords, each with the indicators that turn it on
+  repeated ScreenErrorMessage error_messages = 16;  // ERRMSG keywords: the message line text an indicator shows
+}
+
+message ScreenAttribute {
+  string value = 1;  // the DSPATR operand: HI, RI, PR, ND, UL, PC (cursor), several separated by blanks
+  string indicators = 2;  // the option indicators that condition it, as written; empty when always on
+}
+
+message ScreenErrorMessage {
+  string text = 1;
+  string indicator = 2;  // the response indicator the display station turns off on the next input; empty when none
+  string indicators = 3;  // the option indicators that show it, as written
+}
+
+message ScreenConstant {
+  string text = 1;
+  uint32 row = 2;
+  uint32 col = 3;
+  bool row_relative = 4;
+  bool col_relative = 5;
+  string indicators = 6;
+}
+
+// ---- Screen API of Nw490rScreen (ADR-0072 amendment 2) ----
+
+enum Nw490rKey {
+  NW490R_KEY_ENTER = 0;  // Enter
+  NW490R_KEY_CF12 = 1;  // Cancel
+}
+
+message Nw490rDescribeScreenRequest {
+  // no parameters: the descriptor is fixed by the DDS
+}
+
+message Nw490rW1ctlRequest {
+  Nw490rKey key = 1;  // the key that submitted the screen
+  string w1pos = 2;  // dds=W1POS dir=B len=20 row=2 col=16 type=A
+  sint32 pkey = 3;  // rpg=PKEY type=P len=5 dec=0 src=qrpglesrc/nw490r.rpgle:13 USING input PKEY: the parameter the program was called with, sent on every screen call
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw490rW1ctlResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string w1pos = 4;  // dds=W1POS dir=B len=20 row=2 col=16 type=A
+  string page_token = 5;  // opaque token of the first page of W1SFL as this screen loaded it (positioning included); send it to the subfile rpc
+  bool ind_31 = 6;  // indicator 31 conditions SFLDSP
+  bool ind_32 = 7;  // indicator 32 conditions SFLDSPCTL
+  bool ind_33 = 8;  // indicator 33 conditions SFLCLR
+  bool ind_34 = 9;  // indicator 34 conditions SFLEND
+  sint32 return_pkey = 10;  // USING PKEY as the program returns it to its caller; set when next is return; typed as the input: rpg=PKEY type=P len=5 dec=0 src=qrpglesrc/nw490r.rpgle:13
+  string screen_state = 11;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw490rShown shown = 12;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw490rW1sflRow {
+  string w1opt = 1;  // dds=W1OPT dir=B len=1 row=5 col=2 type=A
+  int64 w1key = 2;  // dds=W1KEY dir=O len=5 row=5 col=5 type=Y
+  string w1name = 3;  // dds=W1NAME dir=O len=36 row=5 col=12 type=A
+}
+
+message Nw490rW1sflRequest {
+  repeated Nw490rW1sflRow rows = 1;  // subfile rows the user changed (input-capable and hidden fields)
+  string page_token = 2;  // opaque: the page to show (from the control response or next_page_token), or the page the changed rows belong to
+  sint32 pkey = 3;  // rpg=PKEY type=P len=5 dec=0 src=qrpglesrc/nw490r.rpgle:13 USING input PKEY: the parameter the program was called with, sent on every screen call
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+  Nw490rKey key = 5;  // the key pressed with the rows: unset is Enter; a CF key sends the rows as Enter does (VALUES applies, the next READC gets them), a CA key sends none
+}
+
+message Nw490rW1sflResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  repeated Nw490rW1sflRow rows = 3;  // one page of subfile rows
+  uint32 page_size = 4;  // SFLPAG 10 rows per page (W1CTL)
+  string next_page_token = 5;  // empty on the last page
+  bool end_of_list = 6;  // no more rows (SFLEND)
+  string next = 7;  // the format shown next: after a page request, the control format W1CTL (its page is shown inside it); return when the program ends
+  sint32 return_pkey = 8;  // USING PKEY as the program returns it to its caller; set when next is return; typed as the input: rpg=PKEY type=P len=5 dec=0 src=qrpglesrc/nw490r.rpgle:13
+  string screen_state = 9;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw490rShown shown = 10;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+}
+
+message Nw490rShown {
+  Nw490rW1ctlResponse w1ctl = 1;
+}
+
+service Nw490rScreen {
+  rpc DescribeScreen(Nw490rDescribeScreenRequest) returns (ScreenDescriptor) { option (google.api.http) = {get: "/screens/nw490r"}; }  // screen=NW490D program=NW490R
+  rpc W1ctl(Nw490rW1ctlRequest) returns (Nw490rW1ctlResponse) { option (google.api.http) = {post: "/screens/nw490r/w1ctl" body: "*"}; }  // screen=NW490D/W1CTL program=NW490R
+  rpc W1sfl(Nw490rW1sflRequest) returns (Nw490rW1sflResponse) { option (google.api.http) = {post: "/screens/nw490r/w1sfl" body: "*"}; }  // screen=NW490D/W1SFL program=NW490R
+}

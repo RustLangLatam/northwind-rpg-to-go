@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code or evidence, please cite it as below."
+title: "northwind-rpg-to-go: the 13 RPG programs of the Northwind IBM i application migrated to Go gRPC microservices, certified by Milton Prism"
+type: software
+authors:
+  - family-names: "Garrido Tovar"
+    given-names: "Eleazar"
+license: GPL-3.0-only
+repository-code: "https://github.com/RustLangLatam/northwind-rpg-to-go"
+date-released: 2026-12-26
+version: "1.0.0"
+keywords:
+  - IBM i
+  - AS/400
+  - RPG
+  - RPGLE
+  - Db2 for i
+  - Go
+  - code migration
+  - microservices
+  - attestation
+abstract: >-
+  The 13 RPG programs of the public Northwind IBM i RPG application
+  (11 interactive, 2 batch) migrated by Milton Prism to 13 Go gRPC
+  microservices and an HTTP/JSON api-gateway over the existing Db2 for i
+  schema. The deliverable is byte-identical to the archive Milton Prism
+  froze on 2026-12-25 and certified: 675 tests passed and 0 failed, 315 of
+  333 methods with no declared gap, 18 declared gaps and 92 declared
+  deviations. Functional equivalence with the original programs was not
+  checked.
+references:
+  - type: software
+    title: "Northwind IBM i RPG legacy application"
+    authors:
+      - name: "ZodandSons"
+    repository-code: "https://github.com/ZodandSons/northwind-ibmi-rpg-legacy-application"
+    commit: "00c0fb86c4fdcb44dc30fe2bf9895d193c233e67"
+    license: GPL-3.0-only

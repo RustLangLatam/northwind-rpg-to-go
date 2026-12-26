@@ -1,0 +1,322 @@
+syntax = "proto3";
+
+package milton_prism.services.nw100r.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "milton_prism/services/nw100r/v1;nw100rv1";
+
+// ---- Messages (RPG *ENTRY parameters typed from their declarations) ----
+
+message Nw100rRequest {
+  // no caller-visible parameters (the program has no LINKAGE/COMMAREA interface)
+}
+
+message Nw100rResponse {
+  string status = 1;  // execution status
+}
+
+// ---- Service (derived from RPG program interfaces (program name / *ENTRY PLIST)) ----
+
+// RPG INDICATOR 03 of NW100R: role KEY; test qrpglesrc/nw100r.rpgle:43 COND, qrpglesrc/nw100r.rpgle:130 COND, qrpglesrc/nw100r.rpgle:151 COND; dspf COMMAND_KEY CF03 if 03 (qddssrc/nw100d.dspf:8)
+// RPG INDICATOR 06 of NW100R: role KEY; test qrpglesrc/nw100r.rpgle:45 COND, qrpglesrc/nw100r.rpgle:46 COND; dspf COMMAND_KEY CF06 SFLCTL if 06 (qddssrc/nw100d.dspf:20)
+// RPG INDICATOR 12 of NW100R: role KEY; test qrpglesrc/nw100r.rpgle:44 COND, qrpglesrc/nw100r.rpgle:129 COND, qrpglesrc/nw100r.rpgle:150 COND, qrpglesrc/nw100r.rpgle:188 COND; dspf COMMAND_KEY CF12 if 12 (qddssrc/nw100d.dspf:9)
+// RPG INDICATOR 31 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:67 SETOF off, qrpglesrc/nw100r.rpgle:94 SETON on; dspf KEYWORD SFLDSP SFLCTL if 31 (qddssrc/nw100d.dspf:22)
+// RPG INDICATOR 32 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:67 SETOF off, qrpglesrc/nw100r.rpgle:92 SETON on; dspf KEYWORD SFLDSPCTL SFLCTL if 32 (qddssrc/nw100d.dspf:23)
+// RPG INDICATOR 33 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:65 SETON on, qrpglesrc/nw100r.rpgle:67 SETOF off; dspf KEYWORD SFLCLR SFLCTL if 33 (qddssrc/nw100d.dspf:24)
+// RPG INDICATOR 34 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:98 SETON on; dspf KEYWORD SFLEND SFLCTL if 34 (qddssrc/nw100d.dspf:25)
+// RPG INDICATOR 40 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:124 SETON on, qrpglesrc/nw100r.rpgle:146 SETOF off, qrpglesrc/nw100r.rpgle:208 SETON on; dspf KEYWORD DSPATR(PR) DTLREC if 40 (qddssrc/nw100d.dspf:67)
+// RPG INDICATOR 41 of NW100R: role DISPLAY_CONDITION; set qrpglesrc/nw100r.rpgle:125 SETOF off, qrpglesrc/nw100r.rpgle:146 SETOF off, qrpglesrc/nw100r.rpgle:208 SETON on; dspf KEYWORD DSPATR(PR) DTLREC if 41
+// RPG INDICATOR 50 of NW100R: role OTHER; set qrpglesrc/nw100r.rpgle:154 SETON on, qrpglesrc/nw100r.rpgle:160 SETON on, qrpglesrc/nw100r.rpgle:232 SETOF off, qrpglesrc/nw100r.rpgle:235 SETON on, qrpglesrc/nw100r.rpgle:238 SETON on, qrpglesrc/nw100r.rpgle:241 SETON on, qrpglesrc/nw100r.rpgle:243 SETON on; test qrpglesrc/nw100r.rpgle:132 OPERAND, qrpglesrc/nw100r.rpgle:164 OPERAND
+// RPG INDICATOR 51 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:232 SETOF off, qrpglesrc/nw100r.rpgle:235 SETON on; dspf KEYWORD ERRMSG(_Company name required_ 51) DTLREC if 51 (qddssrc/nw100d.dspf:74)
+// RPG INDICATOR 53 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:232 SETOF off, qrpglesrc/nw100r.rpgle:238 SETON on; dspf KEYWORD ERRMSG(_Country is required_ 53) DTLREC if 53 (qddssrc/nw100d.dspf:102)
+// RPG INDICATOR 54 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:233 SETOF off, qrpglesrc/nw100r.rpgle:240 RESULT_EQ; test qrpglesrc/nw100r.rpgle:241 COND; dspf KEYWORD ERRMSG(_Phone has bad chars_ 54) DTLREC if 54 (qddssrc/nw100d.dspf:106)
+// RPG INDICATOR 55 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:152 SETOF off, qrpglesrc/nw100r.rpgle:160 SETON on; dspf KEYWORD ERRMSG(_Customer already exists_ 55) DTLREC if 55 (qddssrc/nw100d.dspf:68)
+// RPG INDICATOR 56 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:152 SETOF off, qrpglesrc/nw100r.rpgle:154 SETON on; dspf KEYWORD ERRMSG(_Customer no. required_ 56) DTLREC if 56 (qddssrc/nw100d.dspf:69)
+// RPG INDICATOR 57 of NW100R: role ERROR; set qrpglesrc/nw100r.rpgle:233 SETOF off, qrpglesrc/nw100r.rpgle:242 RESULT_EQ; test qrpglesrc/nw100r.rpgle:243 COND; dspf KEYWORD ERRMSG(_Fax has bad chars_ 57) DTLREC if 57 (qddssrc/nw100d.dspf:110)
+// RPG INDICATOR 90 of NW100R: role FILE_STATUS; set qrpglesrc/nw100r.rpgle:74 RESULT_EQ, qrpglesrc/nw100r.rpgle:88 RESULT_EQ; test qrpglesrc/nw100r.rpgle:75 OPERAND
+// RPG INDICATOR 91 of NW100R: role FILE_STATUS; set qrpglesrc/nw100r.rpgle:104 RESULT_EQ, qrpglesrc/nw100r.rpgle:112 RESULT_EQ; test qrpglesrc/nw100r.rpgle:105 OPERAND
+// RPG INDICATOR 92 of NW100R: role FILE_STATUS; set qrpglesrc/nw100r.rpgle:119 RESULT_HI, qrpglesrc/nw100r.rpgle:158 RESULT_HI, qrpglesrc/nw100r.rpgle:179 RESULT_HI, qrpglesrc/nw100r.rpgle:203 RESULT_HI; test qrpglesrc/nw100r.rpgle:120 OPERAND, qrpglesrc/nw100r.rpgle:159 OPERAND, qrpglesrc/nw100r.rpgle:180 OPERAND, qrpglesrc/nw100r.rpgle:204 OPERAND
+// RPG INDICATOR LR of NW100R: role LAST_RECORD; set qrpglesrc/nw100r.rpgle:59 SETON on
+service Nw100rService {
+  rpc Nw100r(Nw100rRequest) returns (Nw100rResponse) {
+    option (google.api.http) = {
+      post: "/v1/nw100rs:nw100r"
+      body: "*"
+    };
+  }  // interactive:NW100R
+}
+
+// ---- Screen descriptor (derived by the platform from the DDS; DescribeScreen serves it unchanged) ----
+
+message ScreenDescriptor {
+  string program = 1;
+  string display_file = 2;
+  string dsp_size = 3;
+  repeated ScreenCommandKey command_keys = 4;
+  repeated ScreenFormat formats = 5;
+}
+
+message ScreenFormat {
+  string name = 1;
+  string role = 2;  // SFL, SFLCTL or RECORD
+  string subfile = 3;  // the SFL format an SFLCTL controls
+  uint32 sfl_page = 4;
+  uint32 sfl_size = 5;
+  ScreenWindow window = 6;
+  repeated ScreenCommandKey command_keys = 7;
+  repeated ScreenField fields = 8;
+  repeated ScreenConstant constants = 9;
+}
+
+message ScreenWindow {
+  uint32 start_row = 1;
+  uint32 start_col = 2;
+  uint32 rows = 3;
+  uint32 cols = 4;
+}
+
+message ScreenCommandKey {
+  string key = 1;
+  string indicator = 2;
+  string text = 3;
+  string indicators = 4;
+}
+
+message ScreenField {
+  string name = 1;
+  string usage = 2;  // I, O, B, H, M or P
+  string type = 3;
+  uint32 length = 4;
+  uint32 decimals = 5;
+  uint32 row = 6;
+  uint32 col = 7;
+  bool row_relative = 8;
+  bool col_relative = 9;
+  string indicators = 10;
+  string edit = 11;  // EDTCDE(x) or EDTWRD('...') as written; empty when the field is not edited
+  string dspatr = 12;  // DSPATR operands of the field, any indicator, e.g. ND PR; ND: a non-display field, its value never in logs or reports
+  repeated string checks = 13;  // CHECK codes as written; without LC the display station upper-cases what is typed
+  repeated string values = 14;  // VALUES: the only values the display station accepts; another never reaches the program
+  repeated ScreenAttribute attributes = 15;  // DSPATR keywords, each with the indicators that turn it on
+  repeated ScreenErrorMessage error_messages = 16;  // ERRMSG keywords: the message line text an indicator shows
+}
+
+message ScreenAttribute {
+  string value = 1;  // the DSPATR operand: HI, RI, PR, ND, UL, PC (cursor), several separated by blanks
+  string indicators = 2;  // the option indicators that condition it, as written; empty when always on
+}
+
+message ScreenErrorMessage {
+  string text = 1;
+  string indicator = 2;  // the response indicator the display station turns off on the next input; empty when none
+  string indicators = 3;  // the option indicators that show it, as written
+}
+
+message ScreenConstant {
+  string text = 1;
+  uint32 row = 2;
+  uint32 col = 3;
+  bool row_relative = 4;
+  bool col_relative = 5;
+  string indicators = 6;
+}
+
+// ---- Screen API of Nw100rScreen (ADR-0072 amendment 2) ----
+
+enum Nw100rKey {
+  NW100R_KEY_ENTER = 0;  // Enter
+  NW100R_KEY_CF03 = 1;  // Exit
+  NW100R_KEY_CF12 = 2;  // Cancel
+  NW100R_KEY_CF06 = 3;  // Add
+}
+
+message Nw100rDescribeScreenRequest {
+  // no parameters: the descriptor is fixed by the DDS
+}
+
+message Nw100rFmt01Request {
+  Nw100rKey key = 1;  // the key that submitted the screen
+  string lda = 2;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 3;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw100rFmt01Response {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string msglin = 4;  // dds=MSGLIN dir=O len=78 row=23 col=2 type=A
+  string return_lda = 5;  // *LDA as the program leaves it in the job so far (1024 characters); set on every response, send it back as lda on the next call; after a Resume the called program's value in returned replaces lda
+  string screen_state = 6;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw100rShown shown = 7;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw100rCall call = 8;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw100rSflctlRequest {
+  Nw100rKey key = 1;  // the key that submitted the screen
+  string c1pos = 2;  // dds=C1POS dir=B len=20 row=3 col=23 type=A
+  string lda = 3;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw100rSflctlResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string c1pos = 4;  // dds=C1POS dir=B len=20 row=3 col=23 type=A
+  string page_token = 5;  // opaque token of the first page of SFLREC as this screen loaded it (positioning included); send it to the subfile rpc
+  bool ind_31 = 6;  // indicator 31 conditions SFLDSP
+  bool ind_32 = 7;  // indicator 32 conditions SFLDSPCTL
+  bool ind_33 = 8;  // indicator 33 conditions SFLCLR
+  bool ind_34 = 9;  // indicator 34 conditions SFLEND
+  string return_lda = 10;  // *LDA as the program leaves it in the job so far (1024 characters); set on every response, send it back as lda on the next call; after a Resume the called program's value in returned replaces lda
+  string screen_state = 11;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw100rShown shown = 12;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw100rCall call = 13;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw100rSflrecRow {
+  string s1opt = 1;  // dds=S1OPT dir=B len=1 row=8 col=3 type=A
+  string s1cust = 2;  // dds=S1CUST dir=O len=5 row=8 col=7 type=A
+  string s1name = 3;  // dds=S1NAME dir=O len=30 row=8 col=14 type=A
+  string s1city = 4;  // dds=S1CITY dir=O len=15 row=8 col=46 type=A
+  string s1cnty = 5;  // dds=S1CNTY dir=O len=15 row=8 col=63 type=A
+}
+
+message Nw100rSflrecRequest {
+  repeated Nw100rSflrecRow rows = 1;  // subfile rows the user changed (input-capable and hidden fields)
+  string page_token = 2;  // opaque: the page to show (from the control response or next_page_token), or the page the changed rows belong to
+  string lda = 3;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+  Nw100rKey key = 5;  // the key pressed with the rows: unset is Enter; a CF key sends the rows as Enter does (VALUES applies, the next READC gets them), a CA key sends none
+}
+
+message Nw100rSflrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  repeated Nw100rSflrecRow rows = 3;  // one page of subfile rows
+  uint32 page_size = 4;  // SFLPAG 13 rows per page (SFLCTL)
+  string next_page_token = 5;  // empty on the last page
+  bool end_of_list = 6;  // no more rows (SFLEND)
+  string next = 7;  // the format shown next: after a page request, the control format SFLCTL (its page is shown inside it); return when the program ends
+  string return_lda = 8;  // *LDA as the program leaves it in the job so far (1024 characters); set on every response, send it back as lda on the next call; after a Resume the called program's value in returned replaces lda
+  string screen_state = 9;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw100rShown shown = 10;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw100rCall call = 11;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw100rDtlrecRequest {
+  Nw100rKey key = 1;  // the key that submitted the screen
+  string d1cust = 2;  // dds=D1CUST dir=B len=5 row=5 col=20 type=A
+  string d1name = 3;  // dds=D1NAME dir=B len=40 row=6 col=20 type=A
+  string d1cont = 4;  // dds=D1CONT dir=B len=30 row=7 col=20 type=A
+  string d1titl = 5;  // dds=D1TITL dir=B len=30 row=8 col=20 type=A
+  string d1addr = 6;  // dds=D1ADDR dir=B len=60 row=9 col=20 type=A
+  string d1city = 7;  // dds=D1CITY dir=B len=15 row=10 col=20 type=A
+  string d1regn = 8;  // dds=D1REGN dir=B len=15 row=11 col=20 type=A
+  string d1post = 9;  // dds=D1POST dir=B len=10 row=12 col=20 type=A
+  string d1cnty = 10;  // dds=D1CNTY dir=B len=15 row=13 col=20 type=A
+  string d1phon = 11;  // dds=D1PHON dir=B len=24 row=14 col=20 type=A
+  string d1fax = 12;  // dds=D1FAX dir=B len=24 row=15 col=20 type=A
+  string lda = 13;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 14;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw100rDtlrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string d1mode = 4;  // dds=D1MODE dir=O len=10 row=3 col=2 type=A
+  string d1cust = 5;  // dds=D1CUST dir=B len=5 row=5 col=20 type=A
+  string d1name = 6;  // dds=D1NAME dir=B len=40 row=6 col=20 type=A
+  string d1cont = 7;  // dds=D1CONT dir=B len=30 row=7 col=20 type=A
+  string d1titl = 8;  // dds=D1TITL dir=B len=30 row=8 col=20 type=A
+  string d1addr = 9;  // dds=D1ADDR dir=B len=60 row=9 col=20 type=A
+  string d1city = 10;  // dds=D1CITY dir=B len=15 row=10 col=20 type=A
+  string d1regn = 11;  // dds=D1REGN dir=B len=15 row=11 col=20 type=A
+  string d1post = 12;  // dds=D1POST dir=B len=10 row=12 col=20 type=A
+  string d1cnty = 13;  // dds=D1CNTY dir=B len=15 row=13 col=20 type=A
+  string d1phon = 14;  // dds=D1PHON dir=B len=24 row=14 col=20 type=A
+  string d1fax = 15;  // dds=D1FAX dir=B len=24 row=15 col=20 type=A
+  int64 d1crdt = 16;  // dds=D1CRDT dir=O len=6 row=17 col=20 type=Y
+  int64 d1chdt = 17;  // dds=D1CHDT dir=O len=6 row=17 col=40 type=Y
+  string d1chus = 18;  // dds=D1CHUS dir=O len=10 row=17 col=53 type=A
+  bool ind_40 = 19;  // indicator 40 conditions D1CUST DSPATR(PR)
+  bool ind_41 = 20;  // indicator 41 conditions D1CUST DSPATR(PR), D1NAME DSPATR(PR), D1CONT DSPATR(PR), D1TITL DSPATR(PR) and every other input field
+  bool ind_51 = 21;  // indicator 51 conditions D1NAME ERRMSG(Company name required)
+  bool ind_53 = 22;  // indicator 53 conditions D1CNTY ERRMSG(Country is required)
+  bool ind_54 = 23;  // indicator 54 conditions D1PHON ERRMSG(Phone has bad chars)
+  bool ind_55 = 24;  // indicator 55 conditions D1CUST ERRMSG(Customer already exists)
+  bool ind_56 = 25;  // indicator 56 conditions D1CUST ERRMSG(Customer no. required)
+  bool ind_57 = 26;  // indicator 57 conditions D1FAX ERRMSG(Fax has bad chars)
+  string return_lda = 27;  // *LDA as the program leaves it in the job so far (1024 characters); set on every response, send it back as lda on the next call; after a Resume the called program's value in returned replaces lda
+  string screen_state = 28;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw100rShown shown = 29;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw100rCall call = 30;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw100rDltrecRequest {
+  Nw100rKey key = 1;  // the key that submitted the screen
+  string d2conf = 2;  // dds=D2CONF dir=B len=1 row=10 col=32 type=A
+  string lda = 3;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+  string screen_state = 4;  // opaque: the screen_state of the last screen response, sent back unchanged; empty on the first call
+}
+
+message Nw100rDltrecResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next; return when the program ends
+  string d2cust = 4;  // dds=D2CUST dir=O len=5 row=6 col=26 type=A
+  string d2name = 5;  // dds=D2NAME dir=O len=40 row=7 col=26 type=A
+  string d2conf = 6;  // dds=D2CONF dir=B len=1 row=10 col=32 type=A
+  string return_lda = 7;  // *LDA as the program leaves it in the job so far (1024 characters); set on every response, send it back as lda on the next call; after a Resume the called program's value in returned replaces lda
+  string screen_state = 8;  // opaque state the program keeps between screens (mode, the record an option chose); send it back on the next screen call
+  Nw100rShown shown = 9;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw100rCall call = 10;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw100rResumeRequest {
+  string screen_state = 1;  // opaque: the screen_state of the response whose call opened the other program, sent back unchanged
+  Nw100rCall returned = 2;  // the called program's USING parameters as it handed them back: its return_<param> values under the same field names as in call, in the field of that program (one field set)
+  string lda = 3;  // *LDA input: the job's local data area (1024 characters, blank-padded) as it stands now: on the first call what the caller left there, afterwards the return_lda of the previous response; sent on every screen call, read it from here, never from server-side state
+}
+
+message Nw100rResumeResponse {
+  string status = 1;  // execution status
+  string message = 2;  // program or system message shown on the message line
+  string next = 3;  // the format or program shown next after the program goes on from its CALL; return when the program ends
+  string return_lda = 4;  // *LDA as the program leaves it in the job so far (1024 characters); set on every response, send it back as lda on the next call; after a Resume the called program's value in returned replaces lda
+  string screen_state = 5;  // opaque state the program keeps between screens; send it back on the next screen call
+  Nw100rShown shown = 6;  // when next is another format of this program: that format as the program writes it (one field set); the next call to its rpc is the user's key on it
+  Nw100rCall call = 7;  // set when the program called another screen program (one field set): open that program's screen service with these USING values (its first call has an empty screen_state), show its screens until its next is return, then call Resume with this response's screen_state and what it handed back
+}
+
+message Nw100rShown {
+  Nw100rFmt01Response fmt01 = 1;
+  Nw100rSflctlResponse sflctl = 2;
+  Nw100rDtlrecResponse dtlrec = 3;
+  Nw100rDltrecResponse dltrec = 4;
+}
+
+message Nw100rCallNw520r {
+  string pcust = 1;  // rpg=PCUST type=A len=5 max_len=5 src=qrpglesrc/nw520r.rpgle:20 USING PCUST of NW520R: in call the value passed, in returned the value handed back (the called program's return_pcust)
+}
+
+message Nw100rCallNw610r {
+  string lda = 1;  // *LDA as the job holds it at the CALL (1024 characters): in call what the program leaves there before calling NW610R, in returned what NW610R leaves there
+}
+
+message Nw100rCall {
+  Nw100rCallNw520r nw520r = 1;  // call=NW520R service=Nw520rScreen site=qrpglesrc/nw100r.rpgle:225
+  Nw100rCallNw610r nw610r = 2;  // call=NW610R service=Nw610rScreen site=qrpglesrc/nw100r.rpgle:219
+}
+
+service Nw100rScreen {
+  rpc DescribeScreen(Nw100rDescribeScreenRequest) returns (ScreenDescriptor) { option (google.api.http) = {get: "/screens/nw100r"}; }  // screen=NW100D program=NW100R
+  rpc Fmt01(Nw100rFmt01Request) returns (Nw100rFmt01Response) { option (google.api.http) = {post: "/screens/nw100r/fmt01" body: "*"}; }  // screen=NW100D/FMT01 program=NW100R
+  rpc Sflctl(Nw100rSflctlRequest) returns (Nw100rSflctlResponse) { option (google.api.http) = {post: "/screens/nw100r/sflctl" body: "*"}; }  // screen=NW100D/SFLCTL program=NW100R
+  rpc Sflrec(Nw100rSflrecRequest) returns (Nw100rSflrecResponse) { option (google.api.http) = {post: "/screens/nw100r/sflrec" body: "*"}; }  // screen=NW100D/SFLREC program=NW100R
+  rpc Dtlrec(Nw100rDtlrecRequest) returns (Nw100rDtlrecResponse) { option (google.api.http) = {post: "/screens/nw100r/dtlrec" body: "*"}; }  // screen=NW100D/DTLREC program=NW100R
+  rpc Dltrec(Nw100rDltrecRequest) returns (Nw100rDltrecResponse) { option (google.api.http) = {post: "/screens/nw100r/dltrec" body: "*"}; }  // screen=NW100D/DLTREC program=NW100R
+  rpc Resume(Nw100rResumeRequest) returns (Nw100rResumeResponse) { option (google.api.http) = {post: "/screens/nw100r/_resume" body: "*"}; }  // screen=NW100D/_RESUME program=NW100R
+}

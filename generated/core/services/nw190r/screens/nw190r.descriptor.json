@@ -1,0 +1,109 @@
+{
+  "program": "NW190R",
+  "displayFile": "NW190D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "W1SFL",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "W1OPT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 5,
+          "col": 2,
+          "values": [
+            " ",
+            "1"
+          ]
+        },
+        {
+          "name": "W1KEY",
+          "usage": "O",
+          "type": "A",
+          "length": 5,
+          "row": 5,
+          "col": 5
+        },
+        {
+          "name": "W1NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 36,
+          "row": 5,
+          "col": 12
+        }
+      ]
+    },
+    {
+      "name": "W1CTL",
+      "role": "SFLCTL",
+      "subfile": "W1SFL",
+      "sflPage": 10,
+      "sflSize": 300,
+      "window": {
+        "startRow": 4,
+        "startCol": 18,
+        "rows": 15,
+        "cols": 50
+      },
+      "fields": [
+        {
+          "name": "W1POS",
+          "usage": "B",
+          "type": "A",
+          "length": 20,
+          "row": 2,
+          "col": 16
+        }
+      ],
+      "constants": [
+        {
+          "text": "Select Customer",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Starting name",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "text": "1=Select   F12=Cancel",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "Opt",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "text": "Name",
+          "row": 4,
+          "col": 12
+        }
+      ]
+    },
+    {
+      "name": "DUMMY",
+      "role": "RECORD",
+      "constants": [
+        {
+          "text": " ",
+          "row": 1,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}

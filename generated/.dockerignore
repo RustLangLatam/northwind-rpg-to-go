@@ -1,0 +1,24 @@
+# The build context is the archive root. Keep build output and every
+# env or secret file out of the images; vendor/ stays, the images build from it.
+.git
+node_modules
+target
+bin
+obj
+build
+__pycache__
+*.pyc
+.venv
+.mypy_cache
+.ruff_cache
+**/.env
+**/.env.*
+**/*.env
+**/*.pem
+**/*.key
+deploy/*/secret.yaml
+deploy/*/secret.env
+deploy/datastore.env
+deploy/*/db2-ca/*
+deploy/*/tls/*
+deploy/*/metrics/*

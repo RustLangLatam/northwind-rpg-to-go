@@ -1,0 +1,607 @@
+{
+  "program": "NW300R",
+  "displayFile": "NW300D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF03",
+      "indicator": "03",
+      "text": "Exit"
+    },
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "SFLREC",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "S1OPT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 3,
+          "values": [
+            " ",
+            "2",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "name": "S1SUP",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 8,
+          "col": 6,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "S1NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 8,
+          "col": 13
+        },
+        {
+          "name": "S1CITY",
+          "usage": "O",
+          "type": "A",
+          "length": 15,
+          "row": 8,
+          "col": 45
+        },
+        {
+          "name": "S1CNTY",
+          "usage": "O",
+          "type": "A",
+          "length": 15,
+          "row": 8,
+          "col": 62
+        }
+      ]
+    },
+    {
+      "name": "SFLCTL",
+      "role": "SFLCTL",
+      "subfile": "SFLREC",
+      "sflPage": 13,
+      "sflSize": 500,
+      "commandKeys": [
+        {
+          "key": "CF06",
+          "indicator": "06",
+          "text": "Add"
+        }
+      ],
+      "fields": [
+        {
+          "name": "C1POS",
+          "usage": "B",
+          "type": "A",
+          "length": 20,
+          "row": 3,
+          "col": 23
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW300D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Supplier Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Position to name . .",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "Options: 2=Change  4=Delete",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "5=Display",
+          "row": 5,
+          "col": 31
+        },
+        {
+          "text": "Opt",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Supp#",
+          "row": 7,
+          "col": 6
+        },
+        {
+          "text": "Company name",
+          "row": 7,
+          "col": 13
+        },
+        {
+          "text": "City",
+          "row": 7,
+          "col": 45
+        },
+        {
+          "text": "Country",
+          "row": 7,
+          "col": 62
+        }
+      ]
+    },
+    {
+      "name": "FMT01",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "MSGLIN",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "F3=Exit   F6=Add   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "DTLREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D1MODE",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 3,
+          "col": 2,
+          "dspatr": "RI",
+          "attributes": [
+            {
+              "value": "RI"
+            }
+          ]
+        },
+        {
+          "name": "SMSUP#",
+          "usage": "B",
+          "type": "P",
+          "length": 5,
+          "row": 5,
+          "col": 20,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "PR",
+              "indicators": "40"
+            }
+          ]
+        },
+        {
+          "name": "SMNAME",
+          "usage": "B",
+          "type": "A",
+          "length": 40,
+          "row": 6,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Company name required",
+              "indicator": "51",
+              "indicators": "51"
+            }
+          ]
+        },
+        {
+          "name": "SMCONT",
+          "usage": "B",
+          "type": "A",
+          "length": 30,
+          "row": 7,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "SMTITL",
+          "usage": "B",
+          "type": "A",
+          "length": 30,
+          "row": 8,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "SMADDR",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 9,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "SMCITY",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 10,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "SMREGN",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 11,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "SMPOST",
+          "usage": "B",
+          "type": "A",
+          "length": 10,
+          "row": 12,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "SMCNTY",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 13,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Country is required",
+              "indicator": "53",
+              "indicators": "53"
+            }
+          ]
+        },
+        {
+          "name": "SMPHON",
+          "usage": "B",
+          "type": "A",
+          "length": 24,
+          "row": 14,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Phone has bad chars",
+              "indicator": "54",
+              "indicators": "54"
+            }
+          ]
+        },
+        {
+          "name": "SMFAX",
+          "usage": "B",
+          "type": "A",
+          "length": 24,
+          "row": 15,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ],
+          "errorMessages": [
+            {
+              "text": "Fax has bad chars",
+              "indicator": "57",
+              "indicators": "57"
+            }
+          ]
+        },
+        {
+          "name": "SMHOME",
+          "usage": "B",
+          "type": "A",
+          "length": 80,
+          "row": 17,
+          "col": 2,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW300D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Supplier Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Supplier no. . .",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Company name . .",
+          "row": 6,
+          "col": 2
+        },
+        {
+          "text": "Contact  . . . .",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Contact title  .",
+          "row": 8,
+          "col": 2
+        },
+        {
+          "text": "Address  . . . .",
+          "row": 9,
+          "col": 2
+        },
+        {
+          "text": "City . . . . . .",
+          "row": 10,
+          "col": 2
+        },
+        {
+          "text": "Region . . . . .",
+          "row": 11,
+          "col": 2
+        },
+        {
+          "text": "Postal code  . .",
+          "row": 12,
+          "col": 2
+        },
+        {
+          "text": "Country  . . . .",
+          "row": 13,
+          "col": 2
+        },
+        {
+          "text": "Phone  . . . . .",
+          "row": 14,
+          "col": 2
+        },
+        {
+          "text": "Fax  . . . . . .",
+          "row": 15,
+          "col": 2
+        },
+        {
+          "text": "Home page  . . .",
+          "row": 16,
+          "col": 2
+        },
+        {
+          "text": "F3=Exit   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "DLTREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D2SUP",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 6,
+          "col": 26,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "D2NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 40,
+          "row": 7,
+          "col": 26
+        },
+        {
+          "name": "D2CONF",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 10,
+          "col": 32,
+          "values": [
+            "Y",
+            "N"
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW300D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Supplier Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Delete supplier",
+          "row": 6,
+          "col": 10
+        },
+        {
+          "text": "Are you sure (Y/N) ?",
+          "row": 10,
+          "col": 10
+        },
+        {
+          "text": "F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}

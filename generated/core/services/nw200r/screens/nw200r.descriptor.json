@@ -1,0 +1,882 @@
+{
+  "program": "NW200R",
+  "displayFile": "NW200D",
+  "dspSize": "24 80 *DS3",
+  "commandKeys": [
+    {
+      "key": "CF03",
+      "indicator": "03",
+      "text": "Exit"
+    },
+    {
+      "key": "CF12",
+      "indicator": "12",
+      "text": "Cancel"
+    }
+  ],
+  "formats": [
+    {
+      "name": "SFLREC",
+      "role": "SFL",
+      "fields": [
+        {
+          "name": "S1OPT",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 8,
+          "col": 3,
+          "values": [
+            " ",
+            "2",
+            "4",
+            "5",
+            "7",
+            "9"
+          ]
+        },
+        {
+          "name": "S1EMP",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 8,
+          "col": 6,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "S1LNAM",
+          "usage": "O",
+          "type": "A",
+          "length": 20,
+          "row": 8,
+          "col": 12
+        },
+        {
+          "name": "S1FNAM",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 8,
+          "col": 33
+        },
+        {
+          "name": "S1TITL",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 8,
+          "col": 44
+        }
+      ]
+    },
+    {
+      "name": "SFLCTL",
+      "role": "SFLCTL",
+      "subfile": "SFLREC",
+      "sflPage": 12,
+      "sflSize": 12,
+      "commandKeys": [
+        {
+          "key": "ROLLUP",
+          "indicator": "25",
+          "text": "Page down"
+        },
+        {
+          "key": "CF06",
+          "indicator": "06",
+          "text": "Add"
+        }
+      ],
+      "fields": [
+        {
+          "name": "C1POS",
+          "usage": "B",
+          "type": "A",
+          "length": 20,
+          "row": 3,
+          "col": 24
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW200D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Employee Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Position to last name",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "2=Change 4=Delete 5=Display",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "7=Notes 9=Territories",
+          "row": 5,
+          "col": 30
+        },
+        {
+          "text": "Opt",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Emp#",
+          "row": 7,
+          "col": 6
+        },
+        {
+          "text": "Last name",
+          "row": 7,
+          "col": 12
+        },
+        {
+          "text": "First name",
+          "row": 7,
+          "col": 33
+        },
+        {
+          "text": "Title",
+          "row": 7,
+          "col": 44
+        }
+      ]
+    },
+    {
+      "name": "FMT01",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "MSGLIN",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "F3=Exit   F6=Add   F12=Cancel",
+          "row": 22,
+          "col": 2
+        },
+        {
+          "text": "Roll up=Next page",
+          "row": 22,
+          "col": 34
+        }
+      ]
+    },
+    {
+      "name": "DTLREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D1MODE",
+          "usage": "O",
+          "type": "A",
+          "length": 10,
+          "row": 3,
+          "col": 2,
+          "dspatr": "RI",
+          "attributes": [
+            {
+              "value": "RI"
+            }
+          ]
+        },
+        {
+          "name": "D1EMP",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 5,
+          "col": 20,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "PR RI PC",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "40"
+            },
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "51"
+            }
+          ]
+        },
+        {
+          "name": "D1LNAM",
+          "usage": "B",
+          "type": "A",
+          "length": 20,
+          "row": 6,
+          "col": 20,
+          "dspatr": "PR RI PC",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "52"
+            }
+          ]
+        },
+        {
+          "name": "D1FNAM",
+          "usage": "B",
+          "type": "A",
+          "length": 10,
+          "row": 7,
+          "col": 20,
+          "dspatr": "PR RI PC",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "53"
+            }
+          ]
+        },
+        {
+          "name": "D1TITL",
+          "usage": "B",
+          "type": "A",
+          "length": 30,
+          "row": 8,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1CRTS",
+          "usage": "B",
+          "type": "A",
+          "length": 25,
+          "row": 9,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1BDAT",
+          "usage": "B",
+          "type": "Y",
+          "length": 8,
+          "row": 10,
+          "col": 20,
+          "edit": "EDTWRD('  /  /    ')",
+          "dspatr": "PR RI PC",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "56"
+            }
+          ]
+        },
+        {
+          "name": "D1HDAT",
+          "usage": "B",
+          "type": "Y",
+          "length": 8,
+          "row": 11,
+          "col": 20,
+          "edit": "EDTWRD('  /  /    ')",
+          "dspatr": "PR RI PC",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "57"
+            }
+          ]
+        },
+        {
+          "name": "D1ADDR",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 12,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1CITY",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 13,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1REGN",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 14,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1POST",
+          "usage": "B",
+          "type": "A",
+          "length": 10,
+          "row": 15,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1CNTY",
+          "usage": "B",
+          "type": "A",
+          "length": 15,
+          "row": 16,
+          "col": 20,
+          "dspatr": "PR",
+          "checks": [
+            "LC"
+          ],
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1HPHN",
+          "usage": "B",
+          "type": "A",
+          "length": 24,
+          "row": 17,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1EXT",
+          "usage": "B",
+          "type": "A",
+          "length": 4,
+          "row": 18,
+          "col": 20,
+          "dspatr": "PR",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            }
+          ]
+        },
+        {
+          "name": "D1RPTO",
+          "usage": "B",
+          "type": "Y",
+          "length": 5,
+          "row": 19,
+          "col": 20,
+          "edit": "EDTCDE(Z)",
+          "dspatr": "PR RI PC",
+          "attributes": [
+            {
+              "value": "PR",
+              "indicators": "41"
+            },
+            {
+              "value": "RI PC",
+              "indicators": "58"
+            }
+          ]
+        },
+        {
+          "name": "D1RPNM",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 19,
+          "col": 27
+        },
+        {
+          "name": "D1MSG",
+          "usage": "O",
+          "type": "A",
+          "length": 78,
+          "row": 23,
+          "col": 2,
+          "dspatr": "HI",
+          "attributes": [
+            {
+              "value": "HI"
+            }
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW200D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Employee Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Employee no. . .",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "text": "Last name . . .",
+          "row": 6,
+          "col": 2
+        },
+        {
+          "text": "First name . . .",
+          "row": 7,
+          "col": 2
+        },
+        {
+          "text": "Title . . . . .",
+          "row": 8,
+          "col": 2
+        },
+        {
+          "text": "Courtesy . . . .",
+          "row": 9,
+          "col": 2
+        },
+        {
+          "text": "Birth date . . .",
+          "row": 10,
+          "col": 2
+        },
+        {
+          "text": "MMDDYYYY",
+          "row": 10,
+          "col": 32
+        },
+        {
+          "text": "Hire date . . .",
+          "row": 11,
+          "col": 2
+        },
+        {
+          "text": "MMDDYYYY",
+          "row": 11,
+          "col": 32
+        },
+        {
+          "text": "Address . . . .",
+          "row": 12,
+          "col": 2
+        },
+        {
+          "text": "City . . . . . .",
+          "row": 13,
+          "col": 2
+        },
+        {
+          "text": "Region . . . . .",
+          "row": 14,
+          "col": 2
+        },
+        {
+          "text": "Postal code . .",
+          "row": 15,
+          "col": 2
+        },
+        {
+          "text": "Country . . . .",
+          "row": 16,
+          "col": 2
+        },
+        {
+          "text": "Home phone . . .",
+          "row": 17,
+          "col": 2
+        },
+        {
+          "text": "Extension . . .",
+          "row": 18,
+          "col": 2
+        },
+        {
+          "text": "Reports to . . .",
+          "row": 19,
+          "col": 2
+        },
+        {
+          "text": "F3=Exit   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "NOTREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "N0EMP",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 3,
+          "col": 12,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "N0NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 3,
+          "col": 19
+        },
+        {
+          "name": "N01",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 6,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N02",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 7,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N03",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 8,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N04",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 9,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N05",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 10,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N06",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 11,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N07",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 12,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N08",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 13,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N09",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 14,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        },
+        {
+          "name": "N10",
+          "usage": "B",
+          "type": "A",
+          "length": 60,
+          "row": 15,
+          "col": 10,
+          "checks": [
+            "LC"
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW200D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Employee Notes",
+          "row": 1,
+          "col": 33
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Employee",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "text": "Only 10 lines are kept.",
+          "row": 17,
+          "col": 10
+        },
+        {
+          "text": "Enter=Save   F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "name": "DLTREC",
+      "role": "RECORD",
+      "fields": [
+        {
+          "name": "D2EMP",
+          "usage": "O",
+          "type": "Y",
+          "length": 5,
+          "row": 6,
+          "col": 27,
+          "edit": "EDTCDE(Z)"
+        },
+        {
+          "name": "D2NAME",
+          "usage": "O",
+          "type": "A",
+          "length": 30,
+          "row": 7,
+          "col": 27
+        },
+        {
+          "name": "D2CONF",
+          "usage": "B",
+          "type": "A",
+          "length": 1,
+          "row": 10,
+          "col": 32,
+          "values": [
+            "Y",
+            "N"
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "text": "NW200D",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "text": "Employee Master Maintenance",
+          "row": 1,
+          "col": 26
+        },
+        {
+          "row": 1,
+          "col": 72
+        },
+        {
+          "row": 2,
+          "col": 2
+        },
+        {
+          "row": 2,
+          "col": 72
+        },
+        {
+          "text": "Delete employee",
+          "row": 6,
+          "col": 10
+        },
+        {
+          "text": "Are you sure (Y/N) ?",
+          "row": 10,
+          "col": 10
+        },
+        {
+          "text": "F12=Cancel",
+          "row": 22,
+          "col": 2
+        }
+      ]
+    }
+  ]
+}
